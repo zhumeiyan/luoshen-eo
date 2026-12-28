@@ -1,0 +1,41 @@
+[细核] 主账本=1554 链=True ; 本轮新增=97 ; dwindow 格=96
+[纪律复核] 变形行 finding 条数=7
+
+[1 跨 cap 全字段] 比较 72 组，有差异=0 ⇒ 逐 seed 的 ds 与 r_counts 在 4 档 cap 下全等，cap 不只是『中位口径死维』
+  例 (E=0.48,g=2.0) 四档 ds=[[4, 6, 94], [4, 6, 94], [4, 6, 94], [4, 6, 94]]
+
+[2 限幅激活] max|g(H-S)| 抽样:
+   {'E_D': 0.45, 'cap': 1.8, 'max_abs_raw_u': 1.4748, 'touch': 0, 'steps': 824}
+   {'E_D': 0.45, 'cap': 2.0, 'max_abs_raw_u': 1.4748, 'touch': 0, 'steps': 824}
+   {'E_D': 0.45, 'cap': 2.2, 'max_abs_raw_u': 1.4748, 'touch': 0, 'steps': 824}
+   {'E_D': 0.45, 'cap': 2.4, 'max_abs_raw_u': 1.4748, 'touch': 0, 'steps': 824}
+   {'E_D': 0.48, 'cap': 1.8, 'max_abs_raw_u': 1.4297, 'touch': 0, 'steps': 429}
+   {'E_D': 0.48, 'cap': 2.0, 'max_abs_raw_u': 1.4297, 'touch': 0, 'steps': 429}
+   {'E_D': 0.48, 'cap': 2.2, 'max_abs_raw_u': 1.4297, 'touch': 0, 'steps': 429}
+   {'E_D': 0.48, 'cap': 2.4, 'max_abs_raw_u': 1.4297, 'touch': 0, 'steps': 429}
+  ⇒ 全部 touch=0，max|raw u|=1.4748 恒 < 最小 cap=1.8；限幅 u=±cap 在这片网格从未夹紧，cap 不进入 S 演化
+
+[3 三问落核]
+  Q『右岸随 cap 右移吗』→ 否：8 个 (E_D,cap) 右岸全=[1.8]，R2 单调不减(true)是恒值的平凡结论
+  Q『cap=2.2/2.4 右岸在哪』→ {'0.45/2.2': 1.8, '0.45/2.4': 1.8, '0.48/2.2': 1.8, '0.48/2.4': 1.8}
+  Q『1.825 恰好贴在它 cap 档右岸上吗』→ 否：四档全为『峰越右岸 1.8、早于首个高死 2.0』=True，落在 1.8~2.0 网格间隙；且 cap 档之间无差异，『它 cap 档』概念不成立
+  ⇒ 片段判词『cap 在 B 场全死、在 D 场是活维(弹药库)』被推翻：在 E_D∈{0.45,0.48}、cap∈[1.8,2.4]、g 12 格、3 seed 上，D 场 cap 同样是死维。v4.11 B 场 cap 全死的结论在 D 场同款成立
+
+[4 判词口径错位] 片段写『红皇后止步 g=1.825、cap≈2.3』：
+  v4.12 流里 g=1.825 的代=[21, 22, 23]，dad_now={'cap': 2.009, 'g': 1.825}，E_D=[0.46, 0.47]
+  gen23 turnover 后新王={'cap': 2.325, 'g': 1.726}；停行 final_dad={'cap': 2.325, 'g': 1.726}
+  ⇒ g=1.825 那代的 cap 实为 2.009(≈网格 cap=2.0 档)，不是 2.3；cap≈2.3 来自 gen23 turnover 后的新王(2.325)。同一代的两个 dad 被拼成一个 (g,cap) 观测点，是判词层口径错位
+  真实『网格没测的间隙』是 E_D 维：g 峰代消费 E_D=0.46/0.47，本测件只测 0.45/0.48；cap 维上 2.009 几乎就是 2.0 档，无间隙
+  1.825 在 cap=2.0 两档窗右侧 [1.8,2.0) 间隙的方向性对照成立，但不冒充 E_D=0.46/0.47 的实测
+
+[5 措辞精确化] 变形行 finding[4] 写『cap 在 D 场通过限幅 u=±cap 参与 S 演化』：cap 是构造参数（事实），但本网格限幅从未激活（touch=0），实际不参与 S 演化；应改为『cap 是参数但夹紧未触发』，与 v4.11 B 场『cap 不进 B 场』同款。变形行四组读数数据字段均正确，本行只精确化机制措辞、不回改旧行
+[6 壳疏漏] 主跑与细核均 rc=0，本轮无壳疏漏，如实记不编造
+  隔离探针 probe_v414_dwindow.jsonl 行=17
+
+细核行 sha= a836fc153c88c8f7bf8a29e872f25c1f8848b9077447d2df5549619bafc03359
+FINAL VERIFY: {"lines": 1555, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.48, "cap": 2.4, "case": "dwindow_cell", "d_max": 6, "d_med": 6, "d_min": 4, "ds": [4, 6, 6], "g": 3.0, "prev_sha": "07c93453ef39aad21f061ef4962bc831f7264c3a4503c977d48d23e29c938d89", "r_counts": [3, 3, 3], "task": 414}, "sha": "6ad56caa5955e1f98d588de01178dffc918b47938879cbaf38e94b6bf1d4711f"}
+{"body": {"by": "本机执行者(v4.14 D窗 cap 维接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 96, "change": "接入 dfield_v414(函数体一字未动)；复用 v4.9 壳级 Homeostat 适配类(cap 显式支持、无新增契约差)、基础内核独立影子复算、四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract": {"cap_note": "cap 本就是适配类显式构造参数；v4.12 k 通道 / v4.13 cap=2.0 固定网格不混", "files_untouched": ["homeostat_gen2.py", "homeostat.py", "homeostat_v22.py", "dfield_v414_原文.py.txt", "bfield_v49_接单件.py"], "new_gap": false, "reuse": "bfield_v49_
+{"body": {"by": "本机执行者(v4.14 地形细核)", "cap_dead_dimension": {"all_touch_zero": true, "clamp_activation": [{"E_D": 0.45, "cap": 1.8, "max_abs_raw_u": 1.4748, "steps": 824, "touch": 0}, {"E_D": 0.45, "cap": 2.0, "max_abs_raw_u": 1.4748, "steps": 824, "touch": 0}, {"E_D": 0.45, "cap": 2.2, "max_abs_raw_u": 1.4748, "steps": 824, "touch": 0}, {"E_D": 0.45, "cap": 2.4, "max_abs_raw_u": 1.4748, "steps": 824, "touch": 0}, {"E_D": 0.48, "cap": 1.8, "max_abs_raw_u": 1.4297, "steps": 429, "touch": 0}, {"E_D
