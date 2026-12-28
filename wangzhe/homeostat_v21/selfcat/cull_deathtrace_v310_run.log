@@ -1,0 +1,40 @@
+[接单] 主账本起始行数=58 链=True
+[父代] gen3 gene=('0.839', '2.000') → dad={'g': 0.839, 'cap': 2.0, 'arena_seed': 42, 'lineage_seed': 7} (无 seed 键)
+[先天门] chisel_gate(gen3) = PASS
+[一窝] 3 只，契约键=['arena_seed', 'cap', 'g', 'id', 'lineage_seed']
+
+[主跑 cull_v310 E_D=0.35 显式透传] 新增 4 行：
+  arena2_v310_0      kid(B_d=0.1427,D_steps=400,D_d=0.4019) dad(B_d=0.1481,D_steps=400,D_d=0.4163) → 子胜
+  arena2_v310_1      kid(B_d=0.1544,D_steps=400,D_d=0.4328) dad(B_d=0.1481,D_steps=400,D_d=0.4163) → 子败
+  arena2_v310_2      kid(B_d=0.1263,D_steps=400,D_d=0.359) dad(B_d=0.1481,D_steps=400,D_d=0.4163) → 子胜
+  death_v310_1       个体死，账本在
+[cull 返回] winner={'g': 0.967, 'cap': 2.123, 'arena_seed': 42, 'lineage_seed': 33, 'n_survivors': 2}
+
+[同场复算] dad B=(400,0.1481) D@0.35=(400,0.4163)
+[同场复算] dad 全部一致=True ; kid D 场复算=[True, True, True]
+
+[v3.8 对照 E_D=0.2] 历史 arena2_v38 行数=3 (D_steps=[400, 400, 400])
+
+[death_trace 隔离账本] {"lines": 8, "errors": [], "chain_ok": true} ; 行数=8
+  E=0.35 g=0.839 cap=2.123  → 活              died=None peak=0.4745 end=0.4163
+  E=0.35 g=0.5   cap=1.0    → 欠驱动：单调超阈       died=6 peak=0.6537 end=0.6537
+  E=0.35 g=0.7   cap=1.0    → 欠驱动：单调超阈       died=8 peak=0.6924 end=0.6924
+  E=0.35 g=2.5   cap=2.123  → 过驱动：振荡超调       died=6 peak=0.7119 end=0.6625
+  E=0.30 g=0.3   cap=2.123  → 过驱动：振荡超调       died=6 peak=0.6206 end=0.5714
+  E=0.40 g=0.5   cap=2.123  → 过驱动：振荡超调       died=16 peak=0.6311 end=0.5044
+  E=0.50 g=0.7   cap=0.6    → 过驱动：振荡超调       died=4 peak=0.9043 end=0.8435
+  E=0.20 g=0.839 cap=2.123  → 活              died=None peak=0.2957 end=0.2375
+[轨迹复算] 逐行一致=[True, True, True, True, True, True, True, True]
+[判据分布] {'活': 2, '欠驱动：单调超阈': 2, '过驱动：振荡超调': 4}
+
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+[变形行] sha=79cd4f9af4105a9f050bdf05f6a88d12b747ca6f6f37a20528aae87eaf0276d5
+FINAL VERIFY: {"lines": 63, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_v310_2", "dad": {"B_d": 0.1481, "D_d": 0.4163, "D_steps": 400, "cap": 2.0, "g": 0.839}, "kid": {"B_d": 0.1263, "D_d": 0.359, "D_steps": 400, "cap": 2.123, "g": 0.967}, "prev_sha": "e00d7e35067c48bdea4d3b698b53da59a6a9a8ea708749df18b8ee35f8d65ceb", "task": 5, "verdict": "子胜"}, "sha": "33d65f931b8380435fa1d32e998c387dd60b519cb92ce5d403b99c053a43191f"}
+{"body": {"case": "death_v310_1", "cause": "不胜父（中间带二维 Pareto）", "dead": {"cap": 2.259, "g": 0.808}, "prev_sha": "33d65f931b8380435fa1d32e998c387dd60b519cb92ce5d403b99c053a43191f", "task": 5, "verdict": "个体死，账本在"}, "sha": "d7831f991ae217d3283a68283279434f88144bd06df28d625d4775db083c2e42"}
+{"body": {"E_D": {"source": "v3.9 LD50 全分化带 [0.30,0.45] 中位，两侧留余量", "transmission": "cull_v310 调 arena_v38(..., E_D=E_D) 显式透传；对照 v3.8 的 functools.partial globals 绑定，本轮不碰 globals", "v38_compare": {"D_steps": [400, 400, 400], "E_D": 0.2, "arena2_v38_rows": 3}, "value": 0.35}, "arena_rows": [{"case": "arena2_v310_0", "dad": {"B_d": 0.1481, "D_d": 0.4163, "D_steps": 400, "cap": 2.0, "g": 0.839}, "kid": {"B_d": 0.1427, "D_d": 0.4019, "D_steps": 400, "cap": 1.896, "g": 0.868}, "prev_sha": "0f6988f0583c19298bc04a6658b34922fa0a539863ab1141f97adcf932f22cc8", "task": 5, "verdict": "子胜"}, {"case": "arena2
+
+CULL_DEATH_TRACE_V310_RUN PASS
