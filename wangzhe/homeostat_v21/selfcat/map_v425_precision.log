@@ -1,0 +1,5 @@
+[组成] 本轮新增 1973 行 = {'契约行': 1, '竞技行': 1968, 'map 行': 2, '变形行': 1, '细核行': 1}
+
+[落核精确化行] sha=bbe74e9fc21e564c2ad33ea8a81ffb1463807dbe8d67fc9b3eb29fa848b7959d
+FINAL VERIFY: {"lines": 6800, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
