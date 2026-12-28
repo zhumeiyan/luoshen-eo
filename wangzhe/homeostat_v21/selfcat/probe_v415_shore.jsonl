@@ -1,0 +1,46 @@
+{"E_D": 0.45, "alive_med": [1.8, 1.825, 1.85, 1.875, 1.9, 1.925, 1.95, 1.975], "coarse_v413": 1.8, "kind": "fine_right_bank", "right_bank": 1.975}
+{"E_D": 0.46, "alive_med": [1.8, 1.825, 1.85, 1.875, 1.9, 1.925, 1.95, 1.975], "coarse_v413": null, "kind": "fine_right_bank", "right_bank": 1.975}
+{"E_D": 0.47, "alive_med": [1.8, 1.825, 1.85, 1.875, 1.9, 1.925, 1.95], "coarse_v413": null, "kind": "fine_right_bank", "right_bank": 1.95}
+{"E_D": 0.48, "alive_med": [1.8, 1.825, 1.85, 1.875, 1.9, 1.925, 1.95], "coarse_v413": 1.8, "kind": "fine_right_bank", "right_bank": 1.95}
+{"E_D": 0.45, "acf1": -0.5798, "died": false, "g": 1.975, "kind": "csd_probe", "n": 400, "seed": 11, "var": 0.002993}
+{"E_D": 0.45, "acf1": 0.1259, "died": true, "g": 1.975, "kind": "csd_probe", "n": 98, "seed": 22, "var": 0.054366}
+{"E_D": 0.45, "acf1": -0.428, "died": false, "g": 1.975, "kind": "csd_probe", "n": 400, "seed": 33, "var": 0.001308}
+{"E_D": 0.45, "acf1": 0.0302, "died": true, "g": 2.0, "kind": "csd_probe", "n": 12, "seed": 11, "var": 0.054573}
+{"E_D": 0.45, "acf1": 0.1161, "died": true, "g": 2.0, "kind": "csd_probe", "n": 94, "seed": 22, "var": 0.061704}
+{"E_D": 0.45, "acf1": 0.1075, "died": true, "g": 2.0, "kind": "csd_probe", "n": 13, "seed": 33, "var": 0.004453}
+{"E_D": 0.46, "acf1": -0.5798, "died": false, "g": 1.975, "kind": "csd_probe", "n": 400, "seed": 11, "var": 0.002993}
+{"E_D": 0.46, "acf1": 0.1317, "died": true, "g": 1.975, "kind": "csd_probe", "n": 98, "seed": 22, "var": 0.057528}
+{"E_D": 0.46, "acf1": -0.428, "died": false, "g": 1.975, "kind": "csd_probe", "n": 400, "seed": 33, "var": 0.001308}
+{"E_D": 0.46, "acf1": 0.2308, "died": true, "g": 2.0, "kind": "csd_probe", "n": 8, "seed": 11, "var": 0.055559}
+{"E_D": 0.46, "acf1": 0.1174, "died": true, "g": 2.0, "kind": "csd_probe", "n": 94, "seed": 22, "var": 0.064414}
+{"E_D": 0.46, "acf1": 0.1109, "died": true, "g": 2.0, "kind": "csd_probe", "n": 12, "seed": 33, "var": 0.066658}
+{"E_D": 0.47, "acf1": -0.4192, "died": false, "g": 1.95, "kind": "csd_probe", "n": 400, "seed": 11, "var": 0.00081}
+{"E_D": 0.47, "acf1": -0.44, "died": false, "g": 1.95, "kind": "csd_probe", "n": 400, "seed": 22, "var": 0.002522}
+{"E_D": 0.47, "acf1": null, "died": true, "g": 1.95, "kind": "csd_probe", "n": 4, "seed": 33, "var": null}
+{"E_D": 0.47, "acf1": 0.1767, "died": true, "g": 1.975, "kind": "csd_probe", "n": 357, "seed": 11, "var": 0.065201}
+{"E_D": 0.47, "acf1": 0.1371, "died": true, "g": 1.975, "kind": "csd_probe", "n": 98, "seed": 22, "var": 0.060784}
+{"E_D": 0.47, "acf1": null, "died": true, "g": 1.975, "kind": "csd_probe", "n": 4, "seed": 33, "var": null}
+{"E_D": 0.47, "acf1": 0.2412, "died": true, "g": 2.0, "kind": "csd_probe", "n": 6, "seed": 11, "var": 0.076248}
+{"E_D": 0.47, "acf1": 0.1186, "died": true, "g": 2.0, "kind": "csd_probe", "n": 94, "seed": 22, "var": 0.067183}
+{"E_D": 0.47, "acf1": null, "died": true, "g": 2.0, "kind": "csd_probe", "n": 4, "seed": 33, "var": null}
+{"E_D": 0.48, "acf1": -0.4192, "died": false, "g": 1.95, "kind": "csd_probe", "n": 400, "seed": 11, "var": 0.00081}
+{"E_D": 0.48, "acf1": -0.44, "died": false, "g": 1.95, "kind": "csd_probe", "n": 400, "seed": 22, "var": 0.002522}
+{"E_D": 0.48, "acf1": null, "died": true, "g": 1.95, "kind": "csd_probe", "n": 4, "seed": 33, "var": null}
+{"E_D": 0.48, "acf1": 0.2486, "died": true, "g": 1.975, "kind": "csd_probe", "n": 6, "seed": 11, "var": 0.081741}
+{"E_D": 0.48, "acf1": 0.1829, "died": true, "g": 1.975, "kind": "csd_probe", "n": 94, "seed": 22, "var": 0.073}
+{"E_D": 0.48, "acf1": null, "died": true, "g": 1.975, "kind": "csd_probe", "n": 4, "seed": 33, "var": null}
+{"E_D": 0.48, "acf1": 0.2422, "died": true, "g": 2.0, "kind": "csd_probe", "n": 6, "seed": 11, "var": 0.079811}
+{"E_D": 0.48, "acf1": 0.1198, "died": true, "g": 2.0, "kind": "csd_probe", "n": 94, "seed": 22, "var": 0.070011}
+{"E_D": 0.48, "acf1": null, "died": true, "g": 2.0, "kind": "csd_probe", "n": 4, "seed": 33, "var": null}
+{"E_D": 0.45, "ds": [400, 400, 400], "g": 1.95, "kind": "shore_seed_ds"}
+{"E_D": 0.45, "ds": [98, 400, 400], "g": 1.975, "kind": "shore_seed_ds"}
+{"E_D": 0.45, "ds": [12, 13, 94], "g": 2.0, "kind": "shore_seed_ds"}
+{"E_D": 0.46, "ds": [400, 400, 400], "g": 1.95, "kind": "shore_seed_ds"}
+{"E_D": 0.46, "ds": [98, 400, 400], "g": 1.975, "kind": "shore_seed_ds"}
+{"E_D": 0.46, "ds": [8, 12, 94], "g": 2.0, "kind": "shore_seed_ds"}
+{"E_D": 0.47, "ds": [4, 400, 400], "g": 1.95, "kind": "shore_seed_ds"}
+{"E_D": 0.47, "ds": [4, 98, 357], "g": 1.975, "kind": "shore_seed_ds"}
+{"E_D": 0.47, "ds": [4, 6, 94], "g": 2.0, "kind": "shore_seed_ds"}
+{"E_D": 0.48, "ds": [4, 400, 400], "g": 1.95, "kind": "shore_seed_ds"}
+{"E_D": 0.48, "ds": [4, 6, 94], "g": 1.975, "kind": "shore_seed_ds"}
+{"E_D": 0.48, "ds": [4, 6, 94], "g": 2.0, "kind": "shore_seed_ds"}
