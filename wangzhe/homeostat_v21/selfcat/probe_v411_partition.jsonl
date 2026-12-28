@@ -1,0 +1,38 @@
+{"b1": 0.1854, "b125": 0.1854, "delta": 0.0, "g": 0.8, "kind": "delta"}
+{"b1": 0.1595, "b125": 0.1595, "delta": 0.0, "g": 1.0, "kind": "delta"}
+{"b1": 0.1454, "b125": 0.1454, "delta": 0.0, "g": 1.2, "kind": "delta"}
+{"b1": 0.1352, "b125": 0.1352, "delta": 0.0, "g": 1.4, "kind": "delta"}
+{"b1": 0.1272, "b125": 0.1272, "delta": 0.0, "g": 1.6, "kind": "delta"}
+{"b1": 0.1132, "b125": 0.1132, "delta": 0.0, "g": 1.8, "kind": "delta"}
+{"b1": 0.1217, "b125": 0.1002, "delta": -0.0215, "g": 2.0, "kind": "delta"}
+{"b1": 0.2009, "b125": 0.1549, "delta": -0.046, "g": 2.2, "kind": "delta"}
+{"b1": 0.1902, "b125": 0.1458, "delta": -0.0444, "g": 2.4, "kind": "delta"}
+{"b1": 0.1904, "b125": 0.1459, "delta": -0.0445, "g": 2.6, "kind": "delta"}
+{"b1": 0.1904, "b125": 0.1459, "delta": -0.0445, "g": 2.8, "kind": "delta"}
+{"b1": 0.1678, "b125": 0.1266, "delta": -0.0412, "g": 3.0, "kind": "delta"}
+{"clean_mask_k1": [false, false, true], "clean_mask_k125": [false, false, true], "g": 2.0, "kind": "seed_identity", "same": true}
+{"clean_mask_k1": [false, false, false], "clean_mask_k125": [false, false, false], "g": 2.2, "kind": "seed_identity", "same": true}
+{"clean_mask_k1": [false, false, false], "clean_mask_k125": [false, false, false], "g": 2.4, "kind": "seed_identity", "same": true}
+{"clean_mask_k1": [false, false, false], "clean_mask_k125": [false, false, false], "g": 2.6, "kind": "seed_identity", "same": true}
+{"clean_mask_k1": [false, false, false], "clean_mask_k125": [false, false, false], "g": 2.8, "kind": "seed_identity", "same": true}
+{"clean_mask_k1": [false, false, false], "clean_mask_k125": [false, false, false], "g": 3.0, "kind": "seed_identity", "same": true}
+{"fold_by_gf": 2, "fold_by_lt1": 1, "g": 2.0, "g_finals": [0.854, 1.0311, 2.0], "kind": "detector_miss", "missed": 1}
+{"fold_by_gf": 3, "fold_by_lt1": 2, "g": 3.0, "g_finals": [0.5349, 0.9797, 1.0121], "kind": "detector_miss", "missed": 1}
+{"events": [[353, "reselect", 0.6832]], "g": 2.0, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 11}
+{"events": [[298, "reselect", 0.8249]], "g": 2.0, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 22}
+{"events": [], "g": 2.0, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 400, "r": 0, "seed": 33}
+{"events": [[8, "reselect", 0.621]], "g": 2.2, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 11}
+{"events": [[19, "reselect", 0.6627]], "g": 2.2, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 22}
+{"events": [[10, "reselect", 0.6701]], "g": 2.2, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 33}
+{"events": [[3, "reselect", 0.4279]], "g": 3.0, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 11}
+{"events": [[4, "reselect", 0.8097]], "g": 3.0, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 22}
+{"events": [[3, "reselect", 0.7837]], "g": 3.0, "k": 1.0, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 33}
+{"events": [[353, "reselect", 0.854]], "g": 2.0, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 11}
+{"events": [[298, "reselect", 1.0311]], "g": 2.0, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 22}
+{"events": [], "g": 2.0, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 400, "r": 0, "seed": 33}
+{"events": [[8, "reselect", 0.7762]], "g": 2.2, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 11}
+{"events": [[19, "reselect", 0.8284]], "g": 2.2, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 22}
+{"events": [[10, "reselect", 0.8376]], "g": 2.2, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 33}
+{"events": [[3, "reselect", 0.5349]], "g": 3.0, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 11}
+{"events": [[4, "reselect", 1.0121]], "g": 3.0, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 22}
+{"events": [[3, "reselect", 0.9797]], "g": 3.0, "k": 1.25, "kind": "rng_trace", "n_random_consumed": 401, "r": 1, "seed": 33}
