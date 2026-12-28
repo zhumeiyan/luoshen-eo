@@ -1,0 +1,6 @@
+{"body": {"task": 422, "case": "selftest", "n": 0, "prev_sha": "GENESIS"}, "sha": "35b9078cf01bb59aad20ff284c898e68e0c4dc5f91d27ce9a2abf0175dca3b9e"}
+{"body": {"task": 422, "case": "selftest", "n": 1, "prev_sha": "35b9078cf01bb59aad20ff284c898e68e0c4dc5f91d27ce9a2abf0175dca3b9e"}, "sha": "19de49db08e90ad4f2654089693d241d4090a5f9bafab8a082185f0ce8363315"}
+{"body": {"task": 422, "case": "selftest", "n": 999, "prev_sha": "19de49db08e90ad4f2654089693d241d4090a5f9bafab8a082185f0ce8363315"}, "sha": "7ef047e11cc054c162da6ef24f51963e89f936d8c258d4084da52397863f7161"}
+{"body": {"task": 422, "case": "selftest", "n": 3, "prev_sha": "7ef047e11cc054c162da6ef24f51963e89f936d8c258d4084da52397863f7161"}, "sha": "f386603a028cdcbcb12149f1a2375aaf580b068a7172aaffe5d480ec622dacbc"}
+{"body": {"task": 422, "case": "selftest", "n": 4, "prev_sha": "f386603a028cdcbcb12149f1a2375aaf580b068a7172aaffe5d480ec622dacbc"}, "sha": "58038b5cd3fee821cb520475c73465e7bd48f0f1a5f42b36435c8f268c704b66"}
+{"body": {"task": 422, "case": "norm", "7": "int-key", "prev_sha": "58038b5cd3fee821cb520475c73465e7bd48f0f1a5f42b36435c8f268c704b66"}, "sha": "d0956f2b08a48785846bb5567b9d1ad81bf6e1b5da042356b9025ebc0969ae25"}
