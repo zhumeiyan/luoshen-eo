@@ -1,0 +1,36 @@
+[细核] 主账本=778 链=True ; 首跑新增=247
+
+[1 E_B 核口径自纠]
+  变形行写『最小 B_d=0.0121 → 隐含 g_eff≈8.264』及『呈 0.8× 标度』
+  问题：B_d 是 arena_v38.run 400 步后【末步瞬时残差 abs(S-H)】，不是稳态平均残差；稳态标度 d≈E_B/g 只在期望意义成立，末步残差可在 0 附近波动(噪声±0.05)，反推 g_eff=8.264>clip 上限3.0 即证伪
+  40 组同参数(rng 消费序列同)精确复算：E_B=0.10 末步 B_d 与入册值全一致=True
+  B_d(0.10)/B_d(0.125) 比值范围=[0.49,0.818] 中位=0.782
+  → 比值并非恒 0.8：末步瞬时残差对 E_B 的响应非均匀缩放，『0.8× 标度』只在稳态期望/排序意义上近似，不冒充逐点成立
+  同参数下 E_B=0.10 的 B_d 更小占比=40/40
+
+[2 判据] E_B=0.10: g峰=1.944 turnovers=5 dynasties=6 reached=[0.45, 0.46, 0.47] reached_after_feedback=[0.45, 0.46, 0.47, 0.48]
+  v4.7(E_B=0.125): g峰=1.825 turnovers=4 dynasties=5 reached=[0.45, 0.46, 0.47, 0.48]
+  反馈后升到但从未被消费的档=[0.48]；成因：gen3/gen19 升档→0.48 即触发 dynasty_turnover 把 i 重置到 0.45
+  g 峰从 1.825→1.944，仍落在 1.7-2.0 峰带内；吸收态 g≥2.9 未触发
+  → 峰未消、仅小幅右移且更碎(更替 4→5)，到达档反而收窄(0.48 从未消费)，不是『换环境能走』；按片段判据更接近『峰仍在→墙在 B 场结构里』，但 seed 带同时变，须由单变量探针剥离后再下判
+
+[3 同 seed 单变量探针] 固定 seed_base=4700 / rng_seed=4700 / broods=3 / dial / width=0.20
+  E_B=0.125(复现v4.7): {"stopped": "gens封顶", "gen": 23, "turnovers": 4, "dynasties": 5, "spore": {"random": 3, "history": 1}, "reached": [0.45, 0.46, 0.47, 0.48], "steps": [5, 6, 8, 10, 400], "g_peak": 1.825, "final_E_D": 0.45}
+  E_B=0.10: {"stopped": "gens封顶", "gen": 23, "turnovers": 4, "dynasties": 5, "spore": {"random": 3, "history": 1}, "reached": [0.45, 0.46, 0.47, 0.48], "steps": [5, 6, 8, 10, 12, 37, 400], "g_peak": 1.947, "final_E_D": 0.45}
+  E_B=0.125 探针逐代复现 v4.7 主跑 = True (单变量设计强校验)
+  → 单变量下换环境的效应：{"g_peak": [1.825, 1.947], "turnovers": [4, 4], "reached": [[0.45, 0.46, 0.47, 0.48], [0.45, 0.46, 0.47, 0.48]], "steps": [[5, 6, 8, 10, 400], [5, 6, 8, 10, 12, 37, 400]]}
+  隔离探针账本 probe_v48_sameseed.jsonl 行=48
+
+[4 其余] 子胜=48 步数维参与=21 步数维致胜=0
+  case=216行/216串/0重复 ; B_d同分={} ; 死王当朝=[]
+  末代反馈后 E'=0.47 / 停行 final_E_D=0.47 / 本代消费 E_D=0.47 (末代无 turnover，v4.7 的末代落差本轮未重现)
+  死王库=[{"cap": 2.257, "g": 1.723}, {"cap": 2.193, "g": 1.708}, {"cap": 2.257, "g": 1.723}, {"cap": 1.842, "g": 1.944}, {"cap": 1.578, "g": 1.679}]
+  死王库重复项=[[1.723, 2.257]] (history 复辟后再死)
+
+细核行 sha= 8a96d84f45b30deba1a99fc5b4e1aab9ed24f18b998180ec18a61dd09fd6b94f
+FINAL VERIFY: {"lines": 779, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_B": 0.1, "case": "stream_stop", "dynasties": 6, "final_E_D": 0.47, "final_dad": {"cap": 1.836, "g": 1.669}, "gen": 23, "prev_sha": "d517d625eba7a0fdadf82681d6b29b068b6db01ca7e53d9b02d68db4667ba234", "reason": "gens封顶", "task": 48}, "sha": "a8ef138f27a3f5fdbebcc5c5c1c7f96153523731501ca5c2cb3587ac0543e962"}
+{"body": {"E_B_check": {"B_d_distinct": 125, "B_d_max": 0.236, "B_d_min": 0.0121, "E_B": 0.1, "baseline": 0.125, "implied_g_eff_at_min": 8.264, "note": "B 场稳态标度≈E_B/g_eff；换 0.10 后同 g 下 B_d≈0.8×v4.7"}, "arena_s48_rows_n": 216, "by": "本机执行者(v4.8 变环境接单)", "cap_note": "门封顶 gen>=5 指生产者代次；gens=24 是流内代次(不同口径)，不调用 self_catalyze、gen4 不生成，不无限扩生产者", "case_label": {"arena_rows": 216, "distinct_case": 216, "duplicated_case_n": 0}, "change": "接入 stream_v48(函数体一字未动)+最小壳；壳补模块全局 Random、复用 v4.6 brood_v37 width 适配
+{"body": {"E_B_recheck": {"book_agree": true, "finding": "40 组同 (g,cap,arena_seed) 精确复算：E_B=0.10 末步 B_d 与入册值全一致=True，确认 E_B 真透传生效；但比值非恒 0.8，稳态标度只能用于期望/排序意义，不能用单个 B_d 反推 g_eff", "pairs": [{"B_d_010": 0.0641, "B_d_0125": 0.0821, "case": "arena2_s48_g0_0", "in_book": 0.0641, "ratio": 0.781}, {"B_d_010": 0.0748, "B_d_0125": 0.0951, "case": "arena2_s48_g0_1", "in_book": 0.0748, "ratio": 0.787}, {"B_d_010": 0.066, "B_d_0125": 0.0845, "case": "arena2_s48_g0_2", "in_book": 0.066, "ratio": 0.781}, {"B_d_
