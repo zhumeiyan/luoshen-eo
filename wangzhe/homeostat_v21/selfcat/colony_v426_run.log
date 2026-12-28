@@ -1,0 +1,44 @@
+[接单] 主账本起始行数=6800 ; verify={"lines": 6800, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+
+[契约行] sha=37267b85e9f432391d1b4fd38245bd54f96ccaaa2cb3a1df763160c064ee54c2
+[三臂] ('min_bd', 'min_g', 'near16') ; 同机 k_trig=1.2 ; 起步王={'g': 1.303, 'cap': 1.914, 'arena_seed': 42, 'lineage_seed': 33}
+[视图] ColonyLedger bodies 快照（现有行，不新跑）
+[臂 crown=min_bd] colony_v426 返回 final_dad={'g': 1.689, 'cap': 1.873, 'arena_seed': 42, 'lineage_seed': 33}
+[臂 crown=min_g] colony_v426 返回 final_dad={'g': 1.014, 'cap': 1.869, 'arena_seed': 42, 'lineage_seed': 33}
+[臂 crown=near16] colony_v426 返回 final_dad={'g': 1.97, 'cap': 2.213, 'arena_seed': 42, 'lineage_seed': 11}
+[三臂完成] 主账本 6801→9732 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断']
+
+[行组成] 契约 1 + near_miss 3 + colony_gen 288 + turnover 47 + colony_stop 3 + arena 2590 = 2932
+
+[(a) 强校验 min_bd vs v4.20 k1.2] 逐代=True (96/96 代) ; turn=True (20 行) ; stop=True ; arena=False (0 对) ; 全=False
+  spore 序列同=True
+
+[臂 min_bd] n_gen=96 arena=862 reached_booked=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5] (从 gen 复算=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5])
+  E_D_hist={'0.45': 36, '0.46': 16, '0.47': 15, '0.48': 22, '0.49': 3, '0.5': 4} ; dad g [0.969, 1.974] 均值=1.7497 ; max_crowned_g=1.974
+  all400@0.50 booked=0 复算=0 gens=[] 一致=True
+  stop=gens封顶 gen=95 dynasties=21 turnovers=20 spore={'random': 14, 'history': 6} final_E_D=0.46
+
+[臂 min_g] n_gen=96 arena=864 reached_booked=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6] (从 gen 复算=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6])
+  E_D_hist={'0.45': 24, '0.46': 12, '0.47': 4, '0.48': 5, '0.49': 4, '0.5': 4, '0.55': 26, '0.6': 17} ; dad g [0.892, 1.968] 均值=1.5356 ; max_crowned_g=1.968
+  all400@0.50 booked=4 复算=4 gens=[5, 20, 48, 79] 一致=True
+  stop=gens封顶 gen=95 dynasties=12 turnovers=11 spore={'random': 7, 'history': 4} final_E_D=0.46
+
+[臂 near16] n_gen=96 arena=864 reached_booked=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6] (从 gen 复算=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6])
+  E_D_hist={'0.45': 33, '0.46': 15, '0.47': 9, '0.48': 8, '0.49': 11, '0.5': 11, '0.55': 5, '0.6': 4} ; dad g [0.97, 1.97] 均值=1.7438 ; max_crowned_g=1.97
+  all400@0.50 booked=2 复算=2 gens=[12, 22] 一致=True
+  stop=gens封顶 gen=95 dynasties=17 turnovers=16 spore={'random': 10, 'history': 6} final_E_D=0.45
+
+[合成读数] v4.20 k1.2 在 0.49/0.50 的近失结构={'alive_count_hist': {'9': 1, '8': 1, '6': 1, '5': 1, '7': 1, '3': 1, '2': 1}, 'dad_g_range': [1.745, 1.966], 'n_rows': 7} ; 三臂 near_miss 行逐项一致=True
+[(e) 判读量] C 殖民 0.55/0.60=True ; C reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6] ; B reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6] ; A reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5]
+  dad g 三臂 A/B/C = [0.969, 1.974]/[0.892, 1.968]/[0.97, 1.97]
+
+[变形行] sha=58e2bb9603071b74f01d6277b1b34db42e92257fc5b79304202464d0e0a4281e
+FINAL VERIFY: {"lines": 9733, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.45, "case": "colony_gen", "crown": "near16", "crown_rule": "near16", "dad_now": {"cap": 2.213, "g": 1.97}, "dyn": 16, "gen": 95, "kids_steps": [400, 6, 400, 400, 400, 6, 400, 400, 6], "lineage": "v4.26 殖民 k_trig=1.2", "pool": 9, "prev_sha": "46c28f0592c0fe1286a5fc679377ac63fb38f857d20a3b91a3f61156994093c8", "task": 426, "wins_living": 0, "wins_pareto": 0}, "sha": "5e2cdfa6ac4086d4d500899b513f72faf2ff11eb11c300ce5be59db68d51d310"}
+{"body": {"all400_at_050": 2, "case": "colony_stop", "crown": "near16", "dynasties": 17, "final_E_D": 0.45, "final_dad": {"cap": 2.213, "g": 1.97}, "gen": 95, "max_crowned_g": 1.97, "prev_sha": "5e2cdfa6ac4086d4d500899b513f72faf2ff11eb11c300ce5be59db68d51d310", "reached": [0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6], "reason": "gens封顶", "task": 426}, "sha": "f128b63306a366a7ce54962c203fdee71a68272389a309309cf0ac418c71da5a"}
+{"body": {"arena_rows": 2590, "arms": ["min_bd", "min_g", "near16"], "by": "本机执行者(v4.26 梯顶殖民三臂接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是殖民件，不调用 self_catalyze、gen4 不生成、不写生产代血统", "change": "接入 colony_v426(函数体一字未动)；契约行(同机绑定+只读视图+三臂 crown+R1R2)先入册；三臂真跑 96 代 + 强校验 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "colony_gen_rows": 288, "contract_sha": "37267b85e9f432391d1b4fd38245bd54f96ccaaa2cb3a1df763160c064ee54c2", "dad0": {"arena_seed": 42, "cap": 1.914, "g": 1.303, "lineage_seed": 33}, "finding": ["殖民件 colony_v426 三臂真跑(片段函数体
+
+COLONY_V426_RUN FAIL
