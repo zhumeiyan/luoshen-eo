@@ -1,0 +1,32 @@
+[接单] 起始账本行数=39 链=True
+[父代] gen3 gene=('0.839', '2.000') → dad={'g': 0.839, 'cap': 2.0, 'seed': 42}
+[先天门] chisel_gate(gen3) = PASS
+
+[v3.6 一窝] 3 只：
+   {"id": 0, "seed": 11, "g": 0.9, "cap": 1.4}
+   {"id": 1, "seed": 22, "g": 0.866, "cap": 1.4}
+   {"id": 2, "seed": 33, "g": 0.71, "cap": 1.4}
+
+[认亲探针] 换 dad(g=0.5,cap=1.0) 同 seed 得 [{"id": 0, "seed": 11, "g": 0.595, "cap": 1.193}, {"id": 1, "seed": 22, "g": 0.516, "cap": 1.068}, {"id": 2, "seed": 33, "g": 0.423, "cap": 1.05}]
+[认亲探针] 两窝不同 = True → dad 真参与遗传
+
+[区间] g可达=[0.671,0.9] 实测=[0.9, 0.866, 0.71] | cap可达=[1.4,1.4] 实测=[1.4, 1.4, 1.4] | 全在区间=True
+[cap饱和] 不同cap值=[1.4] (父代 cap=2.0 已超 clip 上界1.4，0.8*2.0=1.6>1.4 ⇒ 乘性扰动被上限吃掉)
+
+[竞技联动] 新增 4 行：
+  arena_v36_0      kid(g=0.9,cap=1.4,d=0.137) dad(d=0.1481) → 子胜
+  arena_v36_1      kid(g=0.866,cap=1.4,d=0.143) dad(d=0.1481) → 子胜
+  arena_v36_2      kid(g=0.71,cap=1.4,d=0.1773) dad(d=0.1481) → 子败
+  death_v36_2      个体死，账本在
+[同场复算] rerun_dad={'g_eff': 0.839, 'final_d': 0.1481, 'alive': True} 全部一致=True
+[cull 返回] winner={'g': 0.9, 'cap': 1.4, 'seed': 11, 'n_survivors': 2}
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+FINAL VERIFY: {"lines": 44, "errors": [], "chain_ok": true}
+
+=== 账本末三行 ===
+{"body": {"case": "arena_v36_2", "dad": {"alive": true, "cap": 2.0, "final_d": 0.1481, "g": 0.839, "g_eff": 0.839}, "kid": {"alive": true, "cap": 1.4, "final_d": 0.1773, "g": 0.71, "g_eff": 0.71}, "prev_sha": "fb3f4094a9e43f153cbff4bbcb06f0f7708f37a5e255833e69a9a6027d5089d2", "task": 5, "verdict": "子败"}, "sha": "77201eefb97e9ec12f19304524ae09a89e7e49567ea5cdfb2d9ccfeedb432cae"}
+{"body": {"case": "death_v36_2", "cause": "不胜父", "dead": {"cap": 1.4, "g": 0.71}, "prev_sha": "77201eefb97e9ec12f19304524ae09a89e7e49567ea5cdfb2d9ccfeedb432cae", "task": 5, "verdict": "个体死，账本在"}, "sha": "bff18de603f062ff515655be7f3b8a090de400ef0773eb2215e9ced774c53c38"}
+{"body": {"all_in_range": true, "arena_rows": [{"case": "arena_v36_0", "dad": {"alive": true, "cap": 2.0, "final_d": 0.1481, "g": 0.839, "g_eff": 0.839}, "kid": {"alive": true, "cap": 1.4, "final_d": 0.137, "g": 0.9, "g_eff": 0.9}, "prev_sha": "add63182a16d7286f868c6163d1d0505a805e4828823795524f6c34e51d28551", "task": 5, "verdict": "子胜"}, {"case": "arena_v36_1", "dad": {"alive": true, "cap": 2.0, "final_d": 0.1481, "g": 0.839, "g_eff": 0.839}, "kid": {"alive": true, "cap": 1.4, "final_d": 0.143, "g": 0.866, "g_eff": 0.866}, "prev_sha": "c2244f63dedff596dba8a1e3a46be6e9f210705f66e9b927e26e0f9405a656fa", "task": 5, "verdict": "子胜"}, {"case": "arena_v36_2", "dad": {"alive": true, "cap": 2.0, "final_d": 0.1481, "g": 0.839, "g_eff": 0.839}, "kid": {"alive": true, "cap": 1.4, "final_d": 0.1773, "g": 0.71, "g_eff": 0.71}, "prev_sha": "fb3f4094a9e43f153cbff4bbcb06f0f7708f37a5e255833e69a9a6027d5089d2", "task": 5, "verdict": "子败"}], "by": "本机执行者(v3.6配子认亲接单)", "cap_interval": [1.4, 1.4], "cap_note": "门封顶 gen>=5；本件不调用 self_catalyze、gen4 不生成，不无限扩代", "caps_distinct": [1.4], "change": "接入 brood v3.6(函数体一字未动)+最小壳；原样引入 arena/cull 作下游联动；认亲反事实/区间核算/cap饱和/生殖→竞技全真跑；不扩代", "chisel_gate_gen3": "PASS", "cull_exception": null, "dad": {"cap": 2.0, "g": 0.839, "seed": 42}, "finding": ["v3.6 修掉 v3.5『无父变异』：换 dad 同 seed 得不同一窝，parent_used=True；子代 g/cap 由 dad 乘 uniform(0.8,1.2) 再 clip，遗传+变异成立", "docstring 写『clip回(0.4,0.9)』只描述了 g 的区间；代码里 cap 实为 min(1.4,max(0.6,...))，口径不完整，如实记不改片段", "cap 饱和边界实测：父代 cap=2.0 已超上界，0.8*2.0=1.6>1.4，全部子代 cap 被压到 [1.4]，cap 维度变异被 clip 吃掉；g 仍在 [0.671,0.9] 内真实变异", "竞技联动结论见 arena_rows / winner；壳遵守不无限扩代，cull 只 return winner，未写 gen4、未 append winner 行(仅写进本变形行)"], "g_interval": [0.671, 0.9], "kids_other": [{"cap": 1.193, "g": 0.595, "id": 0, "seed": 11}, {"cap": 1.068, "g": 0.516, "id": 1, "seed": 22}, {"cap": 1.05, "g": 0.423, "id": 2, "seed": 33}], "kids_v36": [{"cap": 1.4, "g": 0.9, "id": 0, "seed": 11}, {"cap": 1.4, "g": 0.866, "id": 1, "seed": 22}, {"cap": 1.4, "g": 0.71, "id": 2, "seed": 33}], "new_rows": 4, "parent_used": true, "prev_sha": "bff18de603f062ff515655be7f3b8a090de400ef0773eb2215e9ced774c53c38", "same_arena_recheck": {"all_match": true, "rerun_dad": {"alive": true, "final_d": 0.1481, "g_eff": 0.839}}, "scope": "变形只发生在本账本行；brood_v36_原文.py.txt、homeostat_gen0/1/2/3.py 及此前接单件/片段原样未改", "seed": "random.seed(20261228+6)，在 import 之后重设；dad['seed']=42 同场序列", "task": "变形", "winner": {"cap": 1.4, "g": 0.9, "n_survivors": 2, "seed": 11}}, "sha": "8f0d092d422b7acba896f5bdcf154bd7c0e7d0d021836db8a05fd24fa81d3c1b"}
+
+BROOD_V36_RUN PASS
