@@ -1,0 +1,24 @@
+def mach_v411(led, E_B=0.125, steps=400, seeds=(11, 22, 33), ks=(1.0, 1.25)):
+    """v4.11 机器件：墙是承重墙还是隔断墙？
+    v4.9/4.10：墙=超稳定重选，软边 g≈2.0-2.05，CSD 时刻，落点 0.4-0.9。
+    本轮：内核复制件 homeostat_v22——重选包络旋钮 k（k=1.0 须与 v2.1 全等），
+    并排跑同网格（g∈[0.8,3.0]×0.2 × cap=2.0 × 3 seed, E_B=0.125）。
+    读数：谷是否右移、新带 B_d 是否有界、折叠是否仍发生。
+    墙承重 → 放开后 B_d 发散或稳态破；墙隔断 → 谷右移、机器照稳。
+    只测量只入册；内核 diff 与等价自检入契约行；
+    若内核重选无干净单旋钮（机制为涌现），报告机制阅读行、不改机器——诚实分支。"""
+    from homeostat_v22 import Homeostat as H22
+    for k in ks:
+        for j in range(12):
+            g = round(0.8 + 0.2 * j, 2)
+            bds, gfs = [], []
+            for s in seeds:
+                a = H22(g=g, cap=2.0, arena_seed=42, lineage_seed=s, k=k)
+                for _ in range(steps):
+                    a.step(E=E_B, field="B")
+                bds.append(round(a.B_d(), 4))
+                gfs.append(round(a.g, 4))
+            bds.sort()
+            led.append({"task": 411, "case": "mach_cell", "k": k, "g": g,
+                        "bds": bds, "b_med": bds[1], "g_finals": sorted(gfs)})
+    return True
