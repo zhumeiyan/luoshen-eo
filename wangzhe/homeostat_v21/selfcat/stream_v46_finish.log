@@ -1,0 +1,9 @@
+[续跑] 主账本行数=280 ; 首跑新增=31 ; 链=True
+  task46=4 (stream_gen=3, stop=1) ; arena2_s46=27
+  影子流逐代一致=True 停行一致=True
+  到达档=[0.45] ; 步数集合=[6, 10, 400] ; 越过0.48=[] ; 步数维致胜=0
+  case: 27行/27串/0重复 ; 死王当朝=[]
+  流代血统 stream_v46_lineage.jsonl 行=3
+
+变形行 sha= e9553fe4b903953b8525bdc061641852f56a471ca44914d0c13817325aa7fc91
+FINAL VERIFY: {"lines": 281, "errors": [], "chain_ok": true}
