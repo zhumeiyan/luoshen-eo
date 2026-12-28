@@ -1,0 +1,28 @@
+def dfield_v413(led, E_Ds=(0.40, 0.45, 0.48, 0.50, 0.55, 0.60),
+                steps=400, seeds=(11, 22, 33)):
+    """v4.13 测件：D 场地形——第二张地图。
+    v4.12：B 场落点改善全落在离决者身上，verdict 从不翻——选择压力主源在 D 场；
+    且爸爸 g=1.825 在 D 场也折（dad.D_d 差 18 处）——重选触发是状态条件、场依赖，
+    "g≥2.0 软边"只是 B 场的边。本轮测另一半地形：
+    网格：g∈[0.8,3.0]×0.2（12）× E_D 6 档 × 3 seed。
+    每格记 D_steps（离决步数或 400 封顶）的 min/med/max——离决步数是生死量。
+    读数：每档 E_D 的死亡线（活不过 400 步的最小 g）、死亡线随 E_D 的移法、
+    流到达档 0.45~0.48 的死亡线对照 g 峰 1.825、低 g 重选触发（r>0）计数与场依赖。
+    只测量只入册；读数进变形行；finding 禁预填。"""
+    for E_D in E_Ds:
+        for j in range(12):
+            g = round(0.8 + 0.2 * j, 2)
+            ds, rs = [], []
+            for s in seeds:
+                a = Homeostat(g=g, cap=2.0, arena_seed=42, lineage_seed=s)
+                for t in range(steps):
+                    if not a.alive:
+                        break
+                    a.step(E=E_D, field="D")
+                ds.append(t if not a.alive else steps)
+                rs.append(a.r)
+            ds.sort()
+            led.append({"task": 413, "case": "dfield_cell", "E_D": E_D, "g": g,
+                        "ds": ds, "d_min": ds[0], "d_med": ds[1], "d_max": ds[2],
+                        "r_counts": sorted(rs)})
+    return True
