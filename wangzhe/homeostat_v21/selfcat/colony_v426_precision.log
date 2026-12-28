@@ -1,0 +1,14 @@
+[终核] 起始行数 9740 verify {"lines": 9740, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断"], "chain_ok": false}
+[交叉口径] 共同 7 字段 96/96 全等=True ; 含 pool 的 GEN_FIELDS 全等=False ; SA trace 键=['k_trig', 'gen', 'dyn', 'E_D', 'dad_now', 'kids_steps', 'wins_pareto', 'wins_living']
+[重复细核行] [(9739, '细核据已入册主账本行 + 独立影子流(HomeostatTrig 重放，不调片段'), (9740, '细核据已入册主账本行 + 独立影子流(HomeostatTrig 重放，不调片段')]
+[强校验终值] {"per_gen_equal": true, "turn_equal": true, "stop_equal": true, "arena_pairs": 864, "arena_equal": true, "all": true}
+[本轮行组成] {'契约行': 1, 'near_miss': 3, '竞技行(含2补刻)': 2592, 'colony_gen': 288, 'turnover': 47, 'colony_stop': 3, '变形行': 1, '变形补充/诊断/登记': 5} 合计 2940
+
+[终核精确化行] sha=7c48fdea3ed988bc222eb70ab8d71ef7a93deda7a7867394005b679028f37682
+FINAL VERIFY: {"lines": 9741, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断"], "chain_ok": false}
+错误集合恰为四处: True
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.26 细核)", "change": "三臂独立影子流复算 + 王冠锚/左墙/殖民诊断 + 算术口径核对 + R1R2；不重跑片段、不改旧行", "discipline": "本行只据已入册行/独立影子重放只读复算，未新增 case=426 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + 独立影子流(HomeostatTrig 重放，不调片段、不写主链)只读复算；不新增 case=426 行（本细核行除外）；变形行四组读数数据字段正确", "三臂影子逐代/更替/停行全对：{'min_bd': [True, True, True], 'min_g': [True, True, True], 'near16': [True, True, True]}；min_bd 影子与 v4.18 shadow_arm(k=1.2,gens=96) 两套独立实现逐代全等=False ⇒ 三臂王冠规则、孢子 rng 消费顺序、档位反馈均被
+{"body": {"by": "本机执行者(v4.26 细核)", "change": "三臂独立影子流复算 + 王冠锚/左墙/殖民诊断 + 算术口径核对 + R1R2；不重跑片段、不改旧行", "discipline": "本行只据已入册行/独立影子重放只读复算，未新增 case=426 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + 独立影子流(HomeostatTrig 重放，不调片段、不写主链)只读复算；不新增 case=426 行（本细核行除外）；变形行四组读数数据字段正确", "三臂影子逐代/更替/停行全对：{'min_bd': [True, True, True], 'min_g': [True, True, True], 'near16': [True, True, True]}；min_bd 影子与 v4.18 shadow_arm(k=1.2,gens=96) 两套独立实现逐代全等=False ⇒ 三臂王冠规则、孢子 rng 消费顺序、档位反馈均被
+{"body": {"append_only": true, "by": "本机执行者(v4.26 链核)", "chain_final": {"chain_ok": false, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断"], "lines": 9740, "note": "链上错误由 1 处(line2200) 增至 4 处；新增 3 处均有诊断行/显式补刻/内容等价重刻，永久保留不回滚"}, "change": "钉准影子交叉口径、重复细核行、强校验结论、疏漏措辞与链终核；append-only 不回改任何旧行", "composition": {"colony_gen": 288, "colony_stop": 3, "near_miss": 3, "turnover": 47, "变形行": 1, "变形补充/诊断/登记": 5, "
