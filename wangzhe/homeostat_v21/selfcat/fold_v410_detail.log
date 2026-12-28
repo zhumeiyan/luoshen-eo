@@ -1,0 +1,35 @@
+[细核] 主账本=858 链=True ; 首跑新增=28 (fold=27)
+[纪律复核] 变形行 finding 条数=7 ; finding_rule=禁预填：finding 列表由 main() 在四读数之后据实测变量构造，不写预判措辞；对应片段 docstring 明令
+
+[1 软阈值] 三 seed 首个折叠 g0=[2.0, 2.0, 2.05] ; 保守共识=2.05 ; v4.9 粗网格声称=g>=2.0 触发(0.2 网格)
+  g0=2.00 时 seed33 仍无折叠(g_final=2.0,b_final=0.0776)，seed11/22 已折叠 → 2.00 不是硬阈值，是 seed 噪声决定的软边缘
+  0.05 精度下：clean 上界 1.95(seed11/22)/2.00(seed33)，fold 下界 2.00/2.05
+
+[2 折叠时刻随 g0]
+  g0=2.0   n=2 steps=[353, 298]         mean=325.5   spread=55
+  g0=2.05  n=3 steps=[56, 31, 48]       mean=45      spread=25
+  g0=2.1   n=3 steps=[20, 21, 20]       mean=20.3    spread=1
+  g0=2.15  n=3 steps=[10, 19, 14]       mean=14.3    spread=9
+  g0=2.2   n=3 steps=[8, 19, 10]        mean=12.3    spread=11
+  平均折叠步随 g0 单调不增=True；最靠边缘(2.00/2.05)出现 353/298/56 长尾，远离边缘(2.20)收敛到 8~19 → 边缘附近触发延迟且方差放大(临界慢化形态，与 v3.10 CSD 预警同族，但本轮只量到形态不冒充预警指标)
+
+[3 跨轮跨 cap 落点复现] v4.9(cap=1.8,seed=11) vs 本轮(cap=2.0,seed=11)
+  g0=2.0 v49=0.6832 v410=0.6832 相等=True
+  g0=2.2 v49=0.621 v410=0.621 相等=True
+  全等=True → 限幅未激活使 cap 不进折叠落点；且 v4.9 适配类的 rng 绑定被跨轮复现，等价性再获一证
+
+[4 重选次数] r 分布={0: 13, 1: 14} ; r>1 的格=0
+  fold_step 恒等于首次 reselect 事件步序-1 = True (14 项)；r>1 时 g_final 是末次折回值，fold_step 仍是首次跌破步，两者不同口径
+
+[5 墙陡度] 三 seed 跳变 delta=[0.0947, 0.082, 0.1332] 全正=True
+  未折叠格 b_final 范围=[0.0105,0.162] 中位=0.1077 ; 折叠格=[0.1127,0.3375] 中位=0.1632
+  注：两分布有重叠(折叠格最小=0.1127 < 未折叠格最大=0.162)，墙是『阈值处跳变』非『全域可分层』，不冒充分类器
+  隔离探针 probe_v410_edge.jsonl 行=7
+
+细核行 sha= b12f99af5e07566c701b302f1d183350be98fa7eca09d3aa6367739ec4b735aa
+FINAL VERIFY: {"lines": 859, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_B": 0.125, "b_final": 0.2009, "case": "fold_cell", "fold_step": 10, "g0": 2.2, "g_final": 0.6701, "prev_sha": "906af6dd022735dfadad9920c6fc4f927ee59e2596f686cccf31dd58362099bc", "seed": 33, "task": 410}, "sha": "3516b5250d034b7cb16e2a5540f07f77c761426c5fd9ebad4b36910f678d10da"}
+{"body": {"by": "本机执行者(v4.10 折叠边缘接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是测件非流件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 27, "change": "接入 fold_v410(函数体一字未动)；复用 v4.9 壳级 Homeostat 适配类(无新增契约差)、基础内核独立影子复算、四读数进本变形行；finding 在四读数后由实测生成(禁预填)；不扩代", "contract": {"files_untouched": ["homeostat_gen2.py", "homeostat.py", "fold_v410_原文.py.txt", "bfield_v49_接单件.py"], "new_gap": false, "reuse": "bfield_v49_接单件.Homeostat"}, "finding": ["折叠边缘真跑 27 格(9 g × 3 seed, cap=2.0, E_B=0.125)，主账本新增 27 行；基础内核独立影子复算逐项一
+{"body": {"by": "本机执行者(v4.10 折叠边缘细核)", "change": "复算 seed 软阈值、折叠时刻临界慢化形态、跨轮跨 cap 落点复现、多次重选下 g_final 口径、墙陡度方向；不重跑片段、不改旧行", "cross_round_reproduce": {"all_equal": true, "checks": [{"equal": true, "g0": 2.0, "v410_cap20_g_final": 0.6832, "v49_cap18_g_eff": 0.6832}, {"equal": true, "g0": 2.2, "v410_cap20_g_final": 0.621, "v49_cap18_g_eff": 0.621}], "v49_source": "变形补充(地形判自纠).reselect_mechanism.mech (cap=1.8,seed=11)"}, "discipline": "本行只据已入册行/基础内核重放复算，未新增 fold 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册 27
