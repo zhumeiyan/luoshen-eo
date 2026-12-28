@@ -1,0 +1,85 @@
+import builtins, hashlib, json, os, time, importlib.util
+
+def fault_v423(led, module_path, main_path=None, ledger_cls=None, probe_path=None,
+               scratch="/mnt/data/v423_fault.jsonl",
+               logpath="/mnt/data/v423_fault.log"):
+    """v4.23 停机件：append 内「写后验链失败即停机」反事实——v4.22 欠账在此构造。
+    v4.22：verify_chain 停机实证（篡改必 raise 报 [3]），append 内分支 CHAINFAIL=0——
+    写后验前磁盘变在单进程内不可自然构造。本轮显式注入，注入即登记、不冒充自然故障：
+    (1) 注入必触发：FaultInjector 子类在验证读（append 对账本路径的第 2 次 'r' open）
+        前改写末行 body 不改 sha → append 必 raise、CHAINFAIL=1；
+    (2) 无注入对照：裸 V2 append 照常 APPEND、CHAINFAIL 计数不增——两态分离；
+    (3) 篡改末态保留作证据：scratch 停机行 sha 断、verify_chain 报行；
+    (4) 持久化探针：壳按契约类级替换后，新 Ledger 实例 append 必须走硬化路径
+        ——判别用「坏行必拒」：拒写=硬化路径，写入成功=仍旧路，不冒充；
+    (5) 若传 main_path：换路前再对主链跑 verify_chain——必须仍恰 [2200]。
+    模块从 module_path 加载（v2 本体一字不动）；只算只入册；finding 禁预填。"""
+    spec = importlib.util.spec_from_file_location("hardened_v2", module_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    HW = mod.HardenedWriterV2
+    class FaultInjector(HW):
+        """注入器：验证读前改写末行——仅反事实测试用，不入生产。"""
+        def append(self, body):
+            real_open = builtins.open
+            state = {"r_opens": 0}
+            def hooked_open(path, mode="r", *a, **k):
+                if str(path) == str(self.path) and mode == "r":
+                    state["r_opens"] += 1
+                    if state["r_opens"] == 2:  # 验证读：先改写再打开
+                        with real_open(self.path, encoding="utf-8") as f:
+                            lines = f.readlines()
+                        row = json.loads(lines[-1])
+                        row["body"]["n"] = 999999  # 改 body 不改 sha
+                        lines[-1] = json.dumps(row, ensure_ascii=False) + "\n"
+                        with real_open(self.path, "w", encoding="utf-8") as f:
+                            f.writelines(lines)
+                return real_open(path, mode, *a, **k)
+            builtins.open = hooked_open
+            try:
+                return super().append(body)
+            finally:
+                builtins.open = real_open
+    for p in (scratch, logpath):
+        if os.path.exists(p):
+            os.remove(p)
+    res = {}
+    w = HW(scratch, logpath)
+    w.append({"task": 423, "case": "pre", "n": 0})
+    inj = FaultInjector(scratch, logpath)
+    raised, msg = False, None
+    try:
+        inj.append({"task": 423, "case": "fault", "n": 1})
+    except RuntimeError as e:
+        raised, msg = True, str(e)
+    res["fault_raised"] = raised
+    res["fault_msg"] = msg
+    with open(logpath, encoding="utf-8") as f:
+        events = [json.loads(l)["msg"].get("event") for l in f if l.strip()]
+    res["chainfail_count"] = events.count("CHAINFAIL")
+    w.append({"task": 423, "case": "post", "n": 2})  # 无注入对照
+    with open(logpath, encoding="utf-8") as f:
+        events2 = [json.loads(l)["msg"].get("event") for l in f if l.strip()]
+    res["append_ok_after"] = events2[-1] == "APPEND"
+    res["chainfail_count_final"] = events2.count("CHAINFAIL")
+    res["scratch_mismatch"] = w.verify_chain(scratch, halt=False)  # 停机行留证
+    if main_path:
+        res["main_mismatch"] = w.verify_chain(main_path, "GENESIS", halt=False)
+        res["main_gate_ok"] = res["main_mismatch"] == [2200]
+    if ledger_cls and probe_path:
+        if os.path.exists(probe_path):
+            os.remove(probe_path)
+        probe = ledger_cls(probe_path)  # 类级替换后的新实例
+        probe.append({"task": 423, "case": "persistence_probe", "n": 0})
+        refused = False
+        try:
+            probe.append({"task": 423, "case": "bad", 7: "int-key"})
+        except ValueError:
+            refused = True
+        res["probe_bad_refused"] = refused  # 拒写=硬化路径；写进去了=仍旧路
+        res["probe_gate_ok"] = refused
+        res["probe_mismatch"] = w.verify_chain(probe_path, "GENESIS", halt=False)
+    else:
+        res["persistence_probe"] = "未传 ledger_cls/probe_path，未探"
+    led.append({"task": 423, "case": "fault_selftest", **res})
+    return True
