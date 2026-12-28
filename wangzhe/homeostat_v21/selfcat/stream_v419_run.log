@@ -1,0 +1,39 @@
+[接单] 主账本起始行数=2203 链=False ; 只读快照=2203 行
+[纪律] 片段明令 finding 禁预填 → 变形行 finding 在四组读数之后由实测生成
+[R2 自遵守] 本轮壳脚本重定向用 `tee -a`，禁止 `>` 覆盖日志
+
+[契约行] sha=4971577e161d351cf22eb3c00d2ece79b9f4c1add989d8e9214946708d4d231b
+[链上规则基准] canon=json.dumps(body, ensure_ascii=False, sort_keys=True) 默认分隔符(', ', ': ') ; sha=sha256(canon(body).encode()).hexdigest()
+
+[audit_v419 主跑] 返回=True ; 新增 3 行 (case=419 -> ['audit_mismatch', 'audit_split', 'audit_rules'])
+[片段 (a)] mismatch 行数=2203 / n_lines=2203 ; isolated_break=False ; 首 8 行=[1, 2, 3, 4, 5, 6, 7, 8] ; 末 8 行=[2196, 2197, 2198, 2199, 2200, 2201, 2202, 2203]
+[片段 (b)] prefix_chain_ok=False suffix_chain_ok=False break_lines=[2200]
+[片段 (d)] R1=入册 dict 键一律字符串化；Counter 先转 sorted items 再入册 ; R2=壳脚本重定向必须 append 或 tee 留档，禁止 > 覆盖日志
+
+[(a) 分支判定] 规则不一致支
+[差异登记行] sha=ec6cd2a0dd5d98a34f865d54994a22d971c10d11828bd5d3204b5a2edf006e33
+   ① 分隔符：片段 separators=(',',':') 紧凑；链上默认 (', ', ': ')
+   ② prev 前缀：片段 sha(prev + ':' + canon)；链上 sha 不含 prev
+   ③ 链字段：链上用 body['prev_sha'] 单独查连续，片段不查
+
+[适配重验(链上规则)] 全 2208 行 ; mismatch=[2200] ; prev_sha 断=[] ; isolated_break=True
+  (b) prefix[1, 2199]_ok=True suffix[2201, 2208]_ok=True
+  (c) 规范化重刻行=[{'line': 2202, 'in_suffix': True, 'sha_ok': True, 'prev_sha_ok': True, 'all_str_keys': True}]
+  (c) 重刻 vs 原细核行={'orig_line': 2200, 'recanon_line': 2202, 'differing_keys': ['by', 'change', 'finding', 'prev_sha', 'task'], 'ceiling_D_steps_equal': True}
+[适配重验行] sha=413faf6857b423fcfe90952e1700b70ebee3a453bb8326b7f0e929df4ae30b3d
+
+[R1 片段 (a)] {'n_mismatch': 2203, 'n_lines': 2203, 'isolated_break': False, 'branch': '规则不一致支', 'first': [1, 2, 3, 4, 5, 6, 7, 8], 'last': [2196, 2197, 2198, 2199, 2200, 2201, 2202, 2203], 'fragment_split': {'prefix_chain_ok': False, 'suffix_chain_ok': False, 'break_lines': [2200]}}
+[R2 适配 (a)(b)] {'mismatch_lines': [2200], 'prev_sha_break_lines': [], 'isolated_break': True, 'prefix': {'range': [1, 2199], 'chain_ok': True}, 'suffix': {'range': [2201, 2208], 'chain_ok': True}}
+[R3 重刻 (c)] {'rows': [{'line': 2202, 'in_suffix': True, 'sha_ok': True, 'prev_sha_ok': True, 'all_str_keys': True}], 'equiv': {'orig_line': 2200, 'recanon_line': 2202, 'differing_keys': ['by', 'change', 'finding', 'prev_sha', 'task'], 'ceiling_D_steps_equal': True}, 'in_suffix': True, 'self_ok': True}
+[R4 两规 (d)] {'R1': '入册 dict 键一律字符串化；Counter 先转 sorted items 再入册', 'R2': '壳脚本重定向必须 append 或 tee 留档，禁止 > 覆盖日志', 'contract_sha': '4971577e161d351cf22eb3c00d2ece79b9f4c1add989d8e9214946708d4d231b', 'rules_row_sha': '413faf6857b423fcfe90952e1700b70ebee3a453bb8326b7f0e929df4ae30b3d', 'basis': 'v4.18 line2200 事故 + v4.11/4.13-16/4.18 三次 traceback 丢失', 'self_compliance': '本轮 tee -a 留档，日志不覆盖'}
+
+[变形行] sha=225e6f75234d62a5bac2a68002f729f89a93dcbda3fa030fb7e5993e42e4cbe0
+FINAL VERIFY: {"lines": 2210, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误是否仅第 2200 行: True
+
+=== 主账本末三行 ===
+{"body": {"action": "即停报差异；壳侧按链上规则适配登记后重验（不改片段）", "append_only": true, "by": "本机执行者(v4.19 差异登记)", "case": "audit_rule_diff", "chain_rule": {"canon": "json.dumps(body, ensure_ascii=False, sort_keys=True) 默认分隔符(', ', ': ')", "link": "body['prev_sha'] = 上一行 sha 或 'GENESIS'；sha 本身不含 prev 前缀", "sha": "sha256(canon(body).encode()).hexdigest()", "source": "homeostat_gen0.Ledger.append / brood_arena_cull_接单件.verify", "verify": "逐行查 prev_sha 连续 + sha == sha256(canon(body))"}, "differences": ["① 分隔符：片段 separators=(',',':') 紧凑；链上默认 (', ', ': ')", "② prev 前缀：片段 sha(prev + ':' + canon)；链上 sha 不含 prev", "③ 
+{"body": {"by": "本机执行者(v4.19 适配重验)", "case": "audit_adapted_verify", "change": "片段 (a) 第二分支：壳侧按链上规则适配登记后重验；不改片段、不回改链上旧行", "discipline": "适配重验是壳级独立复算，不冒充片段在该口径下的输出", "isolated_break": true, "mismatch_lines": [2200], "n_lines": 2208, "prefix": {"chain_ok": true, "range": [1, 2199]}, "prev_sha": "ec6cd2a0dd5d98a34f865d54994a22d971c10d11828bd5d3204b5a2edf006e33", "prev_sha_break_lines": [], "recanon_self_check": [{"all_str_keys": true, "in_suffix": true, "line": 2202, "prev_sha_ok": true, "sha_ok": true}], "recanon_vs_orig": {"ceiling_D_steps_equal": true, "differing_keys": ["by", "change", "findi
+{"body": {"adapted_row_sha": "413faf6857b423fcfe90952e1700b70ebee3a453bb8326b7f0e929df4ae30b3d", "by": "本机执行者(v4.19 全链体检接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是只读验链测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 audit_v419(函数体一字未动)；契约行(R1/R2+链上规则基准)先入册；真跑片段 3 行 audit_*；(a) 第二分支即停报差异、壳侧按链上规则适配登记后重验；四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "4971577e161d351cf22eb3c00d2ece79b9f4c1add989d8e9214946708d4d231b", "diff_row_sha": "ec6cd2a0dd5d98a34f865d54994a22d971c10d11828bd5d3204b5a2edf006e33", "finding": ["验链件 audit_v419 真跑(片段函数体一字未动)：零新格、全账本 2203 行逐行重算；契约行(R1/R2+链上规则基准)先入册 sha=497
+
+AUDIT_V419_RUN PASS
