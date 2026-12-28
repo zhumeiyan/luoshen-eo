@@ -1,0 +1,7 @@
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.283, "g": 1.455}, "gen": 0, "lineage": "v4.3 活者流", "wins_living": 2, "wins_pareto": 2}
+{"E_D": 0.5, "crown_rule": "alive_only", "dad_now": {"cap": 2.283, "g": 1.455}, "gen": 1, "lineage": "v4.3 活者流", "wins_living": 0, "wins_pareto": 1}
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.488, "g": 1.591}, "gen": 2, "lineage": "v4.3 活者流", "wins_living": 3, "wins_pareto": 3}
+{"E_D": 0.5, "crown_rule": "alive_only", "dad_now": {"cap": 2.488, "g": 1.591}, "gen": 3, "lineage": "v4.3 活者流", "wins_living": 0, "wins_pareto": 2}
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.463, "g": 1.63}, "gen": 4, "lineage": "v4.3 活者流", "wins_living": 2, "wins_pareto": 2}
+{"E_D": 0.5, "crown_rule": "alive_only", "dad_now": {"cap": 2.463, "g": 1.63}, "gen": 5, "lineage": "v4.3 活者流", "wins_living": 0, "wins_pareto": 1}
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.463, "g": 1.63}, "gen": 6, "lineage": "v4.3 活者流", "wins_living": 0, "wins_pareto": 0}
