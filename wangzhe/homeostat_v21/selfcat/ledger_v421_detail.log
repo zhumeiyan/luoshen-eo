@@ -1,0 +1,21 @@
+[细核] 主账本=4185 ; 本轮新增=4 ; finding=9 条
+
+[1 器官(1) 写时验键] {'refuse_events': 1, 'refuse_bad_keys': ['.7'], 'normalize_events': 1, 'norm_bad_keys': ['.7'], 'norm_row_keys': ['7', 'case', 'prev_sha', 'task'], 'int_key_became_string': True, 'no_int_keys_anywhere': True, 'refused_row_absent': True}
+[2 器官(2) 写后当场验链] {'append_events': 6, 'append_ok_all': True, 'chainfail_events': 0, 'each_append_sha_matches_scratch': True, 'positive_path_only': True}
+  ⇒ 正路每次写完当场重算 sha 一致；CHAINFAIL 分支 0 次 ⇒ 『不符即停机』只验代码在位，未构造反事实复现(不冒充已验停机行为)
+[3 器官(3) 日志 append] lines=8 时间戳不减=True 事件序=['APPEND', 'APPEND', 'APPEND', 'APPEND', 'APPEND', 'REFUSE', 'NORMALIZE', 'APPEND'] traceback 留档=True
+[4 器官(4) 自检] {'scratch_rows': 6, 'chain_verified': True, 'prev_chain_ok': True, 'first_prev_sha': '', 'tamper_detected': True, 'tamper_sha_book': 'de87f699e0f96e93a84bff68be859a72fce1b5d308e040f6b1b6c105d555da09', 'tamper_sha_recalc': 'e22def04949c535dba5bfe76b20ddd8acf9bc1bdb0846c5fbdf9255a264fbf88', 'cases': ['selftest', 'selftest', 'selftest', 'selftest', 'selftest', 'norm']}
+
+[5 R1 主链本轮 4 新行] 非字符串键={} 全合规=True
+[6 链] {"lines": 4185, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[7 纪律] 契约行先入册、片段函数体一字未动、两次 EIO 失败原样入册并留档、根因诊断+壳级 open 适配登记后片段自身续跑通过、四组读数进变形行、finding 在读数后生成、append-only 不回改 line2200
+  隔离探针 probe_v421_writer.jsonl 行=10
+
+细核行 sha=42e60fa96846d942505cb0677665a07dada13cb6331a39b52142b19e4a7d1d8f
+FINAL VERIFY: {"lines": 4186, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
+
+=== 主账本末三行 ===
+{"body": {"all_str_keys": true, "bad_refused": true, "case": "writer_selftest", "chain_verified": true, "good_rows_ok": true, "log_lines": 8, "normalized_written": true, "prev_chain_ok": true, "prev_sha": "32579d9da99f2fdfbf97b6e6913b88fca6b8c4046b49c7819adcc16810abbb7e", "tamper_detected": true, "task": 421}, "sha": "1099a525c2f6f4f49adbcf0c5561ef9283bdc27bc01a6aa986a46cced472188a"}
+{"body": {"adapted_runs": 1, "by": "本机执行者(v4.21 硬化写入器接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是工具件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 ledger_v421(函数体一字未动)；契约行先入册；两次 EIO 失败原样入册后根因诊断 + 壳级 open 适配；片段续跑自检 + 独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "c23b09ff419fd0eb8ccb4e10046f8375ea7a5fa064e9cc7e09cba6b922ed5fcd", "diag_sha": "32579d9da99f2fdfbf97b6e6913b88fca6b8c4046b49c7819adcc16810abbb7e", "failed_runs": 2, "finding": ["工具件
+{"body": {"R1_n_rows": 4, "R1_new_rows_clean": true, "by": "本机执行者(v4.21 细核)", "chain_errors": ["line2200: sha mismatch"], "change": "逐项复算四器官证据、钉准器官(2) 未被反事实测的边界、主链 R1/链唯一错误；不重跑片段、不改旧行", "discipline": "本行只据已入册行/交付证据只读复算，未新增 case=421 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + scratch/log 交付证据只读复算；不重跑片段、不新增 case=421 行；变形行四组读数数据字段正确", "器官(1) 写时验键实证：REFUSE 事件 1 次(bad_keys=['.7'])、被拒行确未落盘=True；auto_normalize 显式放行 NORMALIZE 1 次，int 键 7 变成字符串 '7'=True，scratch 全行递归
