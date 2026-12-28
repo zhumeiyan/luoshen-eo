@@ -1,0 +1,14 @@
+[诊断] 主账本=2200 行 ; verify={"lines": 2200, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[根因] 写入时 body 含 int 键 ceiling.D_steps=[6, 8, 10, 12, 14, 26]；json.dumps(sort_keys=True) 按数值序 → 文件 sha=fe98988e1e8179207e8a930903ccf19ea6567684ac0643216b8bae638aaa9afc
+      json.loads 后键变字符串，verify 重算 sort_keys=True 按字典序=['10', '12', '14', '26', '6', '8'] → d5ab848f5513abe3f9fae874da2ad872de3e654fb39bfa496fdac49002423b8d
+      写入 sha 复现=True ; 规范 sha 复现=True ; 两字符串相等=False
+
+[诊断行] sha=ebed10a549308900fb008670d2bfae4b63df61bcfcd9880a223eefc9fc5ac0fc
+[规范化重刻] sha=bedf3ababefa15d6443844644d0700f1923d11ba09dddc5a8fd459a74e0c59db ; 非字符串键=[] ; 该行 sha 自验=True
+FINAL VERIFY: {"lines": 2202, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误是否仅第 2200 行: True
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.18 细核)", "ceiling": {"D_steps": {"6": 13, "8": 19, "10": 1, "12": 2, "14": 2, "26": 1}, "kid_ge_197_rows": 38, "new_ceiling": "≈1.97", "v416_old": "≈1.93~1.95", "verdicts": {"子败": 38}}, "change": "复算三问、v4.12 包络旋钮对照、骨架/逐代分叉、全量 events 分叉、救援重放与 v4.17 种群差、新天花板；不重跑片段、不改旧行", "discipline": "本行只据已入册行/壳级重放复算，未新增 case=418 行、未重跑片段、未改链上旧行", "events_fork": {"causal_discipline": "机器变体对机器变体，不冒充纯阈值因果", "content_diff": 36, "count_diff": 14, "n": 2
+{"body": {"append_only": true, "bad_line": 2200, "bad_sha_written": "fe98988e1e8179207e8a930903ccf19ea6567684ac0643216b8bae638aaa9afc", "by": "本机执行者(v4.18 链核)", "canonical_sha": "d5ab848f5513abe3f9fae874da2ad872de3e654fb39bfa496fdac49002423b8d", "change": "核实细核行 sha mismatch 根因；append-only 不回改第 2200 行；另刻规范化重刻行(内容等价、键全字符串化)", "discipline": "链上错误永久保留；只追加诊断与规范化重刻", "finding": ["链上唯一错误 line2200: sha mismatch，chain_ok=False；主跑契约行/两臂/变形行 2199 行链完好，细核行内容完整未损", "根
+{"body": {"by": "本机执行者(v4.18 链核)", "ceiling": {"D_steps": {"10": 1, "12": 2, "14": 2, "26": 1, "6": 13, "8": 19}, "kid_ge_197_rows": 38, "new_ceiling": "≈1.97", "v416_old": "≈1.93~1.95", "verdicts": {"子败": 38}}, "change": "细核行内容等价重刻：唯一差别是 ceiling.D_steps 键由 int 改字符串（JSON 读回后的规范形态）；解决 sort_keys 数值序/字典序歧义", "discipline": "本行只据已入册行/壳级重放复算，未新增 case=418 行、未重跑片段、未改链上旧行", "events_fork": {"causal_discipline": "机器变体对机器变体，不冒充纯阈值因果", "content_diff": 36, "count_diff":
