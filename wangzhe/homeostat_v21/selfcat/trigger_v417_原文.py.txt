@@ -1,0 +1,53 @@
+def trigger_v417(led, k_trig=1.2, steps=400):
+    """v4.17 测件：触发墙——第二堵墙的承重测试（v4.11 方法论用于触发阈值）。
+    v4.11：落点包络是隔断墙（uniform(0.4,0.9)×k，机器照稳、折叠照发生）。
+    v4.16：天花板是 D 侧悬崖≈1.93~1.95——悬崖=触发器+落点：高 g 过驱动→触发重选
+    →落到 0.4~0.9→D 场欠驱动死。落点动过了，触发器没动。
+    本轮：触发阈值 abs(S-H)>0.5 → >0.5*k_trig（k_trig=1.2 ⇒ 0.6）——
+    诚实分支判据照 v4.11：源码唯一字面量 0.5、单点消费 ⇒ 干净单旋钮 ⇒ 主分支建 v23。
+    契约行先入册：diff + k_trig=1.0 全网格 36 组等价 + sha 先于主跑。
+    主测：B 网格 12g×3seed（稳定性/折叠格/CSD 时刻）+
+    D 悬崖细格 g∈[1.85,2.00]×0.025×E_D{0.45,0.48}×3seed（悬崖移吗）。
+    判词：load_bearing or partition——触发器是第二堵墙。
+    只测量只入册；读数进变形行；finding 禁预填。"""
+    # B 网格（E_B=0.125 照 v4.9；稳定性、折叠格、CSD 时刻）
+    for j in range(12):
+        g = round(0.8 + 0.2 * j, 2)
+        bds, folds, deps, fsteps = [], 0, 0, []
+        for s in (11, 22, 33):
+            a = Homeostat(g=g, cap=2.0, arena_seed=42, lineage_seed=s)
+            fold_step = None
+            for t in range(steps):
+                if not a.alive:
+                    deps += 1
+                    break
+                a.step(E=0.125, field="B")
+                if a.r > 0 and fold_step is None:
+                    fold_step = t + 1
+            if fold_step is not None:
+                folds += 1
+                fsteps.append(fold_step)
+                led.append({"task": 417, "case": "trigger_fold", "g0": g, "seed": s,
+                            "fold_step": fold_step, "g_final": round(a.g, 4)})
+            bds.append(abs(a.S - a.H))
+        led.append({"task": 417, "case": "trigger_bcell", "g": g, "folds": folds,
+                    "bds_max": round(max(bds), 4), "departures": deps,
+                    "fold_steps": sorted(fsteps)})
+    # D 悬崖细格（g∈[1.85,2.00]×0.025，E_D 两档）
+    for E_D in (0.45, 0.48):
+        for j in range(7):
+            g = round(1.85 + 0.025 * j, 3)
+            ds, rs = [], []
+            for s in (11, 22, 33):
+                a = Homeostat(g=g, cap=2.0, arena_seed=42, lineage_seed=s)
+                for t in range(steps):
+                    if not a.alive:
+                        break
+                    a.step(E=E_D, field="D")
+                ds.append(t if not a.alive else steps)
+                rs.append(a.r)
+            ds.sort()
+            led.append({"task": 417, "case": "trigger_dcliff", "E_D": E_D, "g": g,
+                        "ds": ds, "d_min": ds[0], "d_med": ds[1], "d_max": ds[2],
+                        "r_counts": sorted(rs)})
+    return True
