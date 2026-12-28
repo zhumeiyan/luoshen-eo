@@ -1,0 +1,32 @@
+[细核] 主账本=9738 ; 本轮新增=2938 ; finding=11 条
+[影子流] 三臂重放完成；逐代/更替/停行核对:
+  min_bd: 逐代=True 更替=True 停行=True 全=True ; reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5]
+  min_g: 逐代=True 更替=True 停行=True 全=True ; reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6]
+  near16: 逐代=True 更替=True 停行=True 全=True ; reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6]
+  min_bd 影子 vs v4.18 shadow_arm(k=1.2,96) 逐代全等=False
+
+[诊断 min_bd] 王 g [0.969,1.974] 均值=1.7497 中位=1.825 ; B谷1.8-1.9=5 近1.6=12 <1.647=23
+  E_D hist={'0.45': 36, '0.46': 16, '0.47': 15, '0.48': 22, '0.49': 3, '0.5': 4} ; reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5] ; rule={'升档': 36, '保持': 60} ; dynasties=21 turnovers=20 spore={'random': 14, 'history': 6}
+  0.50 档={'n_gen': 4, 'n_hi': 4, 'hi_with_dead': 4, 'hi_dad_g': [1.75, 1.966, 1.966, 1.966], 'all400_gens': []} ; stop=gens封顶 max_crowned_g=1.974
+
+[诊断 min_g] 王 g [0.892,1.968] 均值=1.5356 中位=1.539 ; B谷1.8-1.9=0 近1.6=21 <1.647=60
+  E_D hist={'0.45': 24, '0.46': 12, '0.47': 4, '0.48': 5, '0.49': 4, '0.5': 4, '0.55': 26, '0.6': 17} ; reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6] ; rule={'升档': 45, '保持': 34, '降档': 17} ; dynasties=12 turnovers=11 spore={'random': 7, 'history': 4}
+  0.50 档={'n_gen': 4, 'n_hi': 1, 'hi_with_dead': 0, 'hi_dad_g': [1.679], 'all400_gens': [5, 20, 48, 79]} ; stop=gens封顶 max_crowned_g=1.968
+
+[诊断 near16] 王 g [0.97,1.97] 均值=1.7438 中位=1.785 ; B谷1.8-1.9=0 近1.6=22 <1.647=32
+  E_D hist={'0.45': 33, '0.46': 15, '0.47': 9, '0.48': 8, '0.49': 11, '0.5': 11, '0.55': 5, '0.6': 4} ; reached=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6] ; rule={'升档': 41, '保持': 51, '降档': 4} ; dynasties=17 turnovers=16 spore={'random': 10, 'history': 6}
+  0.50 档={'n_gen': 11, 'n_hi': 10, 'hi_with_dead': 9, 'hi_dad_g': [1.768, 1.944, 1.961, 1.961, 1.961, 1.722, 1.937, 1.966, 1.966, 1.966], 'all400_gens': [12, 22]} ; stop=gens封顶 max_crowned_g=1.97
+
+[(e) 判读] C 殖民 0.55/0.60=True ; B 左墙输入={'max_E': 0.6, 'min_dad_g': 0.892, 'mean_dad_g': 1.5356, 'below_1647': 60, 'at050': {'n_gen': 4, 'n_hi': 1, 'hi_with_dead': 0, 'hi_dad_g': [1.679], 'all400_gens': [5, 20, 48, 79]}, 'reached': [0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6]}
+
+[R1] 2938 新行非字符串键全空=True ; 影子三臂全对=True ; 交叉=False ; 链=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断']
+  隔离探针 probe_v426_colony.jsonl 行=5
+
+细核行 sha=2544fb13a27ae521642f76592dc4f1aa8709c68898f62db4e9fabd912be68b65
+FINAL VERIFY: {"lines": 9739, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断"], "chain_ok": false}
+错误仅2200行: False
+
+=== 主账本末三行 ===
+{"body": {"arena_rows": 2590, "arms": ["min_bd", "min_g", "near16"], "by": "本机执行者(v4.26 链核)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是殖民件，不调用 self_catalyze、gen4 不生成、不写生产代血统", "case_note": "变形行规范化重刻：与 line9733 内容等价（仅去 prev_sha），链正确；line9733 陈旧 prev_sha 错误永久保留不回改", "change": "接入 colony_v426(函数体一字未动)；契约行(同机绑定+只读视图+三臂 crown+R1R2)先入册；三臂真跑 96 代 + 强校验 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "colony_gen_rows": 288, "contract_sha": "37267b85e9f432391d1b4fd38245bd54f96cc
+{"body": {"R2": {"log": "colony_v426_run.log (tee -a)", "note": "主跑 rc=0 无 traceback；诊断与补刻过程全部入册留档", "traceback_or_diag_kept": true}, "append_only": true, "by": "本机执行者(v4.26 链核)", "change": "登记三笔壳疏漏；只追加登记行，不回改旧行、不重跑主流程", "finding": ["四笔壳疏漏逐笔登记：双 Ledger 实例 / PAT426 regex / 两条落盘行丢失 / strong_check.pairs 组号；均不是片段函数体错误，片段 colony_v426 一字未动；收口首跑 rc=1 发生在任何 append 之前，主账本未变、无重复入册行", "R2 生效：本轮主跑日志 tee -a 留档，诊断/补刻/重刻/疏漏登记全过程入册，不像 v4.11/v4.13-16/v4.18 那样被 > 覆盖丢失", "链上
+{"body": {"by": "本机执行者(v4.26 细核)", "change": "三臂独立影子流复算 + 王冠锚/左墙/殖民诊断 + 算术口径核对 + R1R2；不重跑片段、不改旧行", "discipline": "本行只据已入册行/独立影子重放只读复算，未新增 case=426 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + 独立影子流(HomeostatTrig 重放，不调片段、不写主链)只读复算；不新增 case=426 行（本细核行除外）；变形行四组读数数据字段正确", "三臂影子逐代/更替/停行全对：{'min_bd': [True, True, True], 'min_g': [True, True, True], 'near16': [True, True, True]}；min_bd 影子与 v4.18 shadow_arm(k=1.2,gens=96) 两套独立实现逐代全等=False ⇒ 三臂王冠规则、孢子 rng 消费顺序、档位反馈均被
