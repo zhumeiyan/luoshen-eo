@@ -1,0 +1,10 @@
+def brood(dad, seed_bank=(11, 22, 33)):
+    """v3.6：配子认亲。从父代出发乘性扰动±20%，clip回(0.4,0.9)。
+    遗传+变异，不再抽签。本函数只生殖，不竞技不判决。"""
+    kids = []
+    for i, sd in enumerate(seed_bank):
+        kids.append({
+            "id": i, "seed": sd,
+            "g": min(0.9, max(0.4, round(uniform(0.8, 1.2) * dad["g"], 3))),
+            "cap": min(1.4, max(0.6, round(uniform(0.8, 1.2) * dad["cap"], 3)))})
+    return kids
