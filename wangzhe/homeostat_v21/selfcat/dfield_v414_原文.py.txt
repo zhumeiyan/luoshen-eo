@@ -1,0 +1,30 @@
+def dfield_v414(led, E_Ds=(0.45, 0.48), caps=(1.8, 2.0, 2.2, 2.4),
+                steps=400, seeds=(11, 22, 33)):
+    """v4.14 测件：D 窗的 cap 维——最后一张没读的图。
+    v4.13：D 场存活窗 [1.0,1.8]（E_D≤0.45）/[1.2,1.8]（0.48~0.50），高 g 死线恒 2.0——
+    但那是 cap=2.0 的窗。cap 在 B 场全死（v4.11），在 D 场是活维（弹药库）。
+    红皇后止步 g=1.825、cap≈2.3——恰在本网格没测的 (g,cap) 间隙：
+    E_D=0.48 处 cap=2.0 的窗 [1.2,1.8] 装不下 1.825，王靠 cap≈2.3 活着。
+    本轮：E_D∈{0.45,0.48}（流的到达带）× cap 4 档 × g∈[0.8,3.0]×0.2 × 3 seed，
+    读运河在 (g,cap) 里的形：右岸随 cap 右移吗？cap=2.2/2.4 的右岸在哪？
+    1.825 是不是恰好贴在它 cap 档的右岸上？
+    只测量只入册；读数进变形行；finding 禁预填。"""
+    for E_D in E_Ds:
+        for cap in caps:
+            for j in range(12):
+                g = round(0.8 + 0.2 * j, 2)
+                ds, rs = [], []
+                for s in seeds:
+                    a = Homeostat(g=g, cap=cap, arena_seed=42, lineage_seed=s)
+                    for t in range(steps):
+                        if not a.alive:
+                            break
+                        a.step(E=E_D, field="D")
+                    ds.append(t if not a.alive else steps)
+                    rs.append(a.r)
+                ds.sort()
+                led.append({"task": 414, "case": "dwindow_cell", "E_D": E_D,
+                            "cap": cap, "g": g, "ds": ds,
+                            "d_min": ds[0], "d_med": ds[1], "d_max": ds[2],
+                            "r_counts": sorted(rs)})
+    return True
