@@ -1,0 +1,40 @@
+def cliff_v428(led, dad, k_trig, E_D=(0.61, 0.62, 0.63, 0.64), gs=None, seeds=12):
+    """v4.28 地图件：悬崖精测——真天花板钉在 (0.60, 0.65] 的哪一档（本臂 k_trig 由壳绑定）。
+    v4.25：0.60 窗 [1.1,1.925]（宽 0.825）；v4.27：0.65 起全闭（0/49 活格、
+    逐 seed 全 [4]、击穿步数与 g 无关），max_abs(S-H) 0.7297→1.0508——
+    0.60→0.65 一步由宽窗变悬崖，中间未测。
+    本轮：E_D ∈ {0.61,0.62,0.63,0.64} × g 细格 0.80~2.00 步 0.025（49 格全谱）
+    × 12 seed × k1.2（0.65 之上对照不判别，k1.0 不设对照）——
+    (a) 悬崖在哪一档：首个全闭档；此前各档窗/右岸/活格数；
+    (b) 断崖还是斜坡：闭窗前夜有没有中间态死步（>4 且 <400 的 seed）——
+        死步谱从分叉到全 [4] 的过渡形状；
+    (c) 击穿时间性复核：各档 distinct 死步、与 g 的无关性（同档各 g 死步同否）；
+    (d) 真天花板判定：闭窗档 X ⇒ 入册「可居世界 = [0.40, X)」，表盘即世界。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    out = {}
+    for E in E_D:
+        rows, dist = {}, {}
+        for g in gs:
+            ds = []
+            for s in range(seeds):
+                kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+                r = arena_v38(led, kid, dad,
+                              f"s428_k{int(k_trig*100)}_E{int(E*100)}_g{int(g*1000)}_s{s}",
+                              E_D=E)
+                ds.append(r[1][1])
+            ds.sort()
+            rows[g] = ds[len(ds) // 2]
+            dist[f"{g:.3f}"] = sorted(set(ds))
+        alive = [g for g in gs if rows[g] == 400]
+        all_ds = sorted({d for g in gs for d in [rows[g]]} | set())
+        out[f"E{E}"] = {
+            "window": [min(alive), max(alive)] if alive else "空（全离决）",
+            "alive_cells": len(alive),
+            "grid_median": {f"{g:.3f}": rows[g] for g in gs},
+            "per_g_distinct": dist,
+        }
+    led.append({"task": 428, "case": "cliff_map", "k_trig": k_trig,
+                "map": out, "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
