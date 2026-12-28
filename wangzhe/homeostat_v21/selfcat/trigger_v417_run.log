@@ -1,0 +1,33 @@
+[接单] 主账本起始行数=1661 链=True
+[诚实分支] 执行源码唯一 0.5 字面量、单点消费 ⇒ 干净单旋钮 ⇒ 主分支建 homeostat_v23.py(不走涌现分支)
+[契约差] 片段不传 k_trig；壳 partial(HomeostatV23, k_trig=1.2) 绑定全局 Homeostat(v4.12 同款例外)
+[纪律] 片段明令 finding 禁预填 → 变形行 finding 在四组读数之后由实测生成
+
+[契约行] sha=ca8b1fa1340df44ff6815e325f17a3cbac1531c9373bf4f988f0ea3545641a7a ; diff=263 行 ; 等价自检 36 组全等=True ; v23 sha=a41b29dff1d93985
+[影子复算] v23@1.2 直接重放：B=12 格 / fold=16 行 / D=14 格
+
+[trigger_v417 主跑] 返回=True ; 新增 42 行 (bcell=12 fold=16 dcliff=14)；影子逐项一致=True
+  g=0.8   folds=0 bds_max=0.2033  deps=0 fold_steps=[]
+  g=1.0   folds=0 bds_max=0.1693  deps=0 fold_steps=[]
+  g=1.2   folds=0 bds_max=0.1474  deps=0 fold_steps=[]
+  g=1.4   folds=0 bds_max=0.1364  deps=0 fold_steps=[]
+  g=1.6   folds=0 bds_max=0.1333  deps=0 fold_steps=[]
+  g=1.8   folds=0 bds_max=0.1478  deps=0 fold_steps=[]
+  g=2.0   folds=1 bds_max=0.4994  deps=0 fold_steps=[337]
+  g=2.2   folds=3 bds_max=0.2638  deps=0 fold_steps=[11, 13, 20]
+  g=2.4   folds=3 bds_max=0.2086  deps=0 fold_steps=[7, 7, 12]
+  g=2.6   folds=3 bds_max=0.2502  deps=0 fold_steps=[5, 5, 7]
+  g=2.8   folds=3 bds_max=0.3173  deps=0 fold_steps=[4, 5, 6]
+  g=3.0   folds=3 bds_max=0.3173  deps=0 fold_steps=[4, 4, 5]
+  E_D=0.45  d_med by g=[(1.85, 400), (1.875, 400), (1.9, 400), (1.925, 400), (1.95, 400), (1.975, 400), (2.0, 400)]
+  E_D=0.48  d_med by g=[(1.85, 400), (1.875, 400), (1.9, 400), (1.925, 400), (1.95, 400), (1.975, 400), (2.0, 100)]
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/trigger_v417_接单件.py", line 360, in <module>
+    main()
+  File "/data/workspace/homeostat_v21/selfcat/trigger_v417_接单件.py", line 271, in main
+    R = readings(newrows, contract)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/trigger_v417_接单件.py", line 189, in readings
+    "v23_sha": contract["v23_sha"],
+               ~~~~~~~~^^^^^^^^^^^
+KeyError: 'v23_sha'
