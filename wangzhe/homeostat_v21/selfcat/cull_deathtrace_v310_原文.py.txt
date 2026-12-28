@@ -1,0 +1,42 @@
+def cull_v310(led, kids, dad, tag, E_D=0.35):
+    """v3.10 中间带档位：cull_v38 最小漂移——E_D 显式透传给 arena_v38，
+    参数进数据不进 globals。E_D=0.35 取窗口中位（0.30–0.45 全分化带），
+    两侧留余量。本函数只判决，扩代是壳职责。"""
+    results = [arena_v38(led, kid, dad, f"{tag}_{kid['id']}", E_D=E_D) for kid in kids]
+    survivors = sorted([(r[1], kid) for r, kid in zip(results, kids) if r[0]],
+                        key=lambda t: (t[0][0], -t[0][1]))
+    for r, kid in zip(results, kids):
+        if not r[0]:
+            led.append({"task": 5, "case": f"death_{tag}_{kid['id']}",
+                        "dead": {"g": kid["g"], "cap": kid["cap"]},
+                        "cause": "不胜父（中间带二维 Pareto）", "verdict": "个体死，账本在"})
+    if survivors:
+        _, win = survivors[0]
+        return {"g": win["g"], "cap": win["cap"], "arena_seed": dad["arena_seed"],
+                "lineage_seed": win["lineage_seed"], "n_survivors": len(survivors)}
+    led.append({"task": 5, "case": f"extinct_{tag}",
+                "verdict": "全窝覆灭：父代继承，链不死"})
+    return {"g": dad["g"], "cap": dad["cap"], "arena_seed": dad["arena_seed"],
+            "lineage_seed": dad.get("lineage_seed"), "n_survivors": 0}
+
+def death_trace(led, E_D, g, cap, steps=400, seed=42):
+    """v3.10 死法归因探针（隔离账本）：step 级残差轨迹。
+    判据：死前残差从峰值回落=过驱动（振荡超调）；单调爬升到死=欠驱动（超阈）。"""
+    hm = Homeostat(g=g, cap=cap, E=E_D, S0=0.0, seed=seed)
+    trace = []
+    for i in range(steps):
+        hm.step()
+        trace.append(round(abs(hm.S - hm.H), 4))
+        if not hm.alive:
+            break
+    if hm.alive:
+        verdict = "活"
+    elif trace[-1] < max(trace):
+        verdict = "过驱动：振荡超调"
+    else:
+        verdict = "欠驱动：单调超阈"
+    led.append({"task": 10, "case": "death_trace", "E_D": E_D, "g": g, "cap": cap,
+                "died_at": None if hm.alive else i + 1, "d_peak": max(trace),
+                "d_end": trace[-1], "verdict": verdict,
+                "trace_head": trace[:12], "trace_tail": trace[-12:]})
+    return verdict
