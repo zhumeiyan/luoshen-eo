@@ -1,0 +1,6 @@
+def brood_v37(dad, seed_bank=(11, 22, 33)):
+    """v3.7：clip守生理，区间守变异；seed分家。本函数只生殖。"""
+    return [{"id": i, "lineage_seed": sd, "arena_seed": dad["arena_seed"],
+             "g": min(3.0, max(0.1, round(uniform(0.8, 1.2) * dad["g"], 3))),
+             "cap": min(3.0, max(0.1, round(uniform(0.8, 1.2) * dad["cap"], 3)))}
+            for i, sd in enumerate(seed_bank)]
