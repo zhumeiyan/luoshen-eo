@@ -1,0 +1,40 @@
+def hang_v430(led, dad, k_trig, E_D=0.61, gs=None, seeds=12, perturb=(1, 2, 3)):
+    """v4.30 机制件：悬崖斜面的吊命解剖——分叉带里长尾个体怎么吊着（本臂 k_trig 由壳绑定）。
+    v4.28/v4.29：0.605/0.61 是击穿前夜平台（mid_profiles 17/18 种峰值带），
+    长尾 340 步与 4 步个体同档共存；0.61~0.63 是 g 依赖分叉带——
+    个体差异被压弯而未压平的最后地带。本轮解剖长尾个体：
+    E_D=0.61 × g 细格 0.80~2.00 步 0.025 × 12 seed 重放——
+    (a) 长尾分布：D_steps 全谱、>4 且 <400 的个体清单（g, seed, D_steps）；
+    (b) g 依赖性：长尾个体的 g 分布——集中在哪些格、
+        与 per_g_distinct 的 11 种互异谱对齐否；
+    (c) 吊命保不保：对每个长尾个体 (g, seed)，换 lineage_seed
+        （seed*7+3 → seed*7+3+p，p∈{1,2,3}）重放——D_steps 变不变；
+    (d) 判定：吊命是「初值运气」（换 seed 吊命消失）还是「参数结构」
+        （同 g 换 seed 吊命仍在）——都不是则记「耦合」。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    tails = []
+    for g in gs:
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s430_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E)
+            d = r[1][1]
+            if 4 < d < 400:
+                tails.append((g, s, d))
+    persist = {}
+    for g, s, d0 in tails:
+        ds = []
+        for p in perturb:
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3 + p}
+            r = arena_v38(led, kid, dad,
+                          f"s430p{p}_g{int(g*1000)}_s{s}", E_D=E_D)
+            ds.append(r[1][1])
+        persist[f"g{g:.3f}_s{s}"] = {"base": d0, "perturbed": ds}
+    led.append({"task": 430, "case": "hang_anatomy", "k_trig": k_trig, "E_D": E_D,
+                "tail_count": len(tails), "tails": tails,
+                "tail_g_distribution": sorted({round(g, 3) for g, _, _ in tails}),
+                "persist": persist, "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
