@@ -1,0 +1,90 @@
+[接单] 主账本起始行数=531 链=True
+[起点] 同 v4.1..4.7 起点={'g': 1.303, 'cap': 1.914, 'arena_seed': 42, 'lineage_seed': 33} ; gens=24, broods=3→pool=9, width=0.20(±20%), E_B=0.10
+[seed] 4800+10*gen+b ; rng=Random(4800)
+
+[stream_v48 主跑] 新增 246 行 (task48=30, arena2_s48=216, turnover=5, stop=1)
+  gen=0  dyn=0 E_B=0.1 E_D=0.45 dad=(1.551,1.998) P=6 L=6 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=1  dyn=0 E_B=0.1 E_D=0.46 dad=(1.723,2.257) P=2 L=2 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=2  dyn=0 E_B=0.1 E_D=0.47 dad=(1.723,2.257) P=0 L=0 steps=[400, 6, 400, 400, 400, 400, 8, 400, 400]
+  gen=3  dyn=0 E_B=0.1 E_D=0.47 dad=(1.723,2.257) P=0 L=0 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=4  dyn=1 E_B=0.1 E_D=0.45 dad=(1.597,1.935) P=0 L=0 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=5  dyn=1 E_B=0.1 E_D=0.46 dad=(1.708,2.193) P=3 L=3 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=6  dyn=1 E_B=0.1 E_D=0.47 dad=(1.708,2.193) P=0 L=0 steps=[400, 400, 400, 6, 6, 400, 400, 400, 400]
+  gen=7  dyn=1 E_B=0.1 E_D=0.47 dad=(1.708,2.193) P=0 L=0 steps=[400, 400, 400, 400, 400, 400, 400, 400, 6]
+  gen=8  dyn=2 E_B=0.1 E_D=0.45 dad=(1.723,2.257) P=0 L=0 steps=[400, 400, 400, 400, 400, 8, 400, 400, 400]
+  gen=9  dyn=2 E_B=0.1 E_D=0.45 dad=(1.723,2.257) P=0 L=0 steps=[400, 400, 6, 400, 8, 400, 400, 400, 400]
+  gen=10 dyn=3 E_B=0.1 E_D=0.45 dad=(1.688,1.668) P=7 L=7 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=11 dyn=3 E_B=0.1 E_D=0.46 dad=(1.694,1.899) P=1 L=1 steps=[400, 400, 400, 400, 400, 6, 400, 400, 400]
+  gen=12 dyn=3 E_B=0.1 E_D=0.46 dad=(1.944,1.842) P=1 L=1 steps=[8, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=13 dyn=3 E_B=0.1 E_D=0.46 dad=(1.944,1.842) P=0 L=0 steps=[6, 8, 400, 400, 400, 400, 400, 6, 6]
+  gen=14 dyn=3 E_B=0.1 E_D=0.46 dad=(1.944,1.842) P=0 L=0 steps=[400, 400, 400, 400, 400, 6, 6, 6, 400]
+  gen=15 dyn=4 E_B=0.1 E_D=0.45 dad=(1.242,1.781) P=6 L=6 steps=[8, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=16 dyn=4 E_B=0.1 E_D=0.45 dad=(1.448,1.565) P=5 L=5 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=17 dyn=4 E_B=0.1 E_D=0.46 dad=(1.679,1.578) P=4 L=4 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=18 dyn=4 E_B=0.1 E_D=0.47 dad=(1.679,1.578) P=0 L=0 steps=[400, 400, 400, 400, 400, 400, 400, 8, 400]
+  gen=19 dyn=4 E_B=0.1 E_D=0.47 dad=(1.679,1.578) P=0 L=0 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=20 dyn=5 E_B=0.1 E_D=0.45 dad=(1.452,1.572) P=6 L=6 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=21 dyn=5 E_B=0.1 E_D=0.46 dad=(1.668,1.617) P=5 L=5 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=22 dyn=5 E_B=0.1 E_D=0.47 dad=(1.668,1.617) P=0 L=0 steps=[400, 400, 8, 400, 400, 400, 400, 400, 400]
+  gen=23 dyn=5 E_B=0.1 E_D=0.47 dad=(1.669,1.836) P=2 L=2 steps=[400, 400, 400, 400, 400, 8, 400, 400, 400]
+  TURNOVER gen=3 dyn=1 spore=random new_dad={'cap': 1.935, 'g': 1.597} dead_kings=1
+  TURNOVER gen=7 dyn=2 spore=history new_dad={'cap': 2.257, 'g': 1.723} dead_kings=2
+  TURNOVER gen=9 dyn=3 spore=random new_dad={'cap': 1.852, 'g': 1.514} dead_kings=3
+  TURNOVER gen=14 dyn=4 spore=random new_dad={'cap': 1.894, 'g': 1.056} dead_kings=4
+  TURNOVER gen=19 dyn=5 spore=random new_dad={'cap': 1.961, 'g': 1.272} dead_kings=5
+  STOP reason=gens封顶 gen=23 dynasties=6 E_B=0.1 final_dad={'cap': 1.836, 'g': 1.669} final_E_D=0.47
+[stream 返回] final_dad={'g': 1.669, 'cap': 1.836, 'arena_seed': 42, 'lineage_seed': 22}
+
+[E_B 透传核] arena_v38.run(p,E_B) 用 E_B=0.1 ; B_d 取值数=125 范围=[0.0121,0.236]
+  v4.7(E_B=0.125) B_d 标度≈0.125/g_eff；本轮应≈0.10/g_eff=0.8×
+  最小 B_d=0.0121 → 隐含 g_eff≈8.264
+
+[影子流复算(aligned)] 逐代轨迹:
+  gen=0  dyn=0 E_D=0.45 升档  →0.46 P=6 L=6 dad=(1.551,1.998) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=1  dyn=0 E_D=0.46 升档  →0.47 P=2 L=2 dad=(1.723,2.257) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=2  dyn=0 E_D=0.47 保持  →0.47 P=0 L=0 dad=(1.723,2.257) steps=[400, 6, 400, 400, 400, 400, 8, 400, 400] turn=- stop=None
+  gen=3  dyn=0 E_D=0.47 升档  →0.48 P=0 L=0 dad=(1.723,2.257) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=random stop=None
+  gen=4  dyn=1 E_D=0.45 升档  →0.46 P=0 L=0 dad=(1.597,1.935) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=5  dyn=1 E_D=0.46 升档  →0.47 P=3 L=3 dad=(1.708,2.193) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=6  dyn=1 E_D=0.47 保持  →0.47 P=0 L=0 dad=(1.708,2.193) steps=[400, 400, 400, 6, 6, 400, 400, 400, 400] turn=- stop=None
+  gen=7  dyn=1 E_D=0.47 保持  →0.47 P=0 L=0 dad=(1.708,2.193) steps=[400, 400, 400, 400, 400, 400, 400, 400, 6] turn=history stop=None
+  gen=8  dyn=2 E_D=0.45 保持  →0.45 P=0 L=0 dad=(1.723,2.257) steps=[400, 400, 400, 400, 400, 8, 400, 400, 400] turn=- stop=None
+  gen=9  dyn=2 E_D=0.45 保持  →0.45 P=0 L=0 dad=(1.723,2.257) steps=[400, 400, 6, 400, 8, 400, 400, 400, 400] turn=random stop=None
+  gen=10 dyn=3 E_D=0.45 升档  →0.46 P=7 L=7 dad=(1.688,1.668) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=11 dyn=3 E_D=0.46 保持  →0.46 P=1 L=1 dad=(1.694,1.899) steps=[400, 400, 400, 400, 400, 6, 400, 400, 400] turn=- stop=None
+  gen=12 dyn=3 E_D=0.46 保持  →0.46 P=1 L=1 dad=(1.944,1.842) steps=[8, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=13 dyn=3 E_D=0.46 保持  →0.46 P=0 L=0 dad=(1.944,1.842) steps=[6, 8, 400, 400, 400, 400, 400, 6, 6] turn=- stop=None
+  gen=14 dyn=3 E_D=0.46 保持  →0.46 P=0 L=0 dad=(1.944,1.842) steps=[400, 400, 400, 400, 400, 6, 6, 6, 400] turn=random stop=None
+  gen=15 dyn=4 E_D=0.45 保持  →0.45 P=6 L=6 dad=(1.242,1.781) steps=[8, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=16 dyn=4 E_D=0.45 升档  →0.46 P=5 L=5 dad=(1.448,1.565) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=17 dyn=4 E_D=0.46 升档  →0.47 P=4 L=4 dad=(1.679,1.578) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=18 dyn=4 E_D=0.47 保持  →0.47 P=0 L=0 dad=(1.679,1.578) steps=[400, 400, 400, 400, 400, 400, 400, 8, 400] turn=- stop=None
+  gen=19 dyn=4 E_D=0.47 升档  →0.48 P=0 L=0 dad=(1.679,1.578) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=random stop=None
+  gen=20 dyn=5 E_D=0.45 升档  →0.46 P=6 L=6 dad=(1.452,1.572) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=21 dyn=5 E_D=0.46 升档  →0.47 P=5 L=5 dad=(1.668,1.617) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=22 dyn=5 E_D=0.47 保持  →0.47 P=0 L=0 dad=(1.668,1.617) steps=[400, 400, 8, 400, 400, 400, 400, 400, 400] turn=- stop=None
+  gen=23 dyn=5 E_D=0.47 保持  →0.47 P=2 L=2 dad=(1.669,1.836) steps=[400, 400, 400, 400, 400, 8, 400, 400, 400] turn=- stop=None
+[影子流] 逐代一致=True ; 更替行一致=True ; 停行一致=True
+
+[变环境核心] 王朝更替=5 spore={'random': 4, 'history': 1} dynasties=6 流级停=gens封顶
+  到达档=[0.45, 0.46, 0.47] ; 步数集合=[6, 8, 400] ; g 峰=1.944 (吸收态阈值 2.9)
+  死王库=[{"g": 1.723, "cap": 2.257}, {"g": 1.708, "cap": 2.193}, {"g": 1.723, "cap": 2.257}, {"g": 1.944, "cap": 1.842}, {"g": 1.679, "cap": 1.578}]
+  gens=24 封顶用尽=True ; 连旷终结流=False (应 False)
+
+[契约] arena=216行/216串/0重复 ; 死王当朝=[]
+  末代反馈后 E'=0.47 ; 停行 final_E_D=0.47 ; 本代消费 E_D=0.47
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+[流代血统] stream_v48_lineage.jsonl 行=24 (隔离账本，非主账本、非 homeostat_genN 生产者)
+
+[档位反馈] [{"gen": 0, "dyn": 0, "E_D": 0.45, "rule": "升档", "E_after": 0.46, "turn": null}, {"gen": 1, "dyn": 0, "E_D": 0.46, "rule": "升档", "E_after": 0.47, "turn": null}, {"gen": 2, "dyn": 0, "E_D": 0.47, "rule": "保持", "E_after": 0.47, "turn": null}, {"gen": 3, "dyn": 0, "E_D": 0.47, "rule": "升档", "E_after": 0.48, "turn": "random"}, {"gen": 4, "dyn": 1, "E_D": 0.45, "rule": "升档", "E_after": 0.46, "turn": null}, {"gen": 5, "dyn": 1, "E_D": 0.46, "rule": "升档", "E_after": 0.47, "turn": null}, {"gen": 6, "dyn": 1, "E_D": 0.47, "rule": "保持", "E_after": 0.47, "turn": null}, {"gen": 7, "dyn": 1, "E_D": 0.47, "rule": "保持", "E_after": 0.47, "turn": "history"}, {"gen": 8, "dyn": 2, "E_D": 0.45, "rule": "保持", "E_after": 0.45, "turn": null}, {"gen": 9, "dyn": 2, "E_D": 0.45, "rule": "保持", "E_after": 0.45, "turn": "random"}, {"gen": 10, "dyn": 3, "E_D": 0.45, "rule": "升档", "E_after": 0.46, "turn": null}, {"gen": 11, "dyn": 3, "E_D": 0.46, "rule": "保持", "E_after": 0.46, "turn": null}, {"gen": 12, "dyn": 3, "E_D": 0.46, "rule": "保持", "E_after": 0.46, "turn": null}, {"gen": 13, "dyn": 3, "E_D": 0.46, "rule": "保持", "E_after": 0.46, "turn": null}, {"gen": 14, "dyn": 3, "E_D": 0.46, "rule": "保持", "E_after": 0.46, "turn": "random"}, {"gen": 15, "dyn": 4, "E_D": 0.45, "rule": "保持", "E_after": 0.45, "turn": null}, {"gen": 16, "dyn": 4, "E_D": 0.45, "rule": "升档", "E_after": 0.46, "turn": null}, {"gen": 17, "dyn": 4, "E_D": 0.46, "rule": "升档", "E_after": 0.47, "turn": null}, {"gen": 18, "dyn": 4, "E_D": 0.47, "rule": "保持", "E_after": 0.47, "turn": null}, {"gen": 19, "dyn": 4, "E_D": 0.47, "rule": "升档", "E_after": 0.48, "turn": "random"}, {"gen": 20, "dyn": 5, "E_D": 0.45, "rule": "升档", "E_after": 0.46, "turn": null}, {"gen": 21, "dyn": 5, "E_D": 0.46, "rule": "升档", "E_after": 0.47, "turn": null}, {"gen": 22, "dyn": 5, "E_D": 0.47, "rule": "保持", "E_after": 0.47, "turn": null}, {"gen": 23, "dyn": 5, "E_D": 0.47, "rule": "保持", "E_after": 0.47, "turn": null}]
+
+[变形行] sha=affcada3c25934a510f4b127eefde81211af3c080d8472fcffe7f8c5e3beeadc
+FINAL VERIFY: {"lines": 778, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_B": 0.1, "E_D": 0.47, "case": "stream_gen", "crown_rule": "alive_only", "dad_now": {"cap": 1.836, "g": 1.669}, "dyn": 5, "gen": 23, "kids_steps": [400, 400, 400, 400, 400, 8, 400, 400, 400], "lineage": "v4.8 变环境流", "pool": 9, "prev_sha": "8386ceb4c1ded6652697ceffe40672b400c535f578db4e3ea7acce3aca12195b", "task": 48, "wins_living": 2, "wins_pareto": 2}, "sha": "d517d625eba7a0fdadf82681d6b29b068b6db01ca7e53d9b02d68db4667ba234"}
+{"body": {"E_B": 0.1, "case": "stream_stop", "dynasties": 6, "final_E_D": 0.47, "final_dad": {"cap": 1.836, "g": 1.669}, "gen": 23, "prev_sha": "d517d625eba7a0fdadf82681d6b29b068b6db01ca7e53d9b02d68db4667ba234", "reason": "gens封顶", "task": 48}, "sha": "a8ef138f27a3f5fdbebcc5c5c1c7f96153523731501ca5c2cb3587ac0543e962"}
+{"body": {"E_B_check": {"B_d_distinct": 125, "B_d_max": 0.236, "B_d_min": 0.0121, "E_B": 0.1, "baseline": 0.125, "implied_g_eff_at_min": 8.264, "note": "B 场稳态标度≈E_B/g_eff；换 0.10 后同 g 下 B_d≈0.8×v4.7"}, "arena_s48_rows_n": 216, "by": "本机执行者(v4.8 变环境接单)", "cap_note": "门封顶 gen>=5 指生产者代次；gens=24 是流内代次(不同口径)，不调用 self_catalyze、gen4 不生成，不无限扩生产者", "case_label": {"arena_rows": 216, "distinct_case": 216, "duplicated_case_n": 0}, "change": "接入 stream_v48(函数体一字未动)+最小壳；壳补模块全局 Random、复用 v4.6 brood_v37 width 适配(width=0.20)与 v4.0 重贴版 arena_v38(E_B 显式透传)；起点取 v4.1..4.7 同一起点；E_B=0.10/gens=24/pool=9 真跑 + aligned 独
+
+STREAM_V48_RUN PASS
