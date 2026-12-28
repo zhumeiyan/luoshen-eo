@@ -1,0 +1,37 @@
+def map_v425(led, dad, k_trig, E_D=(0.55, 0.60), gs=None, seeds=12):
+    """v4.25 地图件：闭锁区细图——0.55/0.60 是墙还是窄窗（本臂 k_trig 由壳绑定）。
+    v4.13 粗图：0.55/0.60 空（全 4 步离决）——但 0.2 格 × 3 seed，
+    v4.15 已证粗格右岸是分辨率伪岸；v4.24 已证顶端岸对臂敏感
+    （k1.2 +0.075 岸移、1.925~1.975 整段死带搬进窗）。
+    本轮：E_D ∈ {0.55,0.60} × g 细格 1.00~2.00 步 0.025（41 格全谱，
+    不预设左岸）× 12 seed × 两臂（壳绑 k_trig）——
+    (a) 有没有窗：任一格 d_med=400 即有窗，报区间与宽度；
+    (b) 两臂对照：触发解耦若彻底，k1.2 在闭锁区还留不留高 g 窄窗；
+    (c) 死得快不快：全闭则报死步谱（4 步离决是粗图口径，细看分布）；
+    (d) 天花板判定：两档全闭 ⇒ 梯子天花板钉在 0.50，入册为墙。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(1.00 + 0.025 * i, 3) for i in range(41)]
+    cap = 2.296
+    out = {}
+    for E in E_D:
+        rows = {}
+        for g in gs:
+            ds = []
+            for s in range(seeds):
+                kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+                r = arena_v38(led, kid, dad,
+                              f"s425_k{int(k_trig*100)}_E{int(E*100)}_g{int(g*1000)}_s{s}",
+                              E_D=E)
+                ds.append(r[1][1])
+            ds.sort()
+            rows[g] = ds[len(ds) // 2]
+        alive = [g for g in gs if rows[g] == 400]
+        out[f"E{E}"] = {
+            "window": [min(alive), max(alive)] if alive else "空（全离决）",
+            "width": round(max(alive) - min(alive), 3) if alive else 0,
+            "death_steps_med": rows[gs[len(gs)//2]],  # 中格死步快照
+            "grid": {f"{g:.3f}": rows[g] for g in gs},
+        }
+    led.append({"task": 425, "case": "lock_zone_map", "k_trig": k_trig,
+                "map": out, "grid": "g 1.00~2.00 步 0.025", "seeds": seeds})
+    return True
