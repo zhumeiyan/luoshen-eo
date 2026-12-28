@@ -1,0 +1,3 @@
+{"t": 1798448995.463, "msg": {"event": "APPEND", "sha": "7f19b0fa361a0fc1", "ok": true}}
+{"t": 1798448995.896, "msg": {"event": "CHAINFAIL", "sha_expected": "57bf408645b899662588397c7c1a705e8de372633073a471af54313c13e3280d"}}
+{"t": 1798448996.114, "msg": {"event": "APPEND", "sha": "b50d802323cd364f", "ok": true}}
