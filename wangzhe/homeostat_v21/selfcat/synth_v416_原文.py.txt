@@ -1,0 +1,55 @@
+def synth_v416(led):
+    """v4.16 合图件：两张图合成一个点——王为什么停在 1.825。
+    地图程序（v4.9~4.15）读毕：B 场谷 1.8（b_med 0.1132）、软边 2.0-2.05、CSD、
+    落点包络隔断墙；D 场真右岸 1.975/1.95、死线 2.0、0.55 合龙、cap 全死；
+    王停在 1.825——真岸之下 0.125~0.15，岸不是天花板。本轮不跑新格，只读账本：
+    (a) B 细曲线：v4.10 未折格（g_final==g0）的 b_final，g0∈{1.80,1.85,1.90,1.95}；
+    (b) D 细岸：v4.15 各档 d_med=400 的最大 g；
+    (c) 流级实测对：v4.12 k=1.0 臂竞技行的 kid (g,B_d,D_d)，0.025 分箱取中位；
+    合成：候选王位 g*∈[1.80,1.99]×0.025 扫描 Pareto 抵抗——
+    ±20% 邻域内是否存在 B、D 双严格优的孩子？局部最优带在哪？1.825 在带里吗？
+    1.95 为什么不被加冕——压制在 B 侧还是 D 侧？
+    只读只算只入册；读数进变形行；finding 禁预填。"""
+    def body(r):
+        b = r.get("body", r) if isinstance(r, dict) else {}
+        return b if isinstance(b, dict) else {}
+    b_fine, shore, kids = {}, {}, {}
+    for r in led:
+        b = body(r)
+        t = b.get("task")
+        if t == 410 and b.get("case") == "fold_cell" and abs(b["g_final"] - b["g0"]) < 1e-9:
+            b_fine.setdefault(round(b["g0"], 3), []).append(b["b_final"])
+        elif t == 415 and b.get("case") == "shore_cell" and b.get("d_med") == 400:
+            shore[b["E_D"]] = max(shore.get(b["E_D"], 0.0), b["g"])
+        elif t == 38 and "s412k100" in str(b.get("tag", "")) and isinstance(b.get("kid"), dict):
+            k = b["kid"]
+            if "B_d" in k and "D_d" in k:
+                kids.setdefault(round(k["g"] * 40) / 40, []).append((k["B_d"], k["D_d"]))
+    for g in sorted(b_fine):
+        v = sorted(b_fine[g])
+        led.append({"task": 416, "case": "b_fine_curve", "g": g,
+                    "b_finals": v, "b_med": v[len(v) // 2]})
+    for E_D in sorted(shore):
+        led.append({"task": 416, "case": "d_fine_shore", "E_D": E_D, "shore_g": shore[E_D]})
+    curve = {}
+    for gb in sorted(kids):
+        bs = sorted(x[0] for x in kids[gb])
+        ds = sorted(x[1] for x in kids[gb])
+        curve[gb] = (bs[len(bs) // 2], ds[len(ds) // 2], len(kids[gb]))
+        led.append({"task": 416, "case": "stream_curve", "g_bin": gb,
+                    "B_med": round(curve[gb][0], 4),
+                    "D_med": round(curve[gb][1], 4), "n": curve[gb][2]})
+    gs = sorted(curve)
+    opt = []
+    for g in gs:
+        if not (1.79 <= g <= 1.99):
+            continue
+        Bg, Dg = curve[g][0], curve[g][1]
+        dom = any(curve[h][0] < Bg and curve[h][1] < Dg
+                  for h in gs if 0.8 * g - 1e-9 <= h <= 1.2 * g + 1e-9 and h != g)
+        if not dom:
+            opt.append(round(g, 3))
+    led.append({"task": 416, "case": "pareto_optima",
+                "optima": opt, "king_obs": 1.825,
+                "in_band": any(abs(o - 1.825) <= 0.0251 for o in opt)})
+    return True
