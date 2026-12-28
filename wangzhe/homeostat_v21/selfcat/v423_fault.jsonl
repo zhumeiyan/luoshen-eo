@@ -1,0 +1,3 @@
+{"body": {"task": 423, "case": "pre", "n": 0, "prev_sha": "GENESIS"}, "sha": "7f19b0fa361a0fc163fb9190c84c014bd77fd57fb6415d5610ddaf1cfbb981bd"}
+{"body": {"task": 423, "case": "fault", "n": 999999, "prev_sha": "7f19b0fa361a0fc163fb9190c84c014bd77fd57fb6415d5610ddaf1cfbb981bd"}, "sha": "57bf408645b899662588397c7c1a705e8de372633073a471af54313c13e3280d"}
+{"body": {"task": 423, "case": "post", "n": 2, "prev_sha": "57bf408645b899662588397c7c1a705e8de372633073a471af54313c13e3280d"}, "sha": "b50d802323cd364ff2c219b35a9a3a9c3ec21dce7ec3e14294f13b1c80e0009e"}
