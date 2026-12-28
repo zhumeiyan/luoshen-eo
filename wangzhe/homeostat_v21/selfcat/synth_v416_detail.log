@@ -1,0 +1,48 @@
+[细核] 主账本=1659 链=True ; 本轮新增=64 ; stream_curve=53 箱 ; finding=9 条
+
+[1 局部最优带] in-range 箱=8, optima=6([1.8, 1.825, 1.85, 1.925, 1.95, 1.975]), 排除=[1.875, 1.9]
+  被支配者→支配者: {1.875: [1.925], 1.9: [1.85, 1.875, 1.925]}
+  ⇒ 判据『±20% 邻域 B、D 双严格优』极严，6/8 箱抵抗；『王 1.825 在带里=True』是弱证据(同带还有 5 箱)，合图不给出唯一点解释
+
+[2 压制侧] 流级 curve 沿 g:
+  g=1.8    B_med=0.0708  D_med=0.2625  n=5
+  g=1.825  B_med=0.0714  D_med=0.2606  n=12
+  g=1.85   B_med=0.072   D_med=0.2593  n=2
+  g=1.875  B_med=0.0727  D_med=0.2571  n=7
+  g=1.9    B_med=0.0733  D_med=0.2602  n=2
+  g=1.925  B_med=0.0725  D_med=0.2534  n=3
+  g=1.95   B_med=0.064   D_med=0.9224  n=2
+  g=1.975  B_med=0.0447  D_med=0.923   n=2
+  1.825: B=0.0714 D=0.2606 | 1.95: B=0.064 D=0.9224 | 1.975: B=0.0447 D=0.923
+  1.95 箱: B侧更优者=1, D侧更优者=20 ; 1.975 箱: B侧=0, D侧=20
+  ⇒ B 侧随 g 单调变好(0.0714→0.064→0.0447)，D 侧在 1.925→1.95 由 0.2534 跳到 0.9224 ⇒ 压制在 D 侧，不在 B 侧
+
+[3 加冕史] k=1.0 臂 dad 峰 g=1.825 ; kid g∈[1.93,1.97] 共 4 行，verdict={'子败': 4}, D_steps={8: 4}
+  gen=2  E_D=0.47  kid.g=1.968  cap=2.138  D_steps=8   D_d=0.923
+  gen=2  E_D=0.47  kid.g=1.949  cap=2.566  D_steps=8   D_d=0.9214
+  gen=5  E_D=0.48  kid.g=1.931  cap=2.787  D_steps=8   D_d=0.9399
+  gen=12 E_D=0.47  kid.g=1.961  cap=2.434  D_steps=8   D_d=0.9224
+  ⇒ 4 条候选全部 8 步离决、D_d≈0.92 且全判子败；v4.12 活者加冕(crown_rule=alive_only) 直接挡下 ⇒ 『1.95 不被加冕』的机制=D 侧死亡，不是 B 侧不够好，也不是 Pareto 双支配
+  岸线补注：v4.15 细岸 1.95/1.975 是细网格生死边界；流级 D 侧成本在 1.95 箱已炸，实际加冕天花板是 D 侧悬崖(≈1.93~1.95)，比岸线更早。判词『岸不是天花板』成立，但天花板是 D 侧成本不是岸线本身
+
+[4 B 谷跨轮] v4.9 谷底(cap=2.0,3seed)=(0.1132, 1.8) ; v4.16 R1 g=1.8 b_med=0.1132 → 全等=True
+  R1 argmin_b_med=2.0 的 n=[0.0776](只有未折 seed33 一格)，是 n=1 假谷、不是 3-seed 谷底；不覆盖 v4.9 的 g=1.8 谷判
+
+[5 seed 口径差] arena_v38.run 用 seed=p['arena_seed']=42(固定同场序列)；v4.15 细岸用 seed=42*1000003+lineage_seed(11/22/33)
+  g=1.968  cap=2.138  E_D=0.47 | arena(42)=(8, 0.923) | 细岸seed=[400, 98, 4] | cap2.0=[400, 98, 4] dead=True
+  g=1.949  cap=2.566  E_D=0.47 | arena(42)=(8, 0.9214) | 细岸seed=[400, 400, 4] | cap2.0=[400, 400, 4] dead=True
+  g=1.931  cap=2.787  E_D=0.48 | arena(42)=(8, 0.9399) | 细岸seed=[400, 400, 4] | cap2.0=[400, 400, 4] dead=True
+  g=1.961  cap=2.434  E_D=0.47 | arena(42)=(8, 0.9224) | 细岸seed=[400, 400, 4] | cap2.0=[400, 400, 4] dead=True
+  ⇒ 两图不是同一噪声种群：同一 (g,cap,E_D) 在 arena seed=42 下 8 步死，在细岸 seed 绑定下多数活。合图只能作 g/E 轴方向性对照，不冒充同种群合成；cap 改 2.0 逐 seed 全等 ⇒ v4.14 cap 死维在超网格 cap(≤2.787) 仍成立
+
+[6 口径补注] 变形行『读数进变形行/finding 禁预填』纪律成立(7 条 finding 无预判)；其『压制侧判据是流级 curve 的 Pareto 支配，不冒充内核动力学因果』已守边界；本行补 seed 种群差与宽带弱证据两层，不推翻数据字段、不回改旧行
+[7 壳疏漏] 变形行已记两次(FileNotFoundError / ValueError 格式串)；另有一次临时探查脚本 ValueError: too many values to unpack(只读、未 append、未改链)，如实记不编造第三次接单件错
+  隔离探针 probe_v416_synth.jsonl 行=18
+
+细核行 sha= 848c1784a5796e743a6d3e00fc26635b57d44ee69946197f79ebbdbe31a8f897
+FINAL VERIFY: {"lines": 1660, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"case": "pareto_optima", "in_band": true, "king_obs": 1.825, "optima": [1.8, 1.825, 1.85, 1.925, 1.95, 1.975], "prev_sha": "7b15583c199b0283e2dac754d95c2af211a5385bfb2413106a43a5a8c3d1b54d", "task": 416}, "sha": "baf3d1bf441de9f7e670a7441b51aedb86c75b42f41cc33ad43d16bf55bbe5c5"}
+{"body": {"by": "本机执行者(v4.16 合图接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是只读合图测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 63, "change": "接入 synth_v416(函数体一字未动)；只读投影壳补 (c) 契约差、无投影对照探针(隔离账本)、壳级影子复算、四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract": {"files_untouched": ["homeostat_gen2.py", "homeostat.py", "homeostat_v22.py", "synth_v416_原文.py.txt", "bfield_v49_接单件.py"], "gap": "片段 (c) 需 task=38/tag；链上为 task=5/case/无tag", "no_projection_control": {"in_band": false, "lines": 10, "optima": [], "pa
+{"body": {"by": "本机执行者(v4.16 合图细核)", "change": "复算宽带与支配者、D 侧压制与加冕史、跨轮 B 谷与 n=1 假谷、seed 种群差与 cap 死维复核；补注变形行口径；不重跑片段、不改旧行", "cross_round_B_valley": {"argmin_n1": 2.0, "equal": true, "note": "argmin 是 n=1 假谷，不覆盖 v4.9 谷判", "v416_g18": 0.1132, "v49": [0.1132, 1.8]}, "discipline": "本行只据已入册行/基础内核重放复算，未新增 case=416 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册链行 + 壳级基础内核重放复算；不重跑片段、不新增 case=416 行；变形行四组读数数据字段正确", "局部最优带精确化：in-range 箱 8 个、optima 6 个([1.8, 1.825, 1.85, 1.925, 1.95, 1.975])，仅排除 [1.875, 1.9](1.875 被 1.
