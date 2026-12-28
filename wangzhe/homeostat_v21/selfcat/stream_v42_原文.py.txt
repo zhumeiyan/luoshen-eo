@@ -1,0 +1,43 @@
+def stream_v42(led, dad, gens=24, dial=(0.40, 0.45, 0.50, 0.55, 0.60)):
+    """v4.2 流件：档位读生理，血统读判决（v4.1 两处口径差的修）。
+    每代：brood 抽窝 → arena(当档) 判 → 幸存者为下一代 dad（判决管血统）。
+    档位反馈只读 D_steps（生理）：全活(=400)→升一格；全死(<400)→降一格；
+    分化→保持。与判决分家：尸体 B_d 胜不挡降档，全活全败照样升档。
+    跑到停为止：winner.g≥2.9（吸收态）或连灭 2 次；gens=24 封顶，停行必入册。
+    流代血统入隔离账本，不冒充生产代 genN。"""
+    ladder = list(dial)
+    i = ladder.index(0.45)
+    extinct_run = 0
+    stopped = None
+    for gen in range(gens):
+        kids = brood_v37(led, dad, tag=f"s42_g{gen}", seed=4200 + gen)
+        rows = [arena_v38(led, kid, dad, f"s42_g{gen}_{kid['id']}", E_D=ladder[i])
+                for kid in kids]
+        steps = [r[1][1] for r in rows]
+        wins = [(r[1][0], kid) for r, kid in zip(rows, kids) if r[0]]
+        if wins:
+            _, win = min(wins, key=lambda t: t[0])
+            dad = {"g": win["g"], "cap": win["cap"],
+                  "arena_seed": dad["arena_seed"],
+                  "lineage_seed": win["lineage_seed"]}
+            extinct_run = 0
+        else:
+            extinct_run += 1
+        led.append({"task": 42, "case": "stream_gen", "gen": gen,
+                    "E_D": ladder[i],
+                    "dad_now": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                    "kids_steps": steps, "n_survivors": len(wins),
+                    "dial_rule": "physiology", "lineage": "v4.2 红皇后流"})
+        if dad["g"] >= 2.9:
+            stopped = "吸收态"; break
+        if extinct_run >= 2:
+            stopped = "连灭"; break
+        if all(s == 400 for s in steps) and i < len(ladder) - 1:
+            i += 1                                  # 全活 → 升档，哪怕全败
+        elif all(s < 400 for s in steps) and i > 0:
+            i -= 1                                  # 全死 → 降档，哪怕尸体 B_d 胜
+    led.append({"task": 42, "case": "stream_stop",
+                "reason": stopped or "gens封顶", "gen": gen,
+                "final_dad": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                "final_E_D": ladder[i]})
+    return dad
