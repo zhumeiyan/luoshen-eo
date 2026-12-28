@@ -1,0 +1,30 @@
+[接单] 起始账本行数=30 链=True
+[父代] 由 gen3 源码抽 gene=('0.839', '2.000') → dad={'g': 0.839, 'cap': 2.0, 'seed': 42}
+[先天门] chisel_gate(gen3) = PASS
+
+[一窝] 3 只：
+   {"id": 0, "seed": 11, "g": 0.421, "cap": 0.612}
+   {"id": 1, "seed": 22, "g": 0.743, "cap": 0.956}
+   {"id": 2, "seed": 33, "g": 0.655, "cap": 0.813}
+
+[竞技] 新增 7 行：
+  arena_v35_0      kid(g=0.421,cap=0.612,d=0.2984,alive=True) dad(g=0.839,cap=2.0,d=0.1481,alive=True) → 子败
+  arena_v35_1      kid(g=0.743,cap=0.956,d=0.169,alive=True) dad(g=0.839,cap=2.0,d=0.1481,alive=True) → 子败
+  arena_v35_2      kid(g=0.655,cap=0.813,d=0.1928,alive=True) dad(g=0.839,cap=2.0,d=0.1481,alive=True) → 子败
+  death_v35_0      个体死，账本在
+  death_v35_1      个体死，账本在
+  death_v35_2      个体死，账本在
+  extinct_v35      全窝覆灭：父代继承，链不死
+
+[同场复算] 独立 rerun_dad={'g_eff': 0.839, 'final_d': 0.1481, 'alive': True} 与 3 条 arena 行 dad 一致=True
+[cull 返回] winner={'g': 0.839, 'cap': 2.0, 'seed': 42, 'n_survivors': 0} n_survivors=0
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+FINAL VERIFY: {"lines": 38, "errors": [], "chain_ok": true}
+
+=== 账本末三行 ===
+{"body": {"case": "death_v35_2", "cause": "不胜父", "dead": {"cap": 0.813, "g": 0.655}, "prev_sha": "ae2f0d0ad1cd0272594c0fad61089c4b1c6e294a25365e4930a4c1edc2970d39", "task": 5, "verdict": "个体死，账本在"}, "sha": "4dbbd1f5f5b40fa9135a61951e1c25e3ffa8de688b53348d12a8659b3ea70827"}
+{"body": {"case": "extinct_v35", "prev_sha": "4dbbd1f5f5b40fa9135a61951e1c25e3ffa8de688b53348d12a8659b3ea70827", "task": 5, "verdict": "全窝覆灭：父代继承，链不死"}, "sha": "5f4bf6393f3d4884648e0f230b317ad9bfcac589a362f35a777404a2fe3cb01f"}
+{"body": {"arena_rows": [{"case": "arena_v35_0", "dad": {"alive": true, "cap": 2.0, "final_d": 0.1481, "g": 0.839, "g_eff": 0.839}, "kid": {"alive": true, "cap": 0.612, "final_d": 0.2984, "g": 0.421, "g_eff": 0.421}, "prev_sha": "53e5a35dcd3814d07456fa3aed2a22ee0e563b38bb00da663601b27c3d6251e6", "task": 5, "verdict": "子败"}, {"case": "arena_v35_1", "dad": {"alive": true, "cap": 2.0, "final_d": 0.1481, "g": 0.839, "g_eff": 0.839}, "kid": {"alive": true, "cap": 0.956, "final_d": 0.169, "g": 0.743, "g_eff": 0.743}, "prev_sha": "6843bb4f1b8cd483ae7e13909db66e93e2cbe4b889c5d6a7cafeb2f75dbb2a8e", "task": 5, "verdict": "子败"}, {"case": "arena_v35_2", "dad": {"alive": true, "cap": 2.0, "final_d": 0.1481, "g": 0.839, "g_eff": 0.839}, "kid": {"alive": true, "cap": 0.813, "final_d": 0.1928, "g": 0.655, "g_eff": 0.655}, "prev_sha": "731c40513559af345d452f713989644dacb4ddc8bf82a2464bb0ef33ab0cb432", "task": 5, "verdict": "子败"}], "by": "本机执行者(第5窍接单)", "cap_note": "门封顶 gen>=5；本件不调用 self_catalyze、gen4 不生成，不无限扩代", "change": "接入 brood/arena/cull 三片段(函数体一字未动)+最小壳；一窝→同场竞技→末位淘汰全真跑；不扩代", "chisel_gate_gen3": "PASS", "cull_exception": null, "dad": {"cap": 2.0, "g": 0.839, "seed": 42}, "finding": ["brood 的 dad 形参在函数体内未被使用：『同父变异』实际是无父变异，子代 g/cap 只由 uniform 决定；seed_bank 仅给 lineage 标签。如实记，不改片段", "arena 同场判据成立：a_seed=dad['seed']，kid['seed'] 在该阶段不参与；壳独立 rerun_dad 与全部 arena 行 dad 字段逐项一致", "cull docstring 称『幸存者扩代』，但函数体只 return winner，未写下一代文件、未 append winner 行；壳遵守不无限扩代，只把 winner 写进本变形行", "cull 的 sorted([(fd,kid)...]) 在两个幸存者 final_d 相等时会比较 dict 触发 TypeError；本轮实测未触发"], "kids": [{"cap": 0.612, "g": 0.421, "id": 0, "seed": 11}, {"cap": 0.956, "g": 0.743, "id": 1, "seed": 22}, {"cap": 0.813, "g": 0.655, "id": 2, "seed": 33}], "new_task5_rows": 7, "prev_sha": "5f4bf6393f3d4884648e0f230b317ad9bfcac589a362f35a777404a2fe3cb01f", "same_arena_recheck": {"all_match": true, "rerun_dad": {"alive": true, "final_d": 0.1481, "g_eff": 0.839}}, "scope": "变形只发生在本账本行；brood_arena_cull_原文.py.txt、homeostat_gen0/1/2/3.py 及此前接单件原样未改", "seed": "random.seed(20261228+5)；dad['seed']=42 为壳显式同场序列，与 hunt 的 Homeostat(seed=42) 同口径", "task": "变形", "winner": {"cap": 2.0, "g": 0.839, "n_survivors": 0, "seed": 42}}, "sha": "167788b3b13f145edc332a18b0c7b01671ab9880637e489697f5e2e7bf9433e9"}
+
+BROOD_ARENA_CULL_RUN PASS
