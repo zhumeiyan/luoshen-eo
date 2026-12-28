@@ -1,0 +1,6 @@
+{"body": {"task": 421, "case": "selftest", "n": 0, "prev_sha": ""}, "sha": "561c71117e2b7a93a8611df6da5c564e2d29dc1e879b30cebec420b2a80090f9"}
+{"body": {"task": 421, "case": "selftest", "n": 1, "prev_sha": "561c71117e2b7a93a8611df6da5c564e2d29dc1e879b30cebec420b2a80090f9"}, "sha": "378bcf339e05f9c2b1766526910131e7c7ace0218c7f0d7ea8b101a0597d20d9"}
+{"body": {"task": 421, "case": "selftest", "n": 2, "prev_sha": "378bcf339e05f9c2b1766526910131e7c7ace0218c7f0d7ea8b101a0597d20d9"}, "sha": "de87f699e0f96e93a84bff68be859a72fce1b5d308e040f6b1b6c105d555da09"}
+{"body": {"task": 421, "case": "selftest", "n": 3, "prev_sha": "de87f699e0f96e93a84bff68be859a72fce1b5d308e040f6b1b6c105d555da09"}, "sha": "424b31376203858805d8712efa67d82a44a10d9dbf3b747827ea4dcb92fb0e5a"}
+{"body": {"task": 421, "case": "selftest", "n": 4, "prev_sha": "424b31376203858805d8712efa67d82a44a10d9dbf3b747827ea4dcb92fb0e5a"}, "sha": "20dea1498d5f90f65c4430afd2f8f860db7812a19a4ee704add1b102b0327b8a"}
+{"body": {"task": 421, "case": "norm", "7": "int-key", "prev_sha": "20dea1498d5f90f65c4430afd2f8f860db7812a19a4ee704add1b102b0327b8a"}, "sha": "04bf0e7503975f5d726becdfc3f4af9e8ba59e80b4051bc5eb0bcb0133ea185b"}
