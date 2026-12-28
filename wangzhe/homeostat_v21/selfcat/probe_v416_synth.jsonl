@@ -1,0 +1,18 @@
+{"B_med": 0.0708, "D_med": 0.2625, "g": 1.8, "in_optima": true, "kind": "curve_inrange", "n": 5}
+{"B_med": 0.0714, "D_med": 0.2606, "g": 1.825, "in_optima": true, "kind": "curve_inrange", "n": 12}
+{"B_med": 0.072, "D_med": 0.2593, "g": 1.85, "in_optima": true, "kind": "curve_inrange", "n": 2}
+{"B_med": 0.0727, "D_med": 0.2571, "g": 1.875, "in_optima": false, "kind": "curve_inrange", "n": 7}
+{"B_med": 0.0733, "D_med": 0.2602, "g": 1.9, "in_optima": false, "kind": "curve_inrange", "n": 2}
+{"B_med": 0.0725, "D_med": 0.2534, "g": 1.925, "in_optima": true, "kind": "curve_inrange", "n": 3}
+{"B_med": 0.064, "D_med": 0.9224, "g": 1.95, "in_optima": true, "kind": "curve_inrange", "n": 2}
+{"B_med": 0.0447, "D_med": 0.923, "g": 1.975, "in_optima": true, "kind": "curve_inrange", "n": 2}
+{"by": [1.925], "g": 1.875, "kind": "dominated"}
+{"by": [1.85, 1.875, 1.925], "g": 1.9, "kind": "dominated"}
+{"E_D": 0.47, "gen": 2, "kid": {"B_d": 0.0447, "D_d": 0.923, "D_steps": 8, "cap": 2.138, "g": 1.968}, "kind": "crown_block", "verdict": "子败"}
+{"E_D": 0.47, "gen": 2, "kid": {"B_d": 0.064, "D_d": 0.9214, "D_steps": 8, "cap": 2.566, "g": 1.949}, "kind": "crown_block", "verdict": "子败"}
+{"E_D": 0.48, "gen": 5, "kid": {"B_d": 0.071, "D_d": 0.9399, "D_steps": 8, "cap": 2.787, "g": 1.931}, "kind": "crown_block", "verdict": "子败"}
+{"E_D": 0.47, "gen": 12, "kid": {"B_d": 0.0537, "D_d": 0.9224, "D_steps": 8, "cap": 2.434, "g": 1.961}, "kind": "crown_block", "verdict": "子败"}
+{"E_D": 0.47, "arena_seed42": [8, 0.923], "cap": 2.138, "cap2.0_control": [400, 98, 4], "cap_dead": true, "fine_shore_seed_binding": [400, 98, 4], "g": 1.968, "kind": "seed_population_gap"}
+{"E_D": 0.47, "arena_seed42": [8, 0.9214], "cap": 2.566, "cap2.0_control": [400, 400, 4], "cap_dead": true, "fine_shore_seed_binding": [400, 400, 4], "g": 1.949, "kind": "seed_population_gap"}
+{"E_D": 0.48, "arena_seed42": [8, 0.9399], "cap": 2.787, "cap2.0_control": [400, 400, 4], "cap_dead": true, "fine_shore_seed_binding": [400, 400, 4], "g": 1.931, "kind": "seed_population_gap"}
+{"E_D": 0.47, "arena_seed42": [8, 0.9224], "cap": 2.434, "cap2.0_control": [400, 400, 4], "cap_dead": true, "fine_shore_seed_binding": [400, 400, 4], "g": 1.961, "kind": "seed_population_gap"}
