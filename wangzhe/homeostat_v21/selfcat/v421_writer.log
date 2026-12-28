@@ -1,0 +1,8 @@
+{"t": 1798448005.94, "msg": {"event": "APPEND", "sha": "561c71117e2b7a93", "ok": true}}
+{"t": 1798448006.004, "msg": {"event": "APPEND", "sha": "378bcf339e05f9c2", "ok": true}}
+{"t": 1798448006.103, "msg": {"event": "APPEND", "sha": "de87f699e0f96e93", "ok": true}}
+{"t": 1798448006.189, "msg": {"event": "APPEND", "sha": "424b313762038588", "ok": true}}
+{"t": 1798448006.293, "msg": {"event": "APPEND", "sha": "20dea1498d5f90f6", "ok": true}}
+{"t": 1798448006.293, "msg": {"event": "REFUSE", "bad_keys": [".7"]}}
+{"t": 1798448006.294, "msg": {"event": "NORMALIZE", "bad_keys": [".7"]}}
+{"t": 1798448006.439, "msg": {"event": "APPEND", "sha": "04bf0e7503975f5d", "ok": true}}
