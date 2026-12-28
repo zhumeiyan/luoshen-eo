@@ -1,0 +1,41 @@
+{"bds_max": 0.2033, "bds_med": 0.1854, "departures": 0, "events_n": [0, 0, 0], "fold_steps": [], "folds": 0, "g": 0.8, "kind": "control_bcell"}
+{"bds_max": 0.1693, "bds_med": 0.1595, "departures": 0, "events_n": [0, 0, 0], "fold_steps": [], "folds": 0, "g": 1.0, "kind": "control_bcell"}
+{"bds_max": 0.1474, "bds_med": 0.1454, "departures": 0, "events_n": [0, 0, 0], "fold_steps": [], "folds": 0, "g": 1.2, "kind": "control_bcell"}
+{"bds_max": 0.1364, "bds_med": 0.1352, "departures": 0, "events_n": [0, 0, 0], "fold_steps": [], "folds": 0, "g": 1.4, "kind": "control_bcell"}
+{"bds_max": 0.1333, "bds_med": 0.1272, "departures": 0, "events_n": [0, 0, 0], "fold_steps": [], "folds": 0, "g": 1.6, "kind": "control_bcell"}
+{"bds_max": 0.1478, "bds_med": 0.1132, "departures": 0, "events_n": [0, 0, 0], "fold_steps": [], "folds": 0, "g": 1.8, "kind": "control_bcell"}
+{"bds_max": 0.2024, "bds_med": 0.1217, "departures": 0, "events_n": [1, 1, 0], "fold_steps": [299, 354], "folds": 2, "g": 2.0, "kind": "control_bcell"}
+{"bds_max": 0.2221, "bds_med": 0.2009, "departures": 0, "events_n": [1, 1, 1], "fold_steps": [9, 11, 20], "folds": 3, "g": 2.2, "kind": "control_bcell"}
+{"bds_max": 0.3126, "bds_med": 0.1902, "departures": 0, "events_n": [1, 1, 1], "fold_steps": [6, 7, 11], "folds": 3, "g": 2.4, "kind": "control_bcell"}
+{"bds_max": 0.2502, "bds_med": 0.1904, "departures": 0, "events_n": [1, 1, 1], "fold_steps": [5, 5, 7], "folds": 3, "g": 2.6, "kind": "control_bcell"}
+{"bds_max": 0.3173, "bds_med": 0.1904, "departures": 0, "events_n": [1, 1, 1], "fold_steps": [4, 5, 6], "folds": 3, "g": 2.8, "kind": "control_bcell"}
+{"bds_max": 0.3173, "bds_med": 0.1678, "departures": 0, "events_n": [1, 1, 1], "fold_steps": [4, 4, 5], "folds": 3, "g": 3.0, "kind": "control_bcell"}
+{"ctl_dep": false, "ctl_events": 0, "ctl_r": 0, "g": 1.8, "kind": "rng_fork", "seed": 11, "v417_dep": false, "v417_events": 0, "v417_r": 0}
+{"ctl_dep": false, "ctl_events": 0, "ctl_r": 0, "g": 1.8, "kind": "rng_fork", "seed": 22, "v417_dep": false, "v417_events": 0, "v417_r": 0}
+{"ctl_dep": false, "ctl_events": 0, "ctl_r": 0, "g": 1.8, "kind": "rng_fork", "seed": 33, "v417_dep": false, "v417_events": 0, "v417_r": 0}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 2.0, "kind": "rng_fork", "seed": 11, "v417_dep": false, "v417_events": 0, "v417_r": 0}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 2.0, "kind": "rng_fork", "seed": 22, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 0, "ctl_r": 0, "g": 2.0, "kind": "rng_fork", "seed": 33, "v417_dep": false, "v417_events": 0, "v417_r": 0}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 2.2, "kind": "rng_fork", "seed": 11, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 2.2, "kind": "rng_fork", "seed": 22, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 2.2, "kind": "rng_fork", "seed": 33, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 2.6, "kind": "rng_fork", "seed": 11, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 2.6, "kind": "rng_fork", "seed": 22, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 2.6, "kind": "rng_fork", "seed": 33, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 3.0, "kind": "rng_fork", "seed": 11, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 3.0, "kind": "rng_fork", "seed": 22, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"ctl_dep": false, "ctl_events": 1, "ctl_r": 1, "g": 3.0, "kind": "rng_fork", "seed": 33, "v417_dep": false, "v417_events": 1, "v417_r": 1}
+{"E_D": 0.45, "g": 1.85, "kind": "cliff_compare", "v415_ds": [400, 400, 400], "v415_med": 400, "v415_r": [0, 0, 0], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.45, "g": 1.875, "kind": "cliff_compare", "v415_ds": [400, 400, 400], "v415_med": 400, "v415_r": [0, 0, 0], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.45, "g": 1.9, "kind": "cliff_compare", "v415_ds": [400, 400, 400], "v415_med": 400, "v415_r": [0, 0, 0], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.45, "g": 1.925, "kind": "cliff_compare", "v415_ds": [400, 400, 400], "v415_med": 400, "v415_r": [0, 0, 0], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.45, "g": 1.95, "kind": "cliff_compare", "v415_ds": [400, 400, 400], "v415_med": 400, "v415_r": [0, 0, 0], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.45, "g": 1.975, "kind": "cliff_compare", "v415_ds": [98, 400, 400], "v415_med": 400, "v415_r": [0, 0, 3], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.45, "g": 2.0, "kind": "cliff_compare", "v415_ds": [12, 13, 94], "v415_med": 13, "v415_r": [3, 3, 3], "v417_ds": [114, 400, 400], "v417_med": 400, "v417_r": [0, 1, 3]}
+{"E_D": 0.48, "g": 1.85, "kind": "cliff_compare", "v415_ds": [4, 400, 400], "v415_med": 400, "v415_r": [0, 0, 3], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.48, "g": 1.875, "kind": "cliff_compare", "v415_ds": [4, 400, 400], "v415_med": 400, "v415_r": [0, 0, 3], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.48, "g": 1.9, "kind": "cliff_compare", "v415_ds": [4, 400, 400], "v415_med": 400, "v415_r": [0, 0, 3], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.48, "g": 1.925, "kind": "cliff_compare", "v415_ds": [4, 400, 400], "v415_med": 400, "v415_r": [0, 0, 3], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.48, "g": 1.95, "kind": "cliff_compare", "v415_ds": [4, 400, 400], "v415_med": 400, "v415_r": [0, 0, 3], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.48, "g": 1.975, "kind": "cliff_compare", "v415_ds": [4, 6, 94], "v415_med": 6, "v415_r": [3, 3, 3], "v417_ds": [400, 400, 400], "v417_med": 400, "v417_r": [0, 0, 0]}
+{"E_D": 0.48, "g": 2.0, "kind": "cliff_compare", "v415_ds": [4, 6, 94], "v415_med": 6, "v415_r": [3, 3, 3], "v417_ds": [62, 100, 400], "v417_med": 100, "v417_r": [0, 3, 3]}
