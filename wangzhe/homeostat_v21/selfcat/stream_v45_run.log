@@ -1,0 +1,46 @@
+[接单] 主账本起始行数=194 链=True
+[起点] 同 v4.1/2/3/4 起点={'g': 1.303, 'cap': 1.914, 'arena_seed': 42, 'lineage_seed': 33} ; dial(细梯), i0=1(0.45), gens=24, broods=3 → pool=9
+[seed] 4500+10*gen+b (b=0..2)；与 v4.4 的 4400+gen 不同窝
+
+[stream_v45 主跑] 新增 51 行 (task45=6, arena2_s45=45)
+  gen=0  E_D=0.45 pool=9 dad=(1.5,2.152) P=6 L=6 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=1  E_D=0.46 pool=9 dad=(1.675,1.966) P=3 L=3 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=2  E_D=0.47 pool=9 dad=(1.939,2.226) P=2 L=2 steps=[400, 400, 400, 400, 400, 400, 400, 400, 400]
+  gen=3  E_D=0.48 pool=9 dad=(1.939,2.226) P=0 L=0 steps=[6, 6, 6, 6, 400, 400, 6, 400, 6]
+  gen=4  E_D=0.48 pool=9 dad=(1.939,2.226) P=0 L=0 steps=[400, 6, 6, 400, 6, 400, 6, 6, 400]
+  STOP reason=连旷 gen=4 final_dad={'cap': 2.226, 'g': 1.939} final_E_D=0.48 pool=9
+[stream 返回] final_dad={'g': 1.939, 'cap': 2.226, 'arena_seed': 42, 'lineage_seed': 22}
+
+[影子流复算] 逐代轨迹:
+  gen=0  E=0.45 i=1→2 升档   →E'=0.46 pool=9 P=6 L=6 dad=(1.5,2.152) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] stop=None
+  gen=1  E=0.46 i=2→3 升档   →E'=0.47 pool=9 P=3 L=3 dad=(1.675,1.966) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] stop=None
+  gen=2  E=0.47 i=3→4 升档   →E'=0.48 pool=9 P=2 L=2 dad=(1.939,2.226) steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] stop=None
+  gen=3  E=0.48 i=4→4 保持   →E'=0.48 pool=9 P=0 L=0 dad=(1.939,2.226) steps=[6, 6, 6, 6, 400, 400, 6, 400, 6] stop=None
+  gen=4  E=0.48 i=4→4 保持   →E'=0.48 pool=9 P=0 L=0 dad=(1.939,2.226) steps=[400, 6, 6, 400, 6, 400, 6, 6, 400] stop=连旷
+[影子流] 逐代一致=True ; 停行一致=True
+
+[扩池核心] E_D=0.48 档各代: [{"gen": 3, "P": 0, "L": 0, "steps": [6, 6, 6, 6, 400, 400, 6, 400, 6], "dad": {"g": 1.939, "cap": 2.226}}, {"gen": 4, "P": 0, "L": 0, "steps": [400, 6, 6, 400, 6, 400, 6, 6, 400], "dad": {"g": 1.939, "cap": 2.226}}]
+  0.48 档 9-draw 是否出现活者加冕(L>0)= False
+[D场] 中间步数代=[{"gen": 3, "E": 0.48, "steps": [6, 6, 6, 6, 400, 400, 6, 400, 6]}, {"gen": 4, "E": 0.48, "steps": [400, 6, 6, 400, 6, 400, 6, 6, 400]}] ; 步数集合=[6, 400] ; 到达档=[0.45, 0.46, 0.47, 0.48]
+
+[case 标签] arena2_s45 行=45 ; 不同 case 串=15 ; 重复串数=15
+  重复样本: {"arena2_s45_g0_0": 3, "arena2_s45_g0_1": 3, "arena2_s45_g0_2": 3, "arena2_s45_g1_0": 3, "arena2_s45_g1_1": 3, "arena2_s45_g1_2": 3}
+  成因：brood_v37 每窝 id∈{0,1,2}，3 窝拼接 ids=[0,1,2]*3；tag=f's45_g{gen}_{id}' 跨窝重复，但 append-only 行各自独立、链不断
+
+[两修] 死王当朝代=[] (应空) ; 末代反馈后 E'=0.48 / 停行 final_E_D=0.48 / 本代消费 E=0.48
+[停名] reason=连旷 ; extinct_run 逐代=[0, 0, 0, 1, 2]
+
+[流代血统] stream_v45_lineage.jsonl 行=5 (隔离账本，非主账本、非 homeostat_genN 生产者)
+
+[档位反馈] [{"gen": 0, "E": 0.45, "rule": "升档", "i": "1→2", "E_after": 0.46}, {"gen": 1, "E": 0.46, "rule": "升档", "i": "2→3", "E_after": 0.47}, {"gen": 2, "E": 0.47, "rule": "升档", "i": "3→4", "E_after": 0.48}, {"gen": 3, "E": 0.48, "rule": "保持", "i": "4→4", "E_after": 0.48}, {"gen": 4, "E": 0.48, "rule": "保持", "i": "4→4", "E_after": 0.48}]
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+[变形行] sha=934ae69da1ee20fd37b850df6f13e175956709e1b9ca84e334a06e5dd57dcaee
+FINAL VERIFY: {"lines": 246, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.48, "case": "stream_gen", "crown_rule": "alive_only", "dad_now": {"cap": 2.226, "g": 1.939}, "gen": 4, "kids_steps": [400, 6, 6, 400, 6, 400, 6, 6, 400], "lineage": "v4.5 扩池流", "pool": 9, "prev_sha": "072b5ce31c21ff5368cdc60378ff24b3d0f6b75c6326081afbe20c2d0cb0c1e4", "task": 45, "wins_living": 0, "wins_pareto": 0}, "sha": "593ed6fd0aaf8e187a45a401b9edc81c847bb53d5f13148cb355fec31f034b38"}
+{"body": {"case": "stream_stop", "final_E_D": 0.48, "final_dad": {"cap": 2.226, "g": 1.939}, "gen": 4, "pool": 9, "prev_sha": "593ed6fd0aaf8e187a45a401b9edc81c847bb53d5f13148cb355fec31f034b38", "reason": "连旷", "task": 45}, "sha": "e93718f4fa23c5ff9b896f5d38a2b219643b2e3e4f4c3ae45b6ce590df83381b"}
+{"body": {"arena_s45_rows_n": 45, "by": "本机执行者(v4.5 扩池接单)", "cap_note": "门封顶 gen>=5 指生产者代次；gens=24 是流内代次(不同口径)，不调用 self_catalyze、gen4 不生成，不无限扩生产者", "case_label": {"arena_rows": 45, "distinct_case": 15, "duplicate_sample": {"arena2_s45_g0_0": 3, "arena2_s45_g0_1": 3, "arena2_s45_g0_2": 3, "arena2_s45_g1_0": 3, "arena2_s45_g1_1": 3, "arena2_s45_g1_2": 3}, "duplicated_case_n": 15, "finding": "brood_v37 每窝 id∈{0,1,2}，3 窝拼接 ids=[0,1,2]*3；tag=f's45_g{gen}_{id}' 跨窝重复，append-only 行各自独立、链不断，不是 bug"}, "change": "接入 stream_v45(函数体一字未动)+最小壳；复用 v4.1 的 brood_v37 壳级适配与 arena_v38 绑定；起点取 v4.1/2/3/4 同一起点；broods
+
+STREAM_V45_RUN PASS
