@@ -1,0 +1,18 @@
+def prophecy_v312(led, flat_path, E_D, kids, dad):
+    """v3.12 预言件：从 v3.9 已入账扫谱读 (E_D, g, cap) 的 D_steps/D_d，
+    对当代 kids 与 dad 逐个预言生死、步数、死时残差。
+    预言先入册，实测对账——预言不入成绩单，验证后才入。"""
+    import json
+    rows = [json.loads(x) for x in open(flat_path) if x.strip()]
+    table = {(r["E_D"], r["g"], r["cap"]): (r["D_steps"], r["D_d"]) for r in rows}
+    prop = []
+    for p in kids + [dad]:
+        key = (E_D, p["g"], p["cap"])
+        steps_p, d_p = table.get(key, (None, None))
+        led.append({"task": 12, "case": "prophecy", "who": p.get("id", "dad"),
+                    "g": p["g"], "cap": p["cap"], "E_D": E_D,
+                    "prophesied_D_steps": steps_p,
+                    "prophesied_D_d": d_p,
+                    "prophesied_alive": steps_p == 400})
+        prop.append({"p": p, "steps": steps_p, "d": d_p})
+    return prop
