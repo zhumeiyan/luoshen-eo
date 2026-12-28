@@ -1,0 +1,38 @@
+{"E_D": 0.47, "agree": true, "book": [8, 0.923], "cap": 2.138, "g": 1.968, "k_trig": 1.0, "kind": "rescue_replay", "replay": [8, 0.923]}
+{"E_D": 0.47, "agree": true, "book": [8, 0.9214], "cap": 2.566, "g": 1.949, "k_trig": 1.0, "kind": "rescue_replay", "replay": [8, 0.9214]}
+{"E_D": 0.48, "agree": true, "book": [8, 0.9399], "cap": 2.787, "g": 1.931, "k_trig": 1.0, "kind": "rescue_replay", "replay": [8, 0.9399]}
+{"E_D": 0.47, "agree": true, "book": [8, 0.9224], "cap": 2.434, "g": 1.961, "k_trig": 1.0, "kind": "rescue_replay", "replay": [8, 0.9224]}
+{"E_D": 0.47, "agree": true, "book": [400, 0.22], "cap": 2.138, "g": 1.968, "k_trig": 1.2, "kind": "rescue_replay", "replay": [400, 0.22]}
+{"E_D": 0.47, "agree": true, "book": [400, 0.241], "cap": 2.566, "g": 1.949, "k_trig": 1.2, "kind": "rescue_replay", "replay": [400, 0.241]}
+{"E_D": 0.48, "agree": true, "book": [400, 0.2514], "cap": 2.676, "g": 1.94, "k_trig": 1.2, "kind": "rescue_replay", "replay": [400, 0.2514]}
+{"E_D": 0.48, "agree": true, "book": [400, 0.2236], "cap": 2.307, "g": 1.969, "k_trig": 1.2, "kind": "rescue_replay", "replay": [400, 0.2236]}
+{"E_D": 0.48, "agree": true, "book": [400, 0.2475], "cap": 2.269, "g": 1.947, "k_trig": 1.2, "kind": "rescue_replay", "replay": [400, 0.2475]}
+{"E_D": 0.48, "agree": true, "book": [400, 0.2469], "cap": 2.622, "g": 1.948, "k_trig": 1.2, "kind": "rescue_replay", "replay": [400, 0.2469]}
+{"E_D": 0.45, "agree": true, "book": [400, 0.2364], "cap": 2.37, "g": 1.939, "k_trig": 1.2, "kind": "rescue_replay", "replay": [400, 0.2364]}
+{"E_D": 0.45, "agree": true, "book": [400, 0.2328], "cap": 2.042, "g": 1.946, "k_trig": 1.2, "kind": "rescue_replay", "replay": [400, 0.2328]}
+{"E_D": 0.47, "cap": 2.193, "ctl_events": [["reselect", 3], ["reselect", 4], ["reselect", 5], ["departure", 6]], "g": 1.991, "kind": "events_fork", "v418_events": [["reselect", 11], ["reselect", 12], ["reselect", 13], ["departure", 14]]}
+{"E_D": 0.48, "cap": 2.853, "ctl_events": [["reselect", 3], ["reselect", 4], ["reselect", 5], ["departure", 6]], "g": 2.068, "kind": "events_fork", "v418_events": [["reselect", 5], ["reselect", 6], ["reselect", 7], ["departure", 8]]}
+{"E_D": 0.48, "cap": 2.905, "ctl_events": [["reselect", 3], ["reselect", 4], ["reselect", 5], ["departure", 6]], "g": 2.027, "kind": "events_fork", "v418_events": [["reselect", 5], ["reselect", 6], ["reselect", 7], ["departure", 8]]}
+{"E_D": 0.45, "cap": 2.202, "ctl_events": [["reselect", 2], ["reselect", 3], ["reselect", 4], ["departure", 5]], "g": 0.788, "kind": "events_fork", "v418_events": [["reselect", 7], ["reselect", 8], ["reselect", 9], ["departure", 10]]}
+{"diff": {"dad_now": [{"cap": 2.598, "g": 1.667}, {"cap": 2.138, "g": 1.968}], "kids_steps": [[8, 6, 8, 400, 400, 400, 400, 400, 400], [400, 14, 400, 400, 400, 400, 400, 400, 400]], "wins_living": [0, 2], "wins_pareto": [0, 2]}, "gen": 2, "kind": "per_gen_diff"}
+{"diff": {"dad_now": [{"cap": 2.806, "g": 1.73}, {"cap": 2.138, "g": 1.968}], "kids_steps": [[400, 400, 400, 400, 400, 400, 400, 400, 400], [8, 400, 400, 400, 8, 400, 6, 8, 400]], "wins_living": [1, 0], "wins_pareto": [1, 0]}, "gen": 3, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.48, 0.47], "dad_now": [{"cap": 2.806, "g": 1.73}, {"cap": 2.138, "g": 1.968}], "kids_steps": [[400, 400, 400, 400, 400, 6, 400, 400, 400], [400, 400, 400, 400, 8, 6, 8, 400, 6]]}, "gen": 4, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.48, 0.45], "dad_now": [{"cap": 2.806, "g": 1.73}, {"cap": 2.352, "g": 1.041}], "dyn": [0, 1], "kids_steps": [[400, 400, 8, 400, 400, 6, 400, 400, 400], [400, 10, 400, 400, 400, 400, 400, 8, 10]], "wins_living": [0, 4], "wins_pareto": [0, 4]}, "gen": 5, "kind": "per_gen_diff"}
+{"diff": {"dad_now": [{"cap": 2.675, "g": 1.06}, {"cap": 2.77, "g": 1.243}], "kids_steps": [[10, 8, 10, 400, 5, 400, 8, 10, 5], [400, 400, 400, 400, 400, 400, 400, 400, 400]], "wins_living": [2, 5]}, "gen": 6, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.45, 0.46], "dad_now": [{"cap": 2.228, "g": 1.233}, {"cap": 2.307, "g": 1.446}], "kids_steps": [[400, 400, 400, 10, 400, 8, 400, 400, 400], [400, 400, 400, 400, 400, 400, 400, 400, 400]]}, "gen": 7, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.45, 0.47], "dad_now": [{"cap": 2.481, "g": 1.422}, {"cap": 2.569, "g": 1.668}]}, "gen": 8, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.46, 0.48], "dad_now": [{"cap": 2.529, "g": 1.698}, {"cap": 2.369, "g": 1.746}], "kids_steps": [[400, 400, 400, 400, 400, 400, 400, 400, 400], [400, 400, 400, 400, 400, 12, 400, 400, 400]], "wins_living": [6, 1], "wins_pareto": [6, 1]}, "gen": 9, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.47, 0.48], "dad_now": [{"cap": 2.529, "g": 1.698}, {"cap": 2.369, "g": 1.746}], "kids_steps": [[400, 400, 400, 400, 400, 6, 6, 400, 400], [400, 400, 400, 400, 400, 8, 8, 400, 400]]}, "gen": 10, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.47, 0.48], "dad_now": [{"cap": 2.474, "g": 1.705}, {"cap": 2.676, "g": 1.94}], "kids_steps": [[400, 6, 400, 400, 400, 400, 400, 6, 400], [400, 8, 400, 400, 400, 400, 400, 8, 400]], "wins_living": [1, 2], "wins_pareto": [1, 2]}, "gen": 11, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.47, 0.48], "dad_now": [{"cap": 2.474, "g": 1.705}, {"cap": 2.676, "g": 1.94}], "kids_steps": [[400, 6, 400, 400, 400, 400, 8, 400, 400], [400, 6, 8, 400, 8, 400, 6, 400, 8]]}, "gen": 12, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.47, 0.48], "dad_now": [{"cap": 2.097, "g": 1.711}, {"cap": 2.307, "g": 1.969}], "kids_steps": [[400, 400, 400, 400, 400, 400, 400, 400, 400], [400, 400, 400, 8, 400, 400, 400, 400, 400]], "wins_living": [1, 2], "wins_pareto": [1, 2]}, "gen": 13, "kind": "per_gen_diff"}
+{"diff": {"dad_now": [{"cap": 2.097, "g": 1.711}, {"cap": 2.307, "g": 1.969}]}, "gen": 14, "kind": "per_gen_diff"}
+{"diff": {"dad_now": [{"cap": 2.097, "g": 1.711}, {"cap": 2.307, "g": 1.969}], "kids_steps": [[6, 400, 6, 400, 400, 400, 400, 400, 400], [6, 400, 6, 6, 400, 6, 400, 400, 8]]}, "gen": 15, "kind": "per_gen_diff"}
+{"diff": {"dad_now": [{"cap": 2.806, "g": 1.73}, {"cap": 2.138, "g": 1.968}], "kids_steps": [[400, 400, 400, 6, 6, 400, 400, 400, 400], [400, 400, 26, 6, 6, 400, 400, 14, 400]]}, "gen": 16, "kind": "per_gen_diff"}
+{"diff": {"dad_now": [{"cap": 2.806, "g": 1.73}, {"cap": 2.138, "g": 1.968}], "kids_steps": [[400, 400, 400, 400, 400, 400, 400, 400, 6], [400, 8, 8, 400, 400, 12, 400, 400, 6]]}, "gen": 17, "kind": "per_gen_diff"}
+{"diff": {"kids_steps": [[10, 400, 400, 5, 400, 400, 8, 6, 400], [400, 400, 400, 10, 400, 400, 400, 10, 400]], "wins_living": [5, 6]}, "gen": 18, "kind": "per_gen_diff"}
+{"diff": {"kids_steps": [[400, 400, 400, 400, 400, 400, 400, 8, 400], [400, 400, 400, 400, 400, 400, 400, 400, 400]]}, "gen": 19, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.45, 0.46]}, "gen": 20, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.46, 0.47]}, "gen": 21, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.47, 0.48], "kids_steps": [[6, 6, 400, 400, 400, 400, 400, 400, 6], [8, 8, 400, 400, 400, 400, 400, 400, 8]]}, "gen": 22, "kind": "per_gen_diff"}
+{"diff": {"E_D": [0.47, 0.48], "kids_steps": [[400, 400, 400, 400, 400, 400, 400, 400, 6], [400, 400, 400, 400, 400, 400, 400, 400, 10]]}, "gen": 23, "kind": "per_gen_diff"}
