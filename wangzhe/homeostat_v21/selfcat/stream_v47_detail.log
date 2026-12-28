@@ -1,0 +1,35 @@
+[细核] 主账本=529 链=True ; 首跑新增=246
+
+[口径修正后影子流] 逐代一致=True ; 更替行一致=True ; 停行一致=True
+  首跑变形行 per_gen=False 的 4 个不一致代 = [5, 15, 17, 23] ；差仅 dyn/dad_now(turnover 后状态)，steps/E/P/L 全一致
+
+[1 孢子核心] 更替=4 spore={'random': 3, 'history': 1} dynasties=5 流级停=gens封顶 封顶用尽=True
+  到达档=[0.45, 0.46, 0.47, 0.48] 步数集合=[5, 6, 8, 10, 400] g峰=1.825(<2.9)
+  死王库=[{"g": 1.73, "cap": 2.806}, {"g": 1.711, "cap": 2.097}, {"g": 1.73, "cap": 2.806}, {"g": 1.825, "cap": 2.009}]
+  死王库重复项=[[1.73, 2.806]] (history 复辟后再死)
+  history 更替 gen=15 new_dad={'g': 1.73, 'cap': 2.806} ; 死王库当时长度=2 ; 被替换的王={'g': 1.711, 'cap': 2.097}
+
+[2 末代落差] 本代消费 E=0.47 ; 反馈后 E'=0.47 ; turnover 后 E=0.45 ; 停行 final_E_D=0.45
+  final_E_D≠本代消费E = True ; 停后无下一代消费该档 = True
+  → v4.4/v4.5/v4.6 一直缺席的『末代反馈后档位未被下一代消费』落差，本轮由王朝更替(i 重置 0.45)首次实证，非档位升/降，而是更替重置
+
+[3 王朝生命周期]
+  dyn=0 gens=[0, 1, 2, 3, 4, 5] (6 代)
+  dyn=1 gens=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15] (10 代)
+  dyn=2 gens=[16, 17] (2 代)
+  dyn=3 gens=[18, 19, 20, 21, 22, 23] (6 代)
+  dyn0 最长=10 ; 末王朝 dyn4 仅 gen23 一代(更替后即封顶)
+
+[4 其余] arena=216行/216串/0重复 ; B_d同分={} ; 死王当朝=[]
+  步数维参与行=40 ; 步数维致胜=10 ; 吸收态未触发只验到未达
+  连旷是否终结流=False (应 False)
+
+[修正影子流账本] probe_v47_aligned.jsonl 行=24 (隔离)
+
+细核行 sha= 31231d7389a964b7b1bc48f6319e82aef9488f1f8dc21daec560e170d873e282
+FINAL VERIFY: {"lines": 530, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"case": "stream_stop", "dynasties": 5, "final_E_D": 0.45, "final_dad": {"cap": 2.325, "g": 1.726}, "gen": 23, "prev_sha": "dd91c50e4ff4d06aa9cc41005288384f029594a3ece366e01246b37fbd5f44ae", "reason": "gens封顶", "task": 47}, "sha": "b13aff78e0e945b35aa4d3995ddc0fa2b5e72dfb9d7917b8df0052833091bbf7"}
+{"body": {"arena_s47_rows_n": 216, "by": "本机执行者(v4.7 孢子库接单)", "cap_note": "门封顶 gen>=5 指生产者代次；gens=24 是流内代次(不同口径)，不调用 self_catalyze、gen4 不生成，不无限扩生产者", "case_label": {"arena_rows": 216, "distinct_case": 216, "duplicated_case_n": 0}, "change": "接入 stream_v47(函数体一字未动)+最小壳；壳补模块全局 Random、复用 v4.6 brood_v37 width 适配(width=0.20)与 v4.0 重贴版 arena_v38；起点取 v4.1..4.6 同一起点；gens=24/pool=9 真跑 + 独立影子流(rng 消费顺序严格对齐) + 孢子核心核 + 流代血统隔离账本；不扩代", "dial_transitions": [{"E": 0.45, "E_after": 0.46, "dyn": 0, "gen": 0, "rul
+{"body": {"aligned_shadow": {"file": {"lines": 24, "path": "probe_v47_aligned.jsonl"}, "inconsistent_gens_first_run": [5, 15, 17, 23], "per_gen": true, "stop_row": true, "turnover_rows": true}, "by": "本机执行者(v4.7 影子流口径修正+细核)", "change": "定位首跑 shadow_agree.per_gen=False 为影子流壳口径错位(非片段/主跑错)，用 turnover 前快照对齐 stream_gen 重算；复算孢子核心、末代落差、王朝生命周期、其余口径；不重跑片段、不改旧行", "discipline": "本行只据已入册行/修正影子流复算，未新增 stream/arena/turnover 行、未重跑片段、未改链上旧行", "dynasty_lives": {"by_dyn": {"0": [0, 1, 2, 3, 4, 5], "1": [6, 7, 8, 
