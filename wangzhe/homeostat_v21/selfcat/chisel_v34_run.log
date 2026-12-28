@@ -1,0 +1,23 @@
+[接单] 起始账本行数=26 链=True 末8行 d=[0.2525, 0.3134, 0.1389]
+[同步] gen0 chisel=('0.5', '1.0') gene=('0.5', '1.0') → PASS
+[同步] gen1 chisel=('0.700', '0.929') gene=('0.700', '0.929') → PASS
+[同步] gen2 chisel=('0.740', '2.000') gene=('0.740', '2.000') → PASS
+[同步] gen3 chisel=('0.839', '2.000') gene=('0.839', '2.000') → PASS
+[反事实] cross_gen_chisel         异代凿：凿子(('0.740', '2.000'))≠基因(('0.839', '2.000'))，本门对此代无效
+[反事实] dumb_chisel_no_replace   哑凿：门内找不到凿子或基因
+[反事实] dumb_chisel_no_gene      哑凿：门内找不到凿子或基因
+[归因] d g_init=0.5 → resets=0 g_eff=0.5000 d=0.2525 E/g_init=0.2500 E/g_eff=0.2500 verdict=外层信号干净
+[归因] e g_init=0.4 → resets=0 g_eff=0.4000 d=0.3134 E/g_init=0.3125 E/g_eff=0.3125 verdict=外层信号干净
+[归因] f g_init=0.3 → resets=1 g_eff=0.8632 d=0.1389 E/g_init=0.4167 E/g_eff=0.1448 verdict=内层抢先
+
+[自养后] 末8行 d=[0.2525, 0.3134, 0.1389, 0.2525, 0.3134, 0.1389] 账本行数=29 先天门(gen3)=PASS
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+FINAL VERIFY: {"lines": 30, "errors": [], "chain_ok": true}
+
+=== 账本末三行 ===
+{"body": {"case": "hunt_e", "d_measured": 0.3134, "d_pred_E/g_eff": 0.3125, "d_pred_E/g_init": 0.3125, "g_effective": 0.4, "g_initial": 0.4, "prev_sha": "29e5602e679e9d23e0d18296a7909dc01e87b6db1deb1a870e1f60fc39cc412e", "resets": 0, "task": 1, "verdict": "外层信号干净"}, "sha": "143e3fdd5a296da1bc284129b6beddb79cb633c7b554c31ea79c794558588ca8"}
+{"body": {"case": "hunt_f", "d_measured": 0.1389, "d_pred_E/g_eff": 0.1448, "d_pred_E/g_init": 0.4167, "g_effective": 0.8632, "g_initial": 0.3, "prev_sha": "143e3fdd5a296da1bc284129b6beddb79cb633c7b554c31ea79c794558588ca8", "resets": 1, "task": 1, "verdict": "内层抢先"}, "sha": "b78e613aa833baff1e3b365e0b20f99e129b8eda1b5ce7f43c18bfc35c06dbff"}
+{"body": {"attributed_rows": [{"case": "hunt_d", "d_measured": 0.2525, "d_pred_E/g_eff": 0.25, "d_pred_E/g_init": 0.25, "g_effective": 0.5, "g_initial": 0.5, "prev_sha": "6bc19919f03481db19cec295cc22980887ec8f12ba8e71e56343dfe99f769e72", "resets": 0, "task": 1, "verdict": "外层信号干净"}, {"case": "hunt_e", "d_measured": 0.3134, "d_pred_E/g_eff": 0.3125, "d_pred_E/g_init": 0.3125, "g_effective": 0.4, "g_initial": 0.4, "prev_sha": "29e5602e679e9d23e0d18296a7909dc01e87b6db1deb1a870e1f60fc39cc412e", "resets": 0, "task": 1, "verdict": "外层信号干净"}, {"case": "hunt_f", "d_measured": 0.1389, "d_pred_E/g_eff": 0.1448, "d_pred_E/g_init": 0.4167, "g_effective": 0.8632, "g_initial": 0.3, "prev_sha": "143e3fdd5a296da1bc284129b6beddb79cb633c7b554c31ea79c794558588ca8", "resets": 1, "task": 1, "verdict": "内层抢先"}], "by": "本机执行者(先天门v3.4接单)", "cap_note": "门封顶 gen>=5；本件不调用 self_catalyze、gen4 不生成，不无限扩代", "change": "接入 chisel_gate / hunt_attributed 两片段(函数体一字未动)+最小壳；跨代同步、反事实、归因两列全真跑；不扩代", "counterfactuals": [{"assertion": "异代凿：凿子(('0.740', '2.000'))≠基因(('0.839', '2.000'))，本门对此代无效", "probe": "cross_gen_chisel"}, {"assertion": "哑凿：门内找不到凿子或基因", "probe": "dumb_chisel_no_replace"}, {"assertion": "哑凿：门内找不到凿子或基因", "probe": "dumb_chisel_no_gene"}], "finding": "先天门不认固定值、只认凿子与基因同步：gen0..3 四代全 PASS，修掉上一轮 gen2_gate 硬编码基串的代专属缺陷；异代凿/哑凿三反事实必报。hunt_attributed 的 g_effective/resets 两列把上一轮『内层抢先』从回传口述落成 task=1 行内证据：g=0.3 组 resets=1、g_eff=0.8632、d≈E/g_eff 而非 E/g_init", "gate_on_gen3": "PASS", "prev_sha": "b78e613aa833baff1e3b365e0b20f99e129b8eda1b5ce7f43c18bfc35c06dbff", "scope": "变形只发生在本账本行；chisel_v34_原文.py.txt、homeostat_gen0/1/2/3.py 及此前接单件原样未改", "sync": [{"chisel": ["0.5", "1.0"], "gene": ["0.5", "1.0"], "probe": "sync_gen0", "result": "PASS"}, {"chisel": ["0.700", "0.929"], "gene": ["0.700", "0.929"], "probe": "sync_gen1", "result": "PASS"}, {"chisel": ["0.740", "2.000"], "gene": ["0.740", "2.000"], "probe": "sync_gen2", "result": "PASS"}, {"chisel": ["0.839", "2.000"], "gene": ["0.839", "2.000"], "probe": "sync_gen3", "result": "PASS"}], "task": "变形", "window_d_after": [0.2525, 0.3134, 0.1389, 0.2525, 0.3134, 0.1389]}, "sha": "53e5a35dcd3814d07456fa3aed2a22ee0e563b38bb00da663601b27c3d6251e6"}
+
+CHISEL_V34_RUN PASS
