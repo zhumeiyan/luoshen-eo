@@ -1,0 +1,13 @@
+[续写] 起始行数 16473 verify {"lines": 16473, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[续写] per_g_pattern 字符串键 = {'5|4|1': 15, '1|0|1': 1, '2|1|1': 1}
+[续写] bad_keys 自检： []
+
+[入册] 终核精确化 e84c05adf929434c9afe1e9a6aa6947a854b8320829fcd3e90667a82b0930d82 TypeError 疏漏补登记 c49d38fe99a0b2616af212bfc81f3f40de6a7552ede3e058015e2f7d2dd5f851
+FINAL VERIFY: {"lines": 16475, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+错误恰为八处: True
+续写新增 2 行；自身全绿= True
+
+=== 主账本末三行 ===
+{"body": {"R2": {"log": "hang_v430_run.log / hang_v430_detail.log / hang_v430_chainfix.log (tee -a)", "note": "主跑与细核均 rc=0 无 traceback；诊断/重刻/精确化过程全部入册留档", "traceback_or_diag_kept": true}, "append_only": true, "by": "本机执行者(v4.30 链核)", "change": "登记本轮三笔壳疏漏与 R2 遵守、壳侧最小修复；只追加登记行，不回改旧行、不重跑主流程", "finding": ["三笔壳疏漏逐笔登记：R1 数值键违例 / 无 __main__ 守卫误 import / 自检覆盖面漏自身将写行；均不是片段函数体错误，片段 hang_v430 一字未动", "R2 生效：主跑/细核/收口日志全部 tee -a 留档，诊断与重刻过程入册，不出现 v4.11/v4.13-16/v4.18 那样 
+{"body": {"append_only": true, "b_final": {"aligned": true, "bands": [[0.8, 1.1, 13], [1.925, 2.0, 4]], "n_profiles_all": 11, "n_profiles_of_tail_g": 10, "n_tail_gs": 17, "note": "长尾不是均匀撒在 49 格：17 个 g 格切成 [0.8,1.1] 13 格与 [1.925,2.0] 4 格两条带，占全谱 11 种 per_g_distinct profile 中的 10 种；含长尾 g 格数 17 == 长尾 g 格数 17 ⇒ 与互异谱严格同带对齐"}, "by": "本机执行者(v4.30 链核)", "ceiling_context": {"X": 0.605, "note": "本件是机制件，不改 v4.29 边界；未跑流代、未扩表盘", "world": "[0.40, 0.605)"}, "chain_final":
+{"body": {"R2": {"log": "hang_v430_chainfix.log / hang_v430_finalize.log (tee -a)", "note": "R2 生效：TypeError traceback 完整留档，不出现 v4.11/v4.13-16/v4.18 那样 > 覆盖丢失", "traceback_kept": true}, "append_only": true, "by": "本机执行者(v4.30 链核)", "change": "登记收口脚本 s4 的 tuple 键 TypeError 与续写处置；只追加登记行，不回改旧行、不重跑主流程", "finding": ["收口脚本第 4 行 s4 在 append 时触发 TypeError（tuple 键不可 JSON 序列化），发生在 3 行收口已入册之后；编译期无错、append 当场拒写 ⇒ 未落进链、不新增链错", "与本轮 R1 违例同族的键口径疏漏：16469/16470 是写入后读回才 mis
