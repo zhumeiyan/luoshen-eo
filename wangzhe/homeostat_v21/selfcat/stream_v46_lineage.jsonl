@@ -1,0 +1,3 @@
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.296, "g": 1.802}, "gen": 0, "lineage": "v4.6 宽变流", "pool": 9, "width": 0.4, "wins_living": 7, "wins_pareto": 7}
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.296, "g": 1.802}, "gen": 1, "lineage": "v4.6 宽变流", "pool": 9, "width": 0.4, "wins_living": 0, "wins_pareto": 0}
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.296, "g": 1.802}, "gen": 2, "lineage": "v4.6 宽变流", "pool": 9, "width": 0.4, "wins_living": 0, "wins_pareto": 0}
