@@ -1,0 +1,12 @@
+[终核] 起始行数 15642 verify {"lines": 15642, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断"], "chain_ok": false}
+[本轮行组成] {'契约行': 1, '竞技行(含1补刻)': 588, 'cliff_edge': 1, '变形行': 1, '变形补充/诊断/精确化/登记': 4} 合计 595
+[机制量 0.605 vs 0.61] {'cross_sum': 104, 'max_abs_mean': 0.847, 'mean_steps': 114.31, 'n_departed': 26, 'steps_distinct': [4, 5, 6, 10, 400]} {'cross_sum': 104, 'max_abs_mean': 0.8484, 'mean_steps': 114.28, 'n_departed': 26, 'steps_distinct': [4, 5, 6, 9, 400]}
+
+[终核精确化行] sha=04eb1ec8c930f539cf641766152d9a075e07ddefe8ee15982256aef1c8b51857
+FINAL VERIFY: {"lines": 15643, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断"], "chain_ok": false}
+错误恰为六处: True
+
+=== 主账本末三行 ===
+{"body": {"R2": {"log": "edge_v429_run.log / edge_v429_detail.log / edge_v429_chainfix.log (tee -a)", "note": "主跑与细核均 rc=0 无 traceback；诊断/补刻/精确化过程全部入册留档", "traceback_or_diag_kept": true}, "append_only": true, "by": "本机执行者(v4.29 链核)", "change": "登记本轮壳疏漏与 R2 遵守；只追加登记行，不回改旧行、不重跑主流程", "finding": ["两笔壳疏漏逐笔登记：expect_err 硬编码 / 落盘丢行；均不是片段函数体错误，片段 edge_v429 一字未动", "R2 生效：主跑/细核/收口日志全部 tee -a 留档，诊断与补刻过程入册，不出现 v4.11/v4.13-16/v4.18 那样 > 覆盖丢失", "链上错误由 5 处增至 6 处，本轮如实交付、不
+{"body": {"by": "本机执行者(v4.29 细核)", "change": "三口径复算复核 + 0.605 开闭/斜坡起点/分叉带/机制量化/边界钉定/dad 与 cap 不变性探针/R1R2；不重跑片段、不改旧行", "discipline": "本行只据已入册行/内核重放只读复算，未新增 case=429 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + 内核重放只读复算；不重跑片段、不新增 case=429 行；变形行四组读数数据字段正确", "三口径复算复核：49 格 grid_median 复核=49、per_g_distinct 复核=49、逐格 12 seed 与内核重放全等=True、mid_values 复核=True；竞技行 588、case 唯一 588、组 49", "(a) 0.605 开闭：alive_cells=0、window=空（全离决）、左/右缘=None/None、开=False ⇒ 边界 (0.60, 0.605]；
+{"body": {"append_only": true, "by": "本机执行者(v4.29 链核)", "ceiling_final": {"X": 0.605, "band": "(0.60, 0.605]", "dial_last_open": 0.6, "note": "表盘 0.60 仍是最后实测开档；0.60~0.605 之间未测；本轮未跑流件、未扩表盘", "world": "[0.40, 0.605)"}, "chain_final": {"chain_ok": false, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断"], "errors_from_5_to_6": true, "lines": 15642, "new_erro
