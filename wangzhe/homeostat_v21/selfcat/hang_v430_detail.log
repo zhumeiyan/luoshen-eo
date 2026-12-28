@@ -1,0 +1,22 @@
+[细核] 主账本=16468 ; 本轮新增=825 ; finding=10 条
+[入册] 主跑竞技 588 / perturb 234 / hang_anatomy 1 ; case 唯一 822 ; tail_count=78
+[(a) 三轨] tails=True 行vs内核=True persist=True 扰动vs内核=True 跨轮v4.28=True(588)
+[(a) 长尾谱] count=78 distinct=[5, 6, 7, 8, 9, 10, 11, 14, 16, 17, 18, 21, 24, 30, 36, 69, 194, 340] 最大=340 ≥100=[194, 340] ; 4步=343 /400步=167 /588
+[(b) g 带] 长尾 g 17 个，连续带=[[0.8, 1.1, 13], [1.925, 2.0, 4]] ; profile 总 11 种、长尾 g 占 10 种 ; 对齐=True
+[(c) no-op] 片段扰动全等 78/78 ; 内核惰性复核=True
+[真 rng 探针] 至少一次仍在=61 全在=0 全消失=17 / 78 ⇒ 耦合
+  全消失按 g: {0.8: 1, 0.825: 1, 0.85: 1, 0.875: 1, 0.9: 1, 0.925: 1, 0.95: 1, 0.975: 1, 1.0: 1, 1.025: 1, 1.05: 1, 1.075: 1, 1.1: 1, 1.925: 1, 1.95: 1, 1.975: 1, 2.0: 1}
+[机制延续] {'E0.6': {'max_abs_mean': 0.8132, 'mean_steps': 158.42}, 'E0.605': {'max_abs_mean': 0.847, 'mean_steps': 114.31}, 'E0.61': {'max_abs_mean': 0.8484, 'mean_steps': 114.28}, 'E0.62': {'max_abs_mean': 0.9029, 'mean_steps': 92.14}, 'E0.63': {'max_abs_mean': 0.9921, 'mean_steps': 26.03}, 'E0.64': {'max_abs_mean': 1.0348, 'mean_steps': 4.0}}
+
+[不变性探针] dad=True cap=True 探针已清理=True
+[R1] 825 新行非字符串键全空=True ; 无新增链错=True ; 链=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断']
+  隔离探针 probe_v430_hang.jsonl 行=8
+
+细核行 sha=7c1ff5c0491ea846253b83663f65cc84ffbb47df87f7bd8c8f0b8450e19f75b9
+FINAL VERIFY: {"lines": 16469, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch"], "chain_ok": false}
+错误恰为既有六处: False
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "case": "hang_anatomy", "grid": "g 0.80~2.00 步 0.025", "k_trig": 1.2, "persist": {"g0.800_s1": {"base": 5, "perturbed": [5, 5, 5]}, "g0.800_s3": {"base": 5, "perturbed": [5, 5, 5]}, "g0.800_s4": {"base": 5, "perturbed": [5, 5, 5]}, "g0.800_s7": {"base": 5, "perturbed": [5, 5, 5]}, "g0.800_s8": {"base": 5, "perturbed": [5, 5, 5]}, "g0.825_s1": {"base": 5, "perturbed": [5, 5, 5]}, "g0.825_s3": {"base": 5, "perturbed": [5, 5, 5]}, "g0.8
+{"body": {"E_D": 0.61, "arena_rows": 822, "by": "本机执行者(v4.30 吊命解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 hang_v430(函数体一字未动)；契约行(壳绑定+悬空名 E+lineage_seed 口径差+单 Ledger+R1R2)先入册；主图与 perturb 真跑 + 三轨独立复算 + 跨轮复现 + 真 rng 扰动探针 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "8e294afdda8e62ae3f635ef78f78d5cbeb9790accc5af0a9b8539c03fd793c0a", "dad": {"arena_seed": 42, "cap": 2.296, "g": 1.802, "lineage_see
+{"body": {"by": "本机执行者(v4.30 细核)", "change": "三轨复核 + 长尾全谱/g 带与 11 谱对齐/片段 perturb no-op/真 rng 扰动耦合判读/机制延续/dad 与 cap 不变性探针/R1R2；不重跑片段、不改旧行", "discipline": "本行只据已入册行/内核重放只读复算，未新增 case=430 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + 内核重放只读复算；不重跑片段、不新增 case=430 行；变形行四组读数数据字段正确", "三轨复核：tails=True、主跑行 vs 内核=True、book.persist vs 入册行=True、扰动行 vs 内核=True、跨轮 v4.28 E0.61=True（588 实例）；主组 588 / 扰动组 234", "(a) 长尾全谱：count=78、D_steps distinct=[5, 6, 7, 8, 9, 10, 11, 14, 16,
