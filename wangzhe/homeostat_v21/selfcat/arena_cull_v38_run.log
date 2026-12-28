@@ -1,0 +1,31 @@
+[接单] 起始账本行数=50 链=True
+[场景表] v2.1 D 场景 E 原值 = 0.2 (final_d=0.5679, state=离决); 片段签名占位=0.5
+[父代] gen3 gene=('0.839', '2.000') → dad={'g': 0.839, 'cap': 2.0, 'arena_seed': 42, 'lineage_seed': 7} (无 seed 键)
+[先天门] chisel_gate(gen3) = PASS
+[一窝] 取自 v3.7 变形行 3 只，契约键=['arena_seed', 'cap', 'g', 'id', 'lineage_seed']
+
+[探针A E_D=0.5占位] wins=[True, False, True]
+   {"id": 0, "wins": true, "B_d": 0.1427, "D_steps": 4, "D_d": 0.7758}
+   {"id": 1, "wins": false, "B_d": 0.1544, "D_steps": 4, "D_d": 0.7758}
+   {"id": 2, "wins": true, "B_d": 0.1263, "D_steps": 4, "D_d": 0.7758}
+[探针B extinct] winner={'g': 0.839, 'cap': 2.0, 'arena_seed': 42, 'lineage_seed': 7, 'n_survivors': 0} 隔离账本={"lines": 4, "errors": [], "chain_ok": true}
+
+[主跑 E_D=0.2 场景表原值] 新增 4 行：
+  arena2_v38_0     kid(B_d=0.1427,D_steps=400,D_d=0.2291) dad(B_d=0.1481,D_steps=400,D_d=0.2375) → 子胜 | Pareto b_ok=True d_ok=True strict=True 一致=True
+  arena2_v38_1     kid(B_d=0.1544,D_steps=400,D_d=0.2472) dad(B_d=0.1481,D_steps=400,D_d=0.2375) → 子败 | Pareto b_ok=False d_ok=False strict=False 一致=True
+  arena2_v38_2     kid(B_d=0.1263,D_steps=400,D_d=0.2038) dad(B_d=0.1481,D_steps=400,D_d=0.2375) → 子胜 | Pareto b_ok=True d_ok=True strict=True 一致=True
+  death_v38_1      个体死，账本在
+
+[同场复算] dad B=(steps=400,d=0.1481) D=(steps=400,d=0.2375) 全部一致=True
+[cull 返回] winner={'g': 0.967, 'cap': 2.123, 'arena_seed': 42, 'lineage_seed': 33, 'n_survivors': 2}
+[seed退役] winner 含 arena_seed/lineage_seed=True 无 seed 键=True
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+FINAL VERIFY: {"lines": 55, "errors": [], "chain_ok": true}
+
+=== 账本末三行 ===
+{"body": {"case": "arena2_v38_2", "dad": {"B_d": 0.1481, "D_d": 0.2375, "D_steps": 400, "cap": 2.0, "g": 0.839}, "kid": {"B_d": 0.1263, "D_d": 0.2038, "D_steps": 400, "cap": 2.123, "g": 0.967}, "prev_sha": "08eea427f69ff50ca52702f63a66c611489ff436c079922b3de64db73785981d", "task": 5, "verdict": "子胜"}, "sha": "664204ae2e1c3387ac02d045a517980adfb85eb55053f482e832e64f65add552"}
+{"body": {"case": "death_v38_1", "cause": "不胜父（二维 Pareto）", "dead": {"cap": 2.259, "g": 0.808}, "prev_sha": "664204ae2e1c3387ac02d045a517980adfb85eb55053f482e832e64f65add552", "task": 5, "verdict": "个体死，账本在"}, "sha": "37f6b942e716971a87357b818e21c6b5111ca0f05e148007d41ec14f80ef1e73"}
+{"body": {"E_D": {"binding": "functools.partial(arena_v38, E_D=E_D) 写入 globals，因 cull_v38 内部调 arena_v38 未传 E_D；函数体源码不动", "from_scene_table": 0.2, "scene_D": {"events": [["reselect", 17], ["reselect", 18], ["reselect", 19], ["departure", 20]], "final_d": 0.5679, "params": {"E": 0.2, "S0": 0.3, "cap": 0.19, "g": 0.5}, "prev_sha": "5e1092df12e0016766a4dccd5b3b12b5c04d7d6f951779d43b230a3d11a5ad3d", "reselects": 3, "seed": 4, "state": "离决", "steps": 20, "tag": "D", "task": 0}, "signature_placeholder": 0.5}, "arena_rows": [{"case": "arena2_v38_0", "dad": {"B_d": 0.1481, "D_d": 0.2375, "D_steps": 400, "cap": 2.0, "g": 0.839}, "kid": {"B_d": 0.1427, "D_d": 0.2291, "D_steps": 400, "cap": 1.896, "g": 0.868}, "prev_sha": "b345856907bcde7fae435dd7dc17a2ef5d8650da11b2099ce393453c0e46b9ba", "task": 5, "verdict": "子胜"}, {"case": "arena2_v38_1", "dad": {"B_d": 0.1481, "D_d": 0.2375, "D_steps": 400, "cap": 2.0, "g": 0.839}, "kid": {"B_d": 0.1544, "D_d": 0.2472, "D_steps": 400, "cap": 2.259, "g": 0.808}, "prev_sha": "8c07d237ba97099fdc429fb8da90e26fe80509e8ecc65d2fd97479f3c8dd941d", "task": 5, "verdict": "子败"}, {"case": "arena2_v38_2", "dad": {"B_d": 0.1481, "D_d": 0.2375, "D_steps": 400, "cap": 2.0, "g": 0.839}, "kid": {"B_d": 0.1263, "D_d": 0.2038, "D_steps": 400, "cap": 2.123, "g": 0.967}, "prev_sha": "08eea427f69ff50ca52702f63a66c611489ff436c079922b3de64db73785981d", "task": 5, "verdict": "子胜"}], "by": "本机执行者(v3.8 双场景Pareto接单)", "cap_note": "门封顶 gen>=5；本件不调用 self_catalyze、gen4 不生成，不无限扩代", "change": "接入 arena_v38/cull_v38(函数体一字未动)+最小壳；E_D 从 v2.1 场景表读原值后 globals 绑定；占位探针/extinct 探针/主跑/Pareto 复算全真跑；不扩代", "chisel_gate_gen3": "PASS", "cull_exception": null, "dad": {"arena_seed": 42, "cap": 2.0, "g": 0.839, "lineage_seed": 7}, "extinct_probe": {"ledger": {"chain_ok": true, "errors": [], "lines": 4}, "winner": {"arena_seed": 42, "cap": 2.0, "g": 0.839, "lineage_seed": 7, "n_survivors": 0}}, "finding": ["双场景 Pareto 判据独立复算逐行一致：True", "E_D 口径差实测：签名默认 0.5 是占位，cull_v38 内部调用未传 E_D，直接跑吃 0.5；壳按 docstring 从 v2.1 场景表 D 行取原值 0.2 绑定后主跑，对照见 placeholder_probe vs arena_rows", "契约升级生效：dad/kids/winner 全用 arena_seed + lineage_seed，'seed' 键退役；上一轮 v3.7 需壳补 seed 别名，本轮不需要", "extinct 分支实测：全窝覆灭返回父代参数 + dad.get('lineage_seed')，隔离账本 4 行链完好", "壳遵守不无限扩代，cull_v38 只 return winner，未写 gen4、未 append winner 行(仅写进本变形行)"], "kids": [{"arena_seed": 42, "cap": 1.896, "g": 0.868, "id": 0, "lineage_seed": 11}, {"arena_seed": 42, "cap": 2.259, "g": 0.808, "id": 1, "lineage_seed": 22}, {"arena_seed": 42, "cap": 2.123, "g": 0.967, "id": 2, "lineage_seed": 33}], "new_rows": 4, "pareto_recheck": [{"agrees": true, "b_ok": true, "case": "arena2_v38_0", "d_ok": true, "strict": true, "wins": true}, {"agrees": true, "b_ok": false, "case": "arena2_v38_1", "d_ok": false, "strict": false, "wins": false}, {"agrees": true, "b_ok": true, "case": "arena2_v38_2", "d_ok": true, "strict": true, "wins": true}], "placeholder_ledger": {"chain_ok": true, "errors": [], "lines": 3}, "placeholder_probe": [{"B_d": 0.1427, "D_d": 0.7758, "D_steps": 4, "id": 0, "wins": true}, {"B_d": 0.1544, "D_d": 0.7758, "D_steps": 4, "id": 1, "wins": false}, {"B_d": 0.1263, "D_d": 0.7758, "D_steps": 4, "id": 2, "wins": true}], "prev_sha": "37f6b942e716971a87357b818e21c6b5111ca0f05e148007d41ec14f80ef1e73", "same_arena_recheck": {"all_match": true, "dad_B": {"d": 0.1481, "steps": 400}, "dad_D": {"d": 0.2375, "steps": 400}}, "scope": "变形只发生在本账本行；arena_cull_v38_原文.py.txt、homeostat_gen0/1/2/3.py 及此前接单件/片段原样未改", "seed": "random.seed(20261228+8)；arena_seed=42 由 kids/dad 契约统一携带", "task": "变形", "winner": {"arena_seed": 42, "cap": 2.123, "g": 0.967, "lineage_seed": 33, "n_survivors": 2}}, "sha": "99740f383a55f189ba75af327e47c6fb88c21751cfea785a1df401e1942015f2"}
+
+ARENA_CULL_V38_RUN PASS
