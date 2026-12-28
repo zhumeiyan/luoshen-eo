@@ -1,0 +1,24 @@
+[续写] 主账本=4193 链错=['line2200: sha mismatch'] ; 契约行 sha=7e6f96654052a38f19bf28c6b4e83d9413f7c23fa2c26280ccd82431f544435a
+[壳疏漏] 接单件首跑 rc=1 KeyError: 'probe_mismatch'(独立复算返回键为 probe_mism)；契约行+fault_selftest 已入册，不重跑片段、不重复 append
+
+[独立复算] 主账本 4193 行 mismatch=[2200] ; 新增行全绿=True prev 连续=True
+  scratch 3 行 mismatch=[2] cases=['pre', 'fault', 'post'] 首行 prev_sha='GENESIS'
+  篡改行={'line': 2, 'n': 999999, 'sha': '57bf408645b899662588397c7c1a705e8de372633073a471af54313c13e3280d', 'recalc': '6d4b7ffe6a24aebfc2b87e92c59fcd83e2843bd7305e4f4a0ed923256326e0cc'}
+  fault 日志 3 行 事件={'APPEND': 2, 'CHAINFAIL': 1} 时间戳不减=True
+  probe 1 行 mismatch=[] cases=['persistence_probe'] 首行 prev_sha='GENESIS'
+  persist 日志 3 行 事件=['APPEND', 'REFUSE', 'APPEND']
+
+[入册 vs 独立复算] 逐项一致=True ; {"fault_raised": {"book": true, "recheck": true}, "fault_msg": {"book": "写后验链失败，停机", "recheck": "写后验链失败，停机"}, "chainfail_count": {"book": 1, "recheck": 1}, "chainfail_count_final": {"book": 1, "recheck": 1}, "append_ok_after": {"book": true, "recheck": true}, "scratch_mismatch": {"book": [2], "recheck": [2]}, "main_mismatch": {"book": [2200], "recheck": [2200]}, "main_gate_ok": {"book": true, "recheck": true}, "probe_bad_refused": {"book": true, "recheck": true}, "probe_gate_ok": {"book": true, "recheck": true}, "probe_mismatch": {"book": [], "recheck": []}}
+
+[变形行] sha=485ea9bc2e0b9fbc09755a6c72091615f96f1730ca7838eccbba2f06e6dbcc9c (走类级替换后的硬化路径)
+FINAL VERIFY: {"lines": 4194, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[壳疏漏行] sha=f24f1fe15d714f5b6b725faea988d26ccce6c90f3a0486b026d697067c9649f7
+FINAL VERIFY: {"lines": 4195, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
+
+=== 主账本末三行 ===
+{"body": {"task": 423, "case": "fault_selftest", "fault_raised": true, "fault_msg": "写后验链失败，停机", "chainfail_count": 1, "append_ok_after": true, "chainfail_count_final": 1, "scratch_mismatch": [2], "main_mismatch": [2200], "main_gate_ok": true, "probe_bad_refused": true, "probe_gate_ok": true, "probe_mismatch": [], "prev_sha": "7e6f96654052a38f19bf28c6b4e83d9413f7c23fa2c26280ccd82431f544435a"}, "sha": "ad52a022396f0ae607d99e44499d701b695a20ec63bf7c598c4de60
+{"body": {"task": "变形", "by": "本机执行者(v4.23 停机反事实接单)", "change": "接入 fault_v423(函数体一字未动)；契约行(模块级契约差+路径+类级替换+R1/R2)先入册；真跑注入反事实 + 独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "7e6f96654052a38f19bf28c6b4e83d9413f7c23fa2c26280ccd82431f544435a", "fragment_ok": true, "module": "/data/workspace/homeostat_v21/selfcat/hardened_v2_module.py", "main": "/data/workspace/homeostat_v21/selfcat/ledger.jsonl", "scratch": "/data/workspace/homeostat_v21/selfc
+{"body": {"task": "变形补充(壳疏漏登记)", "by": "本机执行者(v4.23 链核)", "change": "登记接单件首跑 KeyError；只修壳键名、不重跑主流程、不改旧行", "finding": ["fault_v423_接单件.py 首跑 rc=1 KeyError: 'probe_mismatch'，发生在契约行 + 片段真跑(fault_selftest)全部入册之后、独立复算打印处；独立复算返回键为 probe_mism，打印/check 处用 probe_mismatch", "R2 生效：本轮 tee -a 留档，traceback 完整保留在 fault_v423_run.log；不像 v4.11/v4.13-16/v4.18 那样被 > 覆盖丢失", "修法：独立复算返回加 probe_mismatch 别名(py_compile OK)；由 fault_v423_book.py 只读续写独立复算/核对/变形行，不重复 append 任何 case=42
+
+FAULT_V423_BOOK PASS
