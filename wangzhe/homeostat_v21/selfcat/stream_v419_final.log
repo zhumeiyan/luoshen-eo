@@ -1,0 +1,8 @@
+精确化行 sha= ebe22705e723bb61079702ec35faeb99614ce52331de6c295a4500ccb5f5ca51
+FINAL VERIFY: {"lines": 2212, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
+
+=== 主账本末三行 ===
+{"body": {"adapted_row_sha": "413faf6857b423fcfe90952e1700b70ebee3a453bb8326b7f0e929df4ae30b3d", "by": "本机执行者(v4.19 全链体检接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是只读验链测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 audit_v419(函数体一字未动)；契约行(R1/R2+链上规则基准)先入册；真跑片段 3 行 audit_*；(a) 第二分支即停报差异、壳侧按链上规则适配登记后重验；四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "4971577e161d351cf22eb3c00d2ece79b9f4c1add989d8e9214946708d4d
+{"body": {"b_wording": {"adapted_split": {"prefix_chain_ok": true, "suffix_chain_ok": true}, "answer_uses": "adapted_split", "append_only": true, "fragment_split": {"prefix_chain_ok": false, "suffix_chain_ok": false}}, "break_uniqueness": {"errors": ["line2200: sha mismatch"], "only_2200": true}, "by": "本机执行者(v4.19 细核)", "c_equiv": {"data_fields_equal": true, "differing_keys": ["by", "change", "finding", "prev_sha", 
+{"body": {"append_only": true, "by": "本机执行者(v4.19 终核)", "change": "精确化细核行『本轮无壳疏漏』口径：该结论指主跑/细核脚本；另有一次临时核查命令 ModuleNotFoundError，未 append、未改链，修后重跑", "final_state": {"R1_all_8_new_rows_clean": true, "R2_logs": ["stream_v419_run.log", "stream_v419_detail.log", "stream_v419_final.log"], "baseline_unchanged": true, "errors": ["line2200: sha mismatch"], "gen4_absent": true, "lines": 2211}, "finding": ["细核行『主跑/细核均 rc=0，本轮无壳疏
