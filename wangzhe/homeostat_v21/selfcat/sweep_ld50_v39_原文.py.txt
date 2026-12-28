@@ -1,0 +1,16 @@
+def sweep_ld50(led, E_D_grid, g_grid, cap_grid, steps=400, seed=42):
+    """v3.9 二维扫谱（隔离探针账本）。每个 (E_D, g, cap) 跑 D 场景记行。
+    找两样：同 E_D 下 g 网格 D_steps 是否分化（LD50 窗口）；
+    同 (E_D, g) 下 cap 网格 D_steps/D_d 是否开口（G×E）。参数进数据不进 globals。"""
+    for E_D in E_D_grid:
+        for cap in cap_grid:
+            for g in g_grid:
+                hm = Homeostat(g=g, cap=cap, E=E_D, S0=0.0, seed=seed)
+                for i in range(steps):
+                    hm.step()
+                    if not hm.alive:
+                        break
+                led.append({"task": 9, "case": "sweep", "E_D": E_D,
+                            "g": g, "cap": cap, "D_steps": i + 1,
+                            "D_d": round(abs(hm.S - hm.H), 4)})
+    return "SWEEP_DONE"
