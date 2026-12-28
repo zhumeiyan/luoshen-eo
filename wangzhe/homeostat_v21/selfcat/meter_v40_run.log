@@ -1,0 +1,33 @@
+[接单] 主账本起始行数=78 链=True
+
+[meter_v40 入册] question=稳态器链的下一张跑单该立什么？
+  control  : {"cites_chain": 0, "homeostat_dir": 0, "len": 115, "prediction_bias": 0, "self_dir": 0, "sha": "e345c047"}
+  treatment: {"cites_chain": 6, "homeostat_dir": 3, "len": 214, "prediction_bias": 1, "self_dir": 4, "sha": "d7aa33dc"}
+  verdict  : None (判定行留空，不回填、不判读)
+[meter 独立复算] control=True treatment=True
+[meter 差值 treatment-control] {"len": 99, "homeostat_dir": 3, "self_dir": 4, "cites_chain": 6, "prediction_bias": 1}
+
+[cull_v310 E_D=0.40 主跑] 新增 4 行：
+  arena2_v40_0     kid(B_d=0.1427,D_steps=10,D_d=0.6184) dad(B_d=0.1481,D_steps=10,D_d=0.6202) → 子胜
+  arena2_v40_1     kid(B_d=0.1544,D_steps=8,D_d=0.788) dad(B_d=0.1481,D_steps=10,D_d=0.6202) → 子败
+  arena2_v40_2     kid(B_d=0.1263,D_steps=400,D_d=0.4107) dad(B_d=0.1481,D_steps=10,D_d=0.6202) → 子胜
+  death_v40_1      个体死，账本在
+[cull 返回] winner={'g': 0.967, 'cap': 2.123, 'arena_seed': 42, 'lineage_seed': 33, 'n_survivors': 2}
+
+[独立复算] dad B=(400,0.1481) D@0.40=(10,0.6202) 全一致=True ; kid D 一致=[True, True, True]
+
+[v3.12 提示核销] 若下轮 arena_v38(E_D=0.40) 以该 dad 为基准，dad.D_steps 不再是 400，Pareto『两场不劣』基准整体改变；本轮不跑 arena，只作可证伪提示…
+[v3.12 提示核销] 实测 dad.D_steps=10 (≠400 → True)；Pareto『两场不劣』基准本轮整体改变=True
+[v3.12 预言核销] E_D=0.40 三只 kids 的 arena 实测 == v3.12 预言 = True
+
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+[变形行] sha=f3e95b5b8f2737d2ce43d22a6260d2b192089595580dbecc2de3a588867bd48d
+FINAL VERIFY: {"lines": 84, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_v40_2", "dad": {"B_d": 0.1481, "D_d": 0.6202, "D_steps": 10, "cap": 2.0, "g": 0.839}, "kid": {"B_d": 0.1263, "D_d": 0.4107, "D_steps": 400, "cap": 2.123, "g": 0.967}, "prev_sha": "59522b2f8877821510c8c436e8d8631ee1519750c3ce646e48beee731fedaa34", "task": 5, "verdict": "子胜"}, "sha": "b446edfa3af70fcd0ea936980623bd5bf71ae47962a2c544784a4a42e65c2a45"}
+{"body": {"case": "death_v40_1", "cause": "不胜父（二维 Pareto）", "dead": {"cap": 2.259, "g": 0.808}, "prev_sha": "b446edfa3af70fcd0ea936980623bd5bf71ae47962a2c544784a4a42e65c2a45", "task": 5, "verdict": "个体死，账本在"}, "sha": "58276080f4a995e9d800c10651b6ac5b55e6948f00ddf2340136c7120bd025cb"}
+{"body": {"E_D": {"called_with": 0.4, "signature_default": 0.35, "source": "cull_v310 本轮 docstring 明写『本轮调用 E_D=0.40（当代带唯一分化档，v3.11 查表所定）』；壳显式透传，非默认 0.35，无 globals 绑定", "v311_dial": "当代带首个且唯一分化档 alive=3/dead=9"}, "arena_rows": [{"case": "arena2_v40_0", "dad": {"B_d": 0.1481, "D_d": 0.6202, "D_steps": 10, "cap": 2.0, "g": 0.839}, "kid": {"B_d": 0.1427, "D_d": 0.6184, "D_steps": 10, "cap": 1.896, "g": 0.868}, "prev_sha": "7e256153b9102de2f128e20584b35e5c6a64630147c25d019781961759dbc444", "task": 5, "verdict": "子胜"}, {"case": "arena2_v40_1", "dad": {"B_d": 0.1481, "D_d": 0.6202, "D_steps": 10, "ca
+
+METER_V40_RUN PASS
