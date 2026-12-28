@@ -1,0 +1,19 @@
+def dial_v311(led, sweep_path, g_lo, g_hi, cap_lo, cap_hi, alive_steps=400):
+    """v3.11 档位查表：读 v3.9 已入账扫谱行，抽当代参数带 (g×cap) 生死分布。
+    账本是记忆，不重跑——append-only 的正确姿势是复用已入账数据。"""
+    import json
+    rows = [json.loads(x) for x in open(sweep_path) if x.strip()]
+    dial = {}
+    for r in rows:
+        if g_lo <= r["g"] <= g_hi and cap_lo <= r["cap"] <= cap_hi:
+            e = dial.setdefault(r["E_D"], {"alive": 0, "dead": 0, "dead_g": []})
+            if r["D_steps"] >= alive_steps:
+                e["alive"] += 1
+            else:
+                e["dead"] += 1
+                e["dead_g"].append(r["g"])
+    for E_D in sorted(dial):
+        led.append({"task": 11, "case": "dial", "E_D": E_D,
+                    "alive": dial[E_D]["alive"], "dead": dial[E_D]["dead"],
+                    "dead_g": sorted(set(dial[E_D]["dead_g"]))})
+    return dial
