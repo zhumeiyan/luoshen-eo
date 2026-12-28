@@ -1,0 +1,34 @@
+[收口] 起始行数 9733 verify {"lines": 9733, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断"], "chain_ok": false}
+[诊断] [{"line": 2200, "kind": "sha mismatch", "case": null, "prev_ok": true}, {"line": 7194, "kind": "prev_sha断", "case": "arena2_s426cmin_bd_g38_4", "task": 5, "crown": null, "body_prev": "e0477a48964e1e1d2dd64a2ace4857b0229e6efe54c16c48f8ad2262993d2b47", "expect_prev": "e8ada5c975e97f1137fc9feadcf991b6daca047efb3b824f5d9462231e669c2d", "sha_recalc_ok": true}, {"line": 7207, "kind": "prev_sha断", "case": "arena2_s426cmin_bd_g39_8", "task": 5, "crown": null, "body_prev": "109f2b08d549fb95f8668252488832a92eb78d32c48d4012169ff022289f902d", "expect_prev": "eed1338efced73b4d4c95be3d462eec584de259a8b97377f16f749f196223ef1", "sha_recalc_ok": true}, {"line": 9733, "kind": "prev_sha断", "case": null, "task": "变形", "crown": null, "body_prev": "37267b85e9f432391d1b4fd38245bd54f96ccaaa2cb3a1df763160c064ee54c2", "expect_prev": "f128b63306a366a7ce54962c203fdee71a68272389a309309cf0ac418c71da5a", "sha_recalc_ok": true}]
+[缺失竞技行] {"min_bd": [[38, 3], [39, 7]], "min_g": [], "near16": []} 总 arena 行 2590 应有 2592
+[补刻准备] [{"crown": "min_bd", "gen": 38, "j": 3, "case": "arena2_s426cmin_bd_g38_3", "from": "arena2_s420k120_g38_3", "E_D": 0.45, "kernel_replay_agree": true}, {"crown": "min_bd", "gen": 39, "j": 7, "case": "arena2_s426cmin_bd_g39_7", "from": "arena2_s420k120_g39_7", "E_D": 0.45, "kernel_replay_agree": true}]
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/colony_v426_chainfix.py", line 118, in <module>
+    SC = fixed_strong_check()
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/colony_v426_chainfix.py", line 117, in fixed_strong_check
+    return strong_check(A, B)
+           ^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/colony_v426_接单件.py", line 226, in strong_check
+    pa, pb = pairs(A["arena"], PAT426), pairs(B["arena"], PAT420)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/colony_v426_接单件.py", line 224, in pairs
+    if m: out[(int(m.group(1)), int(m.group(2)))] = b
+               ^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'min_bd'
+[收口] 起始行数 9733 verify {"lines": 9733, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断"], "chain_ok": false}
+[诊断] [{"line": 2200, "kind": "sha mismatch", "case": null, "prev_ok": true}, {"line": 7194, "kind": "prev_sha断", "case": "arena2_s426cmin_bd_g38_4", "task": 5, "crown": null, "body_prev": "e0477a48964e1e1d2dd64a2ace4857b0229e6efe54c16c48f8ad2262993d2b47", "expect_prev": "e8ada5c975e97f1137fc9feadcf991b6daca047efb3b824f5d9462231e669c2d", "sha_recalc_ok": true}, {"line": 7207, "kind": "prev_sha断", "case": "arena2_s426cmin_bd_g39_8", "task": 5, "crown": null, "body_prev": "109f2b08d549fb95f8668252488832a92eb78d32c48d4012169ff022289f902d", "expect_prev": "eed1338efced73b4d4c95be3d462eec584de259a8b97377f16f749f196223ef1", "sha_recalc_ok": true}, {"line": 9733, "kind": "prev_sha断", "case": null, "task": "变形", "crown": null, "body_prev": "37267b85e9f432391d1b4fd38245bd54f96ccaaa2cb3a1df763160c064ee54c2", "expect_prev": "f128b63306a366a7ce54962c203fdee71a68272389a309309cf0ac418c71da5a", "sha_recalc_ok": true}]
+[缺失竞技行] {"min_bd": [[38, 3], [39, 7]], "min_g": [], "near16": []} 总 arena 行 2590 应有 2592
+[补刻准备] [{"crown": "min_bd", "gen": 38, "j": 3, "case": "arena2_s426cmin_bd_g38_3", "from": "arena2_s420k120_g38_3", "E_D": 0.45, "kernel_replay_agree": true}, {"crown": "min_bd", "gen": 39, "j": 7, "case": "arena2_s426cmin_bd_g39_7", "from": "arena2_s420k120_g39_7", "E_D": 0.45, "kernel_replay_agree": true}]
+[强校验复算(修 regex + 补刻)] {"n_gen_a": 96, "n_gen_b": 96, "per_gen_equal": true, "turn_rows": 20, "turn_equal": true, "spore_a": ["random", "history", "random", "random", "random", "history", "random", "history", "history", "random", "random", "random", "random", "history", "random", "history", "random", "random", "random", "random"], "spore_b": ["random", "history", "random", "random", "random", "history", "random", "history", "history", "random", "random", "random", "random", "history", "random", "history", "random", "random", "random", "random"], "stop_equal": true, "arena_pairs": 864, "arena_equal": true, "all": true}
+[变形行重刻] 原行 prev_sha 37267b85e9f43239 → 重刻行将用真链末 sha 58e2bb9603071b74
+
+[入册] 诊断行 b129859782259548ae113fb005a9dce99a9ee34944d49def8398c87059fdc4df 补刻 ['bcf0147cd3bbb47caff23d768588c249c39deb840b2ed2b5889d516703db7758', '64b5bb0b99bd11dcd05d09ef66c5fdc66d81d11a181a479d61850d0e694ad8c8'] 重刻 8098b466bf2a1cac6a3333dcecb9b78fcef24228897715e69d6c8243120047fa 疏漏登记 714c47f13958ce03f6eeb970c8f209527b1f48c3f49fd4113befbd09e5f76cce
+FINAL VERIFY: {"lines": 9738, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断"], "chain_ok": false}
+错误集合是否恰为四处: True
+本收口新增 5 行；自身全绿= True
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_s426cmin_bd_g39_7", "dad": {"B_d": 0.0418, "D_d": 0.2067, "D_steps": 400, "cap": 2.44, "g": 1.97}, "kernel_replay_agree": true, "kid": {"B_d": 0.0707, "D_d": 0.2518, "D_steps": 400, "cap": 2.146, "g": 1.795}, "prev_sha": "bcf0147cd3bbb47caff23d768588c249c39deb840b2ed2b5889d516703db7758", "reconstructed": true, "reconstructed_from": "arena2_s420k120_g39_7", "task": 5, "verdict": "子败"}, "sha": "64b5bb0b99bd11dcd05d09ef66c5fdc66d81d1
+{"body": {"arena_rows": 2590, "arms": ["min_bd", "min_g", "near16"], "by": "本机执行者(v4.26 链核)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是殖民件，不调用 self_catalyze、gen4 不生成、不写生产代血统", "case_note": "变形行规范化重刻：与 line9733 内容等价（仅去 prev_sha），链正确；line9733 陈旧 prev_sha 错误永久保留不回改", "change": "接入 colony_v426(函数体一字未动)；契约行(同机绑定+只读视图+三臂 crown+R1R2)先入册；三臂真跑 96 代 + 强校验 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "colony_gen_rows": 288, "contract_sha": "37267b85e9f432391d1b4fd38245bd54f96cc
+{"body": {"R2": {"log": "colony_v426_run.log (tee -a)", "note": "主跑 rc=0 无 traceback；诊断与补刻过程全部入册留档", "traceback_or_diag_kept": true}, "append_only": true, "by": "本机执行者(v4.26 链核)", "change": "登记三笔壳疏漏；只追加登记行，不回改旧行、不重跑主流程", "finding": ["四笔壳疏漏逐笔登记：双 Ledger 实例 / PAT426 regex / 两条落盘行丢失 / strong_check.pairs 组号；均不是片段函数体错误，片段 colony_v426 一字未动；收口首跑 rc=1 发生在任何 append 之前，主账本未变、无重复入册行", "R2 生效：本轮主跑日志 tee -a 留档，诊断/补刻/重刻/疏漏登记全过程入册，不像 v4.11/v4.13-16/v4.18 那样被 > 覆盖丢失", "链上
