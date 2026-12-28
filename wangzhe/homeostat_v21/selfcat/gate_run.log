@@ -1,0 +1,22 @@
+[哑凿实测] gen2 源码基串 count = 2 (断言要求 >=2)
+[探针] pass          {"probe": "pass", "gate_result": "PASS"}
+        账本: lines=0 chain_ok=True
+[探针] dumb_chisel   {"probe": "dumb_chisel", "exception": "AssertionError: 哑凿：基串失配，replace 将静默失败，禁跑"}
+        账本: lines=0 chain_ok=True
+[探针] starve        {"probe": "starve", "gate_result": null}
+        账本: lines=1 chain_ok=True
+[探针] cap           {"probe": "cap", "gate_result": null}
+        账本: lines=1 chain_ok=True
+
+[自然态] gen=2 末8行 d_measured=[] 主账本行数=19
+[自然态] gate = None
+[自然态] HALT 入册；不调用 self_catalyze；gen3 不生成
+
+FINAL VERIFY: {"lines": 21, "errors": [], "chain_ok": true}
+
+=== 账本末三行 ===
+{"body": {"branch_falsified": "两代自然走两支：gen0 末8行含 task=1 d=0.5076>0.3 → if(邪重,改容量 g=0.700继承/cap=0.929变异)；gen1 末8行 task=1 行已滑出滑窗 → d_measured=[] → else(正位,改增益 g=0.740变异/cap=2.000继承)。可证伪规则由滑窗漂移真覆盖，未另造反事实", "by": "本机执行者(第二窍接单)", "change": "接入 self_catalyze 片段(函数体一字未动)+最小适配壳；真跑 gen0→gen1，产出 gen1/gen2 生产者文件", "gen2": "py_compile 通过、未运行；不无限扩代", "helper_scope": "led_best_g/cap 取全账本 task=1 中 d_measured 最小行的 params(g=0.7,cap=2.0)；与片段 d_measured 的末8行口径不同，如实记(壳实现选择，可证伪)", "prev_sha": "445d12625cdbb756db1e71cb50f57f094a00dfd057e3f8d64ec627fc6efc9126", "quine_finding": "src.replace 作用于全文，故片段自身的替换基串字面量也随代变异：gen0 基串'g=0.5, cap=1.0'→gen1'g=0.700, cap=0.929'→gen2'g=0.740, cap=2.000'；每代 __init__ 默认值与基串同步更新，血统注释逐代累加。此自更新非预判，是实测涌现", "scope": "变形只发生在本账本行与 gen1/gen2 文件；self_catalyze_原文.py.txt 与 homeostat_gen0.py 原样未改", "shell_supplied": "json, uniform=random.uniform, led_best_g, led_best_cap, gen(从文件名正则解析), led", "task": "变形"}, "sha": "da6e70d63ed8ab2aa80e458101a0096ea6c767b3824e92f3ea22e9d825f36751"}
+{"body": {"gen": 2, "prev_sha": "da6e70d63ed8ab2aa80e458101a0096ea6c767b3824e92f3ea22e9d825f36751", "starved": true, "task": 3, "verdict": "饥饿：空≠正位，参数原样继承，不扩代"}, "sha": "4244e578fb4c54040a9b207223d42337e24d69b547971969a6f10453a910a0d3"}
+{"body": {"by": "本机执行者(gen2_gate 接单)", "change": "接入 gen2_gate 片段(函数体一字未动)+最小壳；主账本自然态真跑；三道防线各一道隔离探针真跑(独立账本，不扩代)", "dumb_chisel": "gen2 源码基串 count=2，恰卡 >=2 边界：line17 __init__ 默认值 + line108 replace 字面量。上一轮『替换基串自更新』的涌现发现被收编成准入断言", "finding": "饥饿门把上一轮『滑窗漂移→else 正位改增益』的分支语义修正为『空≠正位』：d_measured 空时直接 HALT 入册，参数原样继承，不扩代", "literal_mismatch": "docstring 称『过不了就 HALT 入册』，但哑凿用 assert 抛 AssertionError、未 append 入册；饥饿/封顶才 append。如实记，不改片段", "natural_state": {"d_measured": [], "gate": null, "gen": 2, "gen3_written": false, "self_catalyze_called": false}, "prev_sha": "4244e578fb4c54040a9b207223d42337e24d69b547971969a6f10453a910a0d3", "probes": {"cap": {"gate_result": null, "probe": "cap"}, "dumb_chisel": {"exception": "AssertionError: 哑凿：基串失配，replace 将静默失败，禁跑", "probe": "dumb_chisel"}, "pass": {"gate_result": "PASS", "probe": "pass"}, "starve": {"gate_result": null, "probe": "starve"}}, "scope": "变形只发生在本账本行与隔离探针账本；gen2_gate_原文.py.txt、homeostat_gen0/1/2.py 原样未改", "task": "变形"}, "sha": "7001e4ec84ffc132f330ec46c0993edec43b4d1ba7490bc682d8baf87bb2b28f"}
+
+GEN2_GATE_RUN PASS
