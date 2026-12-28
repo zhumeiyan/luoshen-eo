@@ -1,0 +1,49 @@
+[细核] 主账本=281 链=True
+
+[1 宽变判据] 到达档=[0.45] ; 0.48 样本=0 ; 越过0.48=[]
+  片段判据：『仍止步→墙在B场结构；越得过→窄变异假象』
+  实测第三种结果：连 0.48 都没到，gen0 起就 0.45 且含 10 步/6 步分化，gen1/2 P=0 L=0 连旷(gen2 停)。既非『0.48 仍止步』也非『越得过』→ 不硬套二分支，只记『宽变让流更早止步于 0.45，未构成对 0.48 墙的检验』
+
+[2 附带探针前提] 各代 dad D_steps / kids_steps:
+   {"gen": 0, "dad_D_steps": [400], "kids_steps": [400, 400, 400, 10, 400, 400, 400, 10, 400]}
+   {"gen": 1, "dad_D_steps": [400], "kids_steps": [400, 400, 400, 400, 400, 400, 400, 6, 6]}
+   {"gen": 2, "dad_D_steps": [400], "kids_steps": [400, 400, 6, 6, 6, 400, 400, 6, 6]}
+  王早死(D_steps<400)出现=False ; 步数维参与行=9 ; 步数维致胜=0
+  → 片段『若遇上早死的王，步数维首次可能致胜』的前提本流未成立；dad 全程 400 活，探针未触发，不冒充已验致胜
+
+[3 低 g 子] 各代 kids g 区间=[{"gen": 0, "min": 0.944, "max": 1.802}, {"gen": 1, "min": 1.197, "max": 2.302}, {"gen": 2, "min": 1.1, "max": 2.484}]
+  width=0.40 理论下界=0.6×前代g(gen0:0.782) ; 实测最低=0.944
+  → 低 g 子确被产出，但『D 场活得更久』在本档不成立：gen0 出现 10 步死、gen1/2 出现 6 步死，低 g 未带来更长存活（E_D=0.45 下）
+
+[4 其余] case=27行/27串/0重复 ; B_d同分={}
+  死王当朝=[] ; 末代 rule=保持 E=0.45 E'=0.45 final_E_D=0.45
+  停名=连旷 g峰=1.802(<2.9) extinct_run峰=2 gens封顶未用尽 停行=1
+  pool/width 字面：gen={9}/{0.4} ; stop=9/0.4
+
+[5 同 seed 单变量探针] 固定 seed=4500+10*gen+b (v4.5 带), broods=3, 唯一变量 width
+  width=0.20
+   gen=0 E=0.45 P=6 L=6 dad={'g': 1.5, 'cap': 2.152} steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] rule=升档 stop=None
+   gen=1 E=0.46 P=3 L=3 dad={'g': 1.675, 'cap': 1.966} steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] rule=升档 stop=None
+   gen=2 E=0.47 P=2 L=2 dad={'g': 1.939, 'cap': 2.226} steps=[400, 400, 400, 400, 400, 400, 400, 400, 400] rule=升档 stop=None
+   gen=3 E=0.48 P=0 L=0 dad={'g': 1.939, 'cap': 2.226} steps=[6, 6, 6, 6, 400, 400, 6, 400, 6] rule=保持 stop=None
+   gen=4 E=0.48 P=0 L=0 dad={'g': 1.939, 'cap': 2.226} steps=[400, 6, 6, 400, 6, 400, 6, 6, 400] rule=保持 stop=连旷
+   → 停=连旷 gen=4 到达档=[0.45, 0.46, 0.47, 0.48] g峰=1.939
+  width=0.40
+   gen=0 E=0.45 P=6 L=6 dad={'g': 1.696, 'cap': 2.39} steps=[400, 400, 400, 400, 400, 400, 400, 400, 28] rule=保持 stop=None
+   gen=1 E=0.45 P=0 L=0 dad={'g': 1.696, 'cap': 2.39} steps=[400, 8, 400, 400, 400, 400, 6, 6, 400] rule=保持 stop=None
+   gen=2 E=0.45 P=0 L=0 dad={'g': 1.696, 'cap': 2.39} steps=[400, 6, 12, 400, 6, 400, 400, 400, 400] rule=保持 stop=连旷
+   → 停=连旷 gen=2 到达档=[0.45] g峰=1.696
+  width=0.20 探针是否逐代复现 v4.5 主跑 = True (适配等价的强校验)
+  隔离探针账本 probe_v46_sameseed.jsonl 行=8
+
+细核行 sha= 537f1cf9e93ba20300b34ecfa19fa1f36e0516b1551788f32cd9c6f514afe1d6
+FINAL VERIFY: {"lines": 282, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"case": "stream_stop", "final_E_D": 0.45, "final_dad": {"cap": 2.296, "g": 1.802}, "gen": 2, "pool": 9, "prev_sha": "3fba432b1a70c57f520bf45048b774d7ee694bbdeaed31e57591728cf8b69773", "reason": "连旷", "task": 46, "width": 0.4}, "sha": "a61842617b5eff74098d9236348e65f975ca21c34d7c594e0e921377ec8e9168"}
+{"body": {"adapter": {"equivalence_check": {"width_020_equals_v41_adapter": true}, "files_untouched": ["brood_v37_原文.py.txt", "stream_v41_接单件.py"], "name": "同名 brood_v37 width 适配(壳级,非片段)", "only_change": "uniform(0.8,1.2) -> uniform(1-width,1+width)", "physics": "沿用 v4.1 适配: 乘性扰动 / clip(0.1,3.0) / seed 分家 / Random(seed) 定种"}, "arena_s46_rows_n": 27, "by": "本机执行者(v4.6 宽变接单)", "cap_note": "门封顶 gen>=5 指生产者代次；gens=24 是流内代次(不同口径)，不调用 self_catalyze、gen4 不生成，不无限扩生产者", "case_debt": {"arena_rows": 27, "d
+{"body": {"by": "本机执行者(v4.6 宽变细核+单变量剥离)", "change": "复算宽变判据二分支、附带探针前提、低g子、契约债/两修/停条件、同 seed width 单变量探针；不重跑片段、不改旧行", "discipline": "本行只据已入册行/隔离探针复算，未新增 stream/arena 行、未重跑片段、未改链上旧行", "low_g_kids": {"finding": "width=0.40 下低 g 子确被产出(最低 0.944，gen0 理论下界 0.782)，但『D 场活得更久』在 E_D=0.45 下不成立：gen0 有 10 步死、gen1/2 有 6 步死，低 g 未带来更长存活", "lowest": 0.944, "per_gen": [{"gen": 0, "max": 1.802, "min": 0.944}, {"gen": 1, "max": 2.302, "min": 1.197}, {"gen": 2, "max": 2.484, "min": 1.1}]}, "other_checks": {"bd_duplic
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/stream_v46_detail.py", line 171, in <module>
+    PY
+NameError: name 'PY' is not defined
