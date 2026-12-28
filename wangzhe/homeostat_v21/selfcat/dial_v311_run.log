@@ -1,0 +1,42 @@
+[接单] 主账本起始行数=64 链=True
+[记忆源] probe_v39_sweep.jsonl {"lines": 420, "errors": [], "chain_ok": true}
+
+[口径差] 直接喂入账账本 → KeyError: 'g'
+[口径差] 顶层键=['body','sha']，片段读 r['g']；入册封装与裸行期望不同
+
+[派生视图] probe_v39_sweep_flat.jsonl 投影 420 行；仅取 body，无 Homeostat / 无 step / 零动力学重跑
+[派生视图] 首行键=['D_d', 'D_steps', 'E_D', 'cap', 'case', 'g', 'prev_sha', 'task']
+
+[当代参数带] g∈[0.8,1.0] cap∈[1.8,2.3]；对照 v3.10 kids 三只与 dad(g=0.839,cap=2.0)
+
+[主跑 dial_v311] 新增 6 行，返回 dial={"0.2": {"alive": 12, "dead": 0, "dead_g": []}, "0.3": {"alive": 12, "dead": 0, "dead_g": []}, "0.35": {"alive": 12, "dead": 0, "dead_g": []}, "0.4": {"alive": 3, "dead": 9, "dead_g": [0.808, 0.839, 0.868, 0.808, 0.839, 0.868, 0.808, 0.839, 0.868]}, "0.45": {"alive": 0, "dead": 12, "dead_g": [0.808, 0.839, 0.868, 0.967, 0.808, 0.839, 0.868, 0.967, 0.808, 0.839, 0.868, 0.967]}, "0.5": {"alive": 0, "dead": 12, "dead_g": [0.808, 0.839, 0.868, 0.967, 0.808, 0.839, 0.868, 0.967, 0.808, 0.839, 0.868, 0.967]}}
+  E=0.20 alive=12 dead=0  dead_g=[]
+  E=0.30 alive=12 dead=0  dead_g=[]
+  E=0.35 alive=12 dead=0  dead_g=[]
+  E=0.40 alive=3  dead=9  dead_g=[0.808, 0.839, 0.868]
+  E=0.45 alive=0  dead=12 dead_g=[0.808, 0.839, 0.868, 0.967]
+  E=0.50 alive=0  dead=12 dead_g=[0.808, 0.839, 0.868, 0.967]
+
+[独立复算] 从 420 行原始入账 body 直接统计，逐档一致 = True
+[宽带对照 g∈[0.3,2.5] cap∈[0.6,3.0]] 各档 alive/dead：
+  E=0.20 alive=70 dead=0  dead_g=[]
+  E=0.30 alive=57 dead=13 dead_g=[0.3, 2.5]
+  E=0.35 alive=50 dead=20 dead_g=[0.5, 0.7, 2.5]
+  E=0.40 alive=16 dead=54 dead_g=[0.3, 0.5, 0.7, 0.808, 0.839, 0.868, 2.0, 2.5]
+  E=0.45 alive=9  dead=61 dead_g=[0.3, 0.5, 0.7, 0.808, 0.839, 0.868, 0.967, 2.0, 2.5]
+  E=0.50 alive=0  dead=70 dead_g=[0.3, 0.5, 0.7, 0.808, 0.839, 0.868, 0.967, 1.5, 2.0, 2.5]
+
+[v3.9 全域 LD50 汇总] {"0.2": {"gxe_groups": 10, "gxe_openings": 2, "ld50_groups": 7, "ld50_windows": 0}, "0.3": {"gxe_groups": 10, "gxe_openings": 2, "ld50_groups": 7, "ld50_windows": 7}, "0.35": {"gxe_groups": 10, "gxe_openings": 2, "ld50_groups": 7, "ld50_windows": 7}, "0.4": {"gxe_groups": 10, "gxe_openings": 2, "ld50_groups": 7, "ld50_windows": 7}, "0.45": {"gxe_groups": 10, "gxe_openings": 2, "ld50_groups": 7, "ld50_windows": 7}, "0.5": {"gxe_groups": 10, "gxe_openings": 10, "ld50_groups": 7, "ld50_windows": 0}}
+[v3.10 主跑] arena2_v310 D_steps = [400, 400, 400]
+
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+[变形行] sha=9ce26b797fb8ccc8134a5a9538d0b597073fe0db750cafba2d37d7f5599be31f
+FINAL VERIFY: {"lines": 71, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.45, "alive": 0, "case": "dial", "dead": 12, "dead_g": [0.808, 0.839, 0.868, 0.967], "prev_sha": "16e4acf1ba7952014f55166c2cb40e52eccdd4003fb4ad785d80eb689c179e69", "task": 11}, "sha": "a14010a184f3ccc3dbfcc8b3e5f19d00b2c4370e0b9641080f69470d46ebb154"}
+{"body": {"E_D": 0.5, "alive": 0, "case": "dial", "dead": 12, "dead_g": [0.808, 0.839, 0.868, 0.967], "prev_sha": "a14010a184f3ccc3dbfcc8b3e5f19d00b2c4370e0b9641080f69470d46ebb154", "task": 11}, "sha": "547a7f1879cd1a3fd1b1c902edf0bbad31cfe526d4bd179b1d9016dbffd5b34b"}
+{"body": {"band": {"alive_steps": 400, "cap_hi": 2.3, "cap_lo": 1.8, "g_hi": 1.0, "g_lo": 0.8, "rationale": "覆盖 v3.10 kids 的 g=0.808/0.868/0.967 与 cap=1.896/2.123/2.259；dad g=0.839,cap=2.0 也在内"}, "by": "本机执行者(v3.11 档位查表接单)", "cap_note": "门封顶 gen>=5；本件不调用 self_catalyze、gen4 不生成，不无限扩代", "change": "接入 dial_v311(函数体一字未动)+最小壳；从已入账 420 行派生扁平视图(纯投影零重跑) + 当代参数带主跑 + 原始行独立复算 + 宽带对照；不扩代", "dial_return": {"0.2": {"alive": 12, "dead": 0, "dead_g": []}, "0.3": {"alive": 12, "dead": 0, "dead_g": []}, "0.35": {"alive": 12, "dead": 0, "dead_g": []}, "0.4": {"alive": 3, "dead": 9, "dead_g": [0.808, 0.839, 0.868
+
+DIAL_V311_RUN PASS
