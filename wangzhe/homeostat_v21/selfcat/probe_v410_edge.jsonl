@@ -1,0 +1,7 @@
+{"g0": 2.0, "kind": "moment_by_g0", "mean": 325.5, "n": 2, "spread": 55, "steps": [353, 298]}
+{"g0": 2.05, "kind": "moment_by_g0", "mean": 45, "n": 3, "spread": 25, "steps": [56, 31, 48]}
+{"g0": 2.1, "kind": "moment_by_g0", "mean": 20.3, "n": 3, "spread": 1, "steps": [20, 21, 20]}
+{"g0": 2.15, "kind": "moment_by_g0", "mean": 14.3, "n": 3, "spread": 9, "steps": [10, 19, 14]}
+{"g0": 2.2, "kind": "moment_by_g0", "mean": 12.3, "n": 3, "spread": 11, "steps": [8, 19, 10]}
+{"equal": true, "g0": 2.0, "kind": "cross_round", "v410_cap20_g_final": 0.6832, "v49_cap18_g_eff": 0.6832}
+{"equal": true, "g0": 2.2, "kind": "cross_round", "v410_cap20_g_final": 0.621, "v49_cap18_g_eff": 0.621}
