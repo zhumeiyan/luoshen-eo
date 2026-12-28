@@ -1,0 +1,49 @@
+[接单] 主账本起始行数=4181 ; verify={"lines": 4181, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+
+[契约行] sha=c23b09ff419fd0eb8ccb4e10046f8375ea7a5fa064e9cc7e09cba6b922ed5fcd
+[路径改写] scratch=/data/workspace/homeostat_v21/selfcat/v421_selftest.jsonl ; logpath=/data/workspace/homeostat_v21/selfcat/v421_writer.log
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/ledger_v421_接单件.py", line 332, in <module>
+    main()
+  File "/data/workspace/homeostat_v21/selfcat/ledger_v421_接单件.py", line 225, in main
+    ok = ledger_v421(led, scratch=SCRATCH, logpath=LOGPATH)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/ledger_v421_接单件.py", line 136, in ledger_v421
+    results["log_lines"] = sum(1 for _ in f)
+                           ^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/ledger_v421_接单件.py", line 136, in <genexpr>
+    results["log_lines"] = sum(1 for _ in f)
+                                          ^
+OSError: [Errno 5] Input/output error
+[续跑] 起始行数=4182 verify={"lines": 4182, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/ledger_v421_retry.py", line 16, in <module>
+    ok = ledger_v421(led, scratch=SCRATCH, logpath=LOGPATH)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/ledger_v421_接单件.py", line 136, in ledger_v421
+    results["log_lines"] = sum(1 for _ in f)
+                           ^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/ledger_v421_接单件.py", line 136, in <genexpr>
+    results["log_lines"] = sum(1 for _ in f)
+                                          ^
+OSError: [Errno 5] Input/output error
+[适配] 起始行数=4182 verify={"lines": 4182, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[诊断适配行] sha=32579d9da99f2fdfbf97b6e6913b88fca6b8c4046b49c7819adcc16810abbb7e
+
+[片段续跑] 返回=True ; 新增 1 行
+[自检自报] {"all_str_keys": true, "bad_refused": true, "case": "writer_selftest", "chain_verified": true, "good_rows_ok": true, "log_lines": 8, "normalized_written": true, "prev_chain_ok": true, "prev_sha": "32579d9da99f2fdfbf97b6e6913b88fca6b8c4046b49c7819adcc16810abbb7e", "tamper_detected": true, "task": 421}
+
+[独立复算] scratch=6 行 chain=True prev=True all_str_keys=True tamper=True log=8 行 事件={'APPEND': 6, 'NORMALIZE': 1, 'REFUSE': 1}
+[入册 vs 独立复算] 逐项一致=True ; {"chain_verified": {"book": true, "recheck": true}, "prev_chain_ok": {"book": true, "recheck": true}, "all_str_keys": {"book": true, "recheck": true}, "tamper_detected": {"book": true, "recheck": true}, "log_lines": {"book": 8, "recheck": 8}, "good_rows_ok": {"book": true, "recheck": true}, "bad_refused": {"book": true, "recheck": true}, "normalized_written": {"book": true, "recheck": true}}
+
+[变形行] sha=cd6413cfcbf54af1dc3ebcdad2f0a06014d1cd78de99a29041d9106ef48ced36
+FINAL VERIFY: {"lines": 4185, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误是否仅第 2200 行: True
+
+=== 主账本末三行 ===
+{"body": {"append_only": true, "by": "本机执行者(v4.21 链核)", "change": "首跑/裸续跑两次 OSError [Errno 5] 后最小复现钉因，并登记壳级 builtins.open 适配；片段函数体一字未动、不重跑契约行", "failed_at": "results['log_lines'] = sum(1 for _ in f)", "failed_runs": 2, "finding": ["首跑与裸续跑均在片段 results['log_lines'] = sum(1 for _ in f) 处 OSError(5, 'Input/output error')；两次 traceback 由 R2 的 tee -a 完整留在 ledger_v421_run.log，未被覆盖；契约行已入册、片段未 append writer_selftest 行，主账本停在 4182 行", "最小复现(_eio_probe2.log，1/2 个 'a' 句柄各测)：同一文件仍有未关 'a' 句柄时，按行迭代(open+iter/list)必 EIO；readlines()/Path.read_text() 正常；关闭句柄后迭代正常 ⇒ 根因是本机 FS
+{"body": {"all_str_keys": true, "bad_refused": true, "case": "writer_selftest", "chain_verified": true, "good_rows_ok": true, "log_lines": 8, "normalized_written": true, "prev_chain_ok": true, "prev_sha": "32579d9da99f2fdfbf97b6e6913b88fca6b8c4046b49c7819adcc16810abbb7e", "tamper_detected": true, "task": 421}, "sha": "1099a525c2f6f4f49adbcf0c5561ef9283bdc27bc01a6aa986a46cced472188a"}
+{"body": {"adapted_runs": 1, "by": "本机执行者(v4.21 硬化写入器接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是工具件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 ledger_v421(函数体一字未动)；契约行先入册；两次 EIO 失败原样入册后根因诊断 + 壳级 open 适配；片段续跑自检 + 独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "c23b09ff419fd0eb8ccb4e10046f8375ea7a5fa064e9cc7e09cba6b922ed5fcd", "diag_sha": "32579d9da99f2fdfbf97b6e6913b88fca6b8c4046b49c7819adcc16810abbb7e", "failed_runs": 2, "finding": ["工具件 ledger_v421 真跑(片段函数体一字未动)：契约行(路径改写+四器官+链上规则+R1/R2)先入册；首跑/裸续跑 2 次在 log_lines 迭代读处 EIO，根因诊断 + 壳级 buil
+
+LEDGER_V421_RUN PASS
