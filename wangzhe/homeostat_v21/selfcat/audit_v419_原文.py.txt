@@ -1,0 +1,40 @@
+import hashlib, json
+
+def audit_v419(led):
+    """v4.19 验链件：断链之后的全链体检——第一次序列化事故后的收口。
+    v4.18：第 2200 行 sha mismatch（Counter int 键→JSON 字符串键→sort_keys 错位），
+    append-only 处置：诊断行+规范化重刻行+疏漏行，错误永久保留。
+    本轮零新格：全账本逐行重算 sha 链——
+    (a) 校准兼隔离：mismatch 行号集合——预期恰为 {2200}：
+        集合恰为 {2200} ⇒ 片段规范化规则与链上规则一致、断点唯一，同时得证；
+        集合明显更大 ⇒ 规则不一致信号，即停报差异、壳侧按链上规则适配登记后重验。
+    (b) 断点前后各自成链否：prefix（2200 前）、suffix（2200 后）分开验。
+    (c) 规范化重刻行在 suffix 里、自验通过否。
+    (d) 两条新规以契约行入册：
+        R1 序列化口径——入册 dict 键一律字符串化；Counter 先转 sorted items 再入册；
+        R2 日志留档——壳脚本重定向必须 append 或 tee，禁止 > 覆盖
+           （v4.11 / v4.13-16 / v4.18 三次 traceback 丢失的教训）。
+    只读只算只入册；读数进变形行；finding 禁预填。"""
+    def canon(obj):
+        return json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                          separators=(",", ":"))
+    def chain_sha(prev, body):
+        return hashlib.sha256((prev + ":" + canon(body)).encode()).hexdigest()
+    prev, mism = "", []
+    for n, r in enumerate(led, 1):
+        rec = r.get("sha", "") if isinstance(r, dict) else ""
+        body = r.get("body", r) if isinstance(r, dict) else r
+        if chain_sha(prev, body) != rec:
+            mism.append(n)
+        prev = rec  # 链以记录值续算，断点后 suffix 仍可验
+    led.append({"task": 419, "case": "audit_mismatch", "mismatch_lines": mism,
+                "n_lines": len(led), "isolated_break": mism == [2200]})
+    led.append({"task": 419, "case": "audit_split",
+                "prefix_chain_ok": not any(m < 2200 for m in mism),
+                "suffix_chain_ok": not any(m > 2200 for m in mism),
+                "break_lines": [m for m in mism if m == 2200]})
+    led.append({"task": 419, "case": "audit_rules",
+                "R1_serial": "入册 dict 键一律字符串化；Counter 先转 sorted items 再入册",
+                "R2_logkeep": "壳脚本重定向必须 append 或 tee 留档，禁止 > 覆盖日志",
+                "basis": "v4.18 line2200 事故 + v4.11/4.13-16/4.18 三次 traceback 丢失"})
+    return True
