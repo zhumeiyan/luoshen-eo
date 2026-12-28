@@ -1,0 +1,18 @@
+{"B_d": 0.1854, "alive": true, "g": 0.8, "g_after_reselect": [], "g_eff": 0.8, "kind": "reselect_mech", "reselects": 0}
+{"B_d": 0.1595, "alive": true, "g": 1.0, "g_after_reselect": [], "g_eff": 1.0, "kind": "reselect_mech", "reselects": 0}
+{"B_d": 0.1454, "alive": true, "g": 1.2, "g_after_reselect": [], "g_eff": 1.2, "kind": "reselect_mech", "reselects": 0}
+{"B_d": 0.1364, "alive": true, "g": 1.4, "g_after_reselect": [], "g_eff": 1.4, "kind": "reselect_mech", "reselects": 0}
+{"B_d": 0.1272, "alive": true, "g": 1.6, "g_after_reselect": [], "g_eff": 1.6, "kind": "reselect_mech", "reselects": 0}
+{"B_d": 0.1132, "alive": true, "g": 1.8, "g_after_reselect": [], "g_eff": 1.8, "kind": "reselect_mech", "reselects": 0}
+{"B_d": 0.2024, "alive": true, "g": 2.0, "g_after_reselect": [0.6832], "g_eff": 0.6832, "kind": "reselect_mech", "reselects": 1}
+{"B_d": 0.2221, "alive": true, "g": 2.2, "g_after_reselect": [0.621], "g_eff": 0.621, "kind": "reselect_mech", "reselects": 1}
+{"B_d": 0.3126, "alive": true, "g": 2.4, "g_after_reselect": [0.4346], "g_eff": 0.4346, "kind": "reselect_mech", "reselects": 1}
+{"B_d": 0.2502, "alive": true, "g": 2.6, "g_after_reselect": [0.5488], "g_eff": 0.5488, "kind": "reselect_mech", "reselects": 1}
+{"B_d": 0.3173, "alive": true, "g": 2.8, "g_after_reselect": [0.4279], "g_eff": 0.4279, "kind": "reselect_mech", "reselects": 1}
+{"B_d": 0.3173, "alive": true, "g": 3.0, "g_after_reselect": [0.4279], "g_eff": 0.4279, "kind": "reselect_mech", "reselects": 1}
+{"EB_over_g": 0.1562, "b_med": 0.1854, "diff": 0.0292, "g": 0.8, "kind": "clean_curve"}
+{"EB_over_g": 0.125, "b_med": 0.1595, "diff": 0.0345, "g": 1.0, "kind": "clean_curve"}
+{"EB_over_g": 0.1042, "b_med": 0.1454, "diff": 0.0412, "g": 1.2, "kind": "clean_curve"}
+{"EB_over_g": 0.0893, "b_med": 0.1352, "diff": 0.0459, "g": 1.4, "kind": "clean_curve"}
+{"EB_over_g": 0.0781, "b_med": 0.1272, "diff": 0.0491, "g": 1.6, "kind": "clean_curve"}
+{"EB_over_g": 0.0694, "b_med": 0.1132, "diff": 0.0438, "g": 1.8, "kind": "clean_curve"}
