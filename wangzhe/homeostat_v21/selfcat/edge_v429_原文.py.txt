@@ -1,0 +1,36 @@
+def edge_v429(led, dad, k_trig, E_D=0.605, gs=None, seeds=12):
+    """v4.29 地图件：悬崖最后一格——0.605 档精测，钉死可居世界边界（本臂 k_trig 由壳绑定）。
+    v4.25：0.60 宽窗 [1.1,1.925]（宽 0.825）；v4.28：0.61 全闭（0/49），
+    真天花板 (0.60, 0.61]，0.60~0.61 之间未测。本轮补最后一格：
+    E_D=0.605 × g 细格 0.80~2.00 步 0.025（49 格全谱）× 12 seed × k1.2——
+    (a) 0.605 开还是闭：活格数、窗（若有）、右岸/左缘——
+        闭 ⇒ 边界 (0.60, 0.605]；开 ⇒ (0.605, 0.61]；
+    (b) 斜坡起点：中间态死步 distinct profile 数与 0.61 的 18 种比——
+        越靠近 0.60 斜坡越缓、个体吊命越长（长尾步数）；
+    (c) g 依赖分叉带：per_g_distinct 互异格数——分叉带起点是否早于 0.61；
+    (d) 边界钉定：与 v4.28 合并入册「可居世界 = [0.40, X)」，
+        X 由首个闭窗档定；表盘 0.60 仍是最后实测开档。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    rows, dist = {}, {}
+    for g in gs:
+        ds = []
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s429_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        ds.sort()
+        rows[g] = ds[len(ds) // 2]
+        dist[f"{g:.3f}"] = sorted(set(ds))
+    alive = [g for g in gs if rows[g] == 400]
+    mid = sorted({d for g in gs for d in dist[f"{g:.3f}"] if 4 < d < 400})
+    led.append({"task": 429, "case": "cliff_edge", "k_trig": k_trig, "E_D": E_D,
+                "alive_cells": len(alive),
+                "window": [min(alive), max(alive)] if alive else "空（全离决）",
+                "mid_profiles": len(mid), "mid_values": mid,
+                "grid_median": {f"{g:.3f}": rows[g] for g in gs},
+                "per_g_distinct": dist, "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
