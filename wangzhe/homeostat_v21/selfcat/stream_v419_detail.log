@@ -1,0 +1,31 @@
+[细核] 主账本=2210 链=False ; 本轮新增=7 ; finding=9 条
+
+[1 规则变体矩阵] 全 2210 行
+  fragment_original(sep+prev_prefix)             通过=    0 mismatch= 2210 集合=全部 prev断=[]
+  A_only_default_sep(sep改默认,留prev前缀)             通过=    0 mismatch= 2210 集合=全部 prev断=[]
+  B_only_no_prev_prefix(留sep,去prev前缀)            通过=    0 mismatch= 2210 集合=全部 prev断=[]
+  chain_rule(默认sep+无prev前缀)                      通过= 2209 mismatch=    1 集合=[2200] prev断=[]
+  ⇒ 三处差异逐项都是真差异：单独改任一项仍几乎全 mismatch，只有同时对齐链上两项才收敛到唯一断点
+
+[2 (b) 口径精确化] 片段 audit_split 行读数为 prefix=False/suffix=False（自身规则下全 False）；适配重验行读数为 prefix=True/suffix=True
+  ⇒ (b)『断点前后各自成链否』的答案取适配后读数 True/True；片段 audit_split 行只记录片段规则内的推导，不冒充校准答案、不回改
+
+[3 (c) 等价范围] 原细核行=2200 重刻行=2202 ; 差异键=['by', 'change', 'finding', 'prev_sha', 'task']
+  相同键=['ceiling', 'discipline', 'events_fork', 'finding_rule', 'probe_file', 'rescue_replay', 'scope', 'shell_self_correction', 'skeleton_vs_path', 'three_answers', 'v412_contrast'] ; 非元信息差异键=[] ⇒ 数据字段除元信息外全等=True
+  ceiling.D_steps 键字符串化后全等=True ; 重刻行全字符串键=True
+
+[4 R1 遵守] 本轮 7 新行递归非字符串键={} ⇒ 全部合规=True
+[5 R2 遵守] {'log_exists': True, 'bytes': 5891, 'has_contract_line': True, 'has_final_verify': True, 'has_pass': True, 'redirect': 'tee -a (append)'}
+
+[6 断点唯一性] verify={"lines": 2210, "errors": ["line2200: sha mismatch"], "chain_ok": false} ; 仅一处=True
+[7 纪律] 契约行先入册、片段函数体一字未动、零新格、四组读数进变形行、finding 在读数后生成、append-only 不回改第 2200 行；主跑/细核均 rc=0，本轮无壳疏漏，如实记不编造
+  隔离探针 probe_v419_audit.jsonl 行=6
+
+细核行 sha=e6244fa00b9c7fe919cde03c6835a73626d05605ef8993bf7387a2ca91efb12c
+FINAL VERIFY: {"lines": 2211, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.19 适配重验)", "case": "audit_adapted_verify", "change": "片段 (a) 第二分支：壳侧按链上规则适配登记后重验；不改片段、不回改链上旧行", "discipline": "适配重验是壳级独立复算，不冒充片段在该口径下的输出", "isolated_break": true, "mismatch_lines": [2200], "n_lines": 2208, "prefix": {"chain_ok": true, "range": [1, 2199]}, "prev_sha": "ec6cd2a0dd5d98a34f865d54994a22d971c10d11828bd5d3204b5a2edf006e33", "prev_sha_break_lines": [], "recanon_self_check": [{"all_str_keys": true, "in_suffix": true, "line": 2202, "prev_sha_ok": true, "sha_ok": 
+{"body": {"adapted_row_sha": "413faf6857b423fcfe90952e1700b70ebee3a453bb8326b7f0e929df4ae30b3d", "by": "本机执行者(v4.19 全链体检接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是只读验链测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 audit_v419(函数体一字未动)；契约行(R1/R2+链上规则基准)先入册；真跑片段 3 行 audit_*；(a) 第二分支即停报差异、壳侧按链上规则适配登记后重验；四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "4971577e161d351cf22eb3c00d2ece79b9f4c1add989d8e9214946708d4d231b", "diff_row_sha": "ec6cd2a0dd5d98a34f865d54994a22d971c10d11828bd5d3204b5a2e
+{"body": {"b_wording": {"adapted_split": {"prefix_chain_ok": true, "suffix_chain_ok": true}, "answer_uses": "adapted_split", "append_only": true, "fragment_split": {"prefix_chain_ok": false, "suffix_chain_ok": false}}, "break_uniqueness": {"errors": ["line2200: sha mismatch"], "only_2200": true}, "by": "本机执行者(v4.19 细核)", "c_equiv": {"data_fields_equal": true, "differing_keys": ["by", "change", "finding", "prev_sha", "task"], "nonmeta_diff": [], "orig_line": 2200, "recanon_line": 2202, "same_keys
