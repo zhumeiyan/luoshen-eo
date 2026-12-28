@@ -1,0 +1,34 @@
+[细核] 主账本=1380 链=True ; 本轮新增=492
+arena 行: k=1.0 216 ; k=1.25 216
+
+[1 两臂 arena 对照] 配对=216 ; 逐项全等=False ; verdict 全同=True ; 有差异的对=43
+  差异字段分布={'kid.D_d': 36, 'kid.B_d': 15, 'dad.D_d': 18, 'kid.D_steps': 3}
+  差异样例={"kid": {"B_d": 0.0447, "D_d": 0.923, "D_steps": 8, "cap": 2.138, "g": 1.968}, "dad": {"B_d": 0.07, "D_d": 0.277, "D_steps": 400, "cap": 2.598, "g": 1.667}, "verdict": "子败"}
+  差异样例(k125)={"kid": {"B_d": 0.0447, "D_d": 0.7823, "D_steps": 8, "cap": 2.138, "g": 1.968}, "dad": {"B_d": 0.07, "D_d": 0.277, "D_steps": 400, "cap": 2.598, "g": 1.667}, "verdict": "子败"}
+
+[2 竞技实例重放] 实例数=864 (216 行 × 2 方 × 2 场)
+  k=1.0 r 分布={0: 795, 3: 54, 1: 15} ; k=1.25 r 分布={0: 795, 3: 54, 1: 15}
+  两档 (steps,b) 不同的实例=69 ; k 被消费(r>0)的实例=69
+  差异实例 alive=False 数=54 ; who=kid 数=51 ; E>0.125(D场) 数=54
+   DIFF {"gen": 2, "j": 0, "who": "kid", "E": 0.47, "g": 1.968, "cap": 2.138, "k1": {"steps": 8, "b": 0.923, "r": 3, "g_final": 0.4149, "alive": false}, "k125": {"steps": 8, "b": 0.7823, "r": 3, "g_final": 0.5186, "alive": false}}
+   DIFF {"gen": 2, "j": 1, "who": "kid", "E": 0.47, "g": 1.991, "cap": 2.193, "k1": {"steps": 6, "b": 0.8533, "r": 3, "g_final": 0.4435, "alive": false}, "k125": {"steps": 6, "b": 0.7123, "r": 3, "g_final": 0.5543, "alive": false}}
+   DIFF {"gen": 2, "j": 2, "who": "kid", "E": 0.47, "g": 1.949, "cap": 2.566, "k1": {"steps": 8, "b": 0.9214, "r": 3, "g_final": 0.4149, "alive": false}, "k125": {"steps": 8, "b": 0.782, "r": 3, "g_final": 0.5186, "alive": false}}
+   DIFF {"gen": 4, "j": 5, "who": "kid", "E": 0.125, "g": 2.068, "cap": 2.853, "k1": {"steps": 400, "b": 0.1807, "r": 1, "g_final": 0.6725, "alive": true}, "k125": {"steps": 400, "b": 0.1428, "r": 1, "g_final": 0.8406, "alive": true}}
+
+[3 注入通道阳性对照] 8 组中两档结果不同=8
+  ⇒ k 经 functools.partial 确实进入 HomeostatK，通道是活的
+
+[4 流级 g 包络] 竞技实例 g 范围=[0.765,2.125] ; >=2.0 实例=14/432
+  dad_now 峰值=1.825 ; g>=2.0 加冕代=0 ; 重选触发=abs(S-H)>0.5(非标称 g>=2.0)
+
+[5 影子流] 两臂影子 trace/turns/stop 全同=False
+[6 壳首跑疏漏] rc=1 KeyError:'kid'(变量名 p[who] 应为 a[who])；且首跑模板预判措辞『k 从未被消费』与实测 r 分布矛盾；首跑未 append 任何行，修后重跑，日志被 > 覆盖未留档
+  隔离探针 probe_v412_ab.jsonl 行=120
+
+细核行 sha= b5a94e4d609d23df1156947c37dbd0eac46753aea4240dce9df1e7155057430e
+FINAL VERIFY: {"lines": 1381, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"case": "stream_stop", "dynasties": 5, "final_E_D": 0.45, "final_dad": {"cap": 2.325, "g": 1.726}, "gen": 23, "k": 1.25, "prev_sha": "d7a7a831b04d0a4491e982205a31e0d5eb0dc10e51b9a59f70751a3e511113dd", "reason": "gens封顶", "task": 412}, "sha": "c24ad3978602a044964fd14870d7770068e0c4f58ff8ae78c2a34915acf4b980"}
+{"body": {"arms": {"1.0": {"arena_rows": 216, "dad_curve": [[0, 0, 1.554], [1, 0, 1.667], [2, 0, 1.667], [3, 0, 1.73], [4, 0, 1.73], [5, 0, 1.73], [6, 1, 1.06], [7, 1, 1.233], [8, 1, 1.422], [9, 1, 1.698], [10, 1, 1.698], [11, 1, 1.705], [12, 1, 1.705], [13, 1, 1.711], [14, 1, 1.711], [15, 1, 1.711], [16, 2, 1.73], [17, 2, 1.73], [18, 3, 1.107], [19, 3, 1.299], [20, 3, 1.538], [21, 3, 1.825], [22, 3, 1.825], [23, 3, 1.825]], "dynasties": 5, "final_E_D": 0.45, "final_dad": {"cap": 2.325, "g": 1.7
+{"body": {"arena_pairwise": {"all_same": false, "diff_field_distribution": {"dad.D_d": 18, "kid.B_d": 15, "kid.D_d": 36, "kid.D_steps": 3}, "diff_pairs": 43, "pairs": 216, "sample": {"diff_fields": ["kid.D_d"], "k1": {"dad": {"B_d": 0.07, "D_d": 0.277, "D_steps": 400, "cap": 2.598, "g": 1.667}, "kid": {"B_d": 0.0447, "D_d": 0.923, "D_steps": 8, "cap": 2.138, "g": 1.968}, "verdict": "子败"}, "k125": {"dad": {"B_d": 0.07, "D_d": 0.277, "D_steps": 400, "cap": 2.598, "g": 1.667}, "kid": {"B_d": 0.0447
