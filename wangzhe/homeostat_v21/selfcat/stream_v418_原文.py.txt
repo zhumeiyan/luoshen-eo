@@ -1,0 +1,76 @@
+def stream_v418(led, dad, k_trig, gens=24,
+                dial=(0.40, 0.45, 0.46, 0.47, 0.48, 0.49, 0.50, 0.55, 0.60),
+                broods=3, width=0.20):
+    """v4.18 流件：两堵隔断墙之后的红皇后——触发墙 A/B。
+    v4.11：落点包络隔断墙（k=1.25 机器照稳）。
+    v4.17：触发器隔断墙（k_trig=1.2 机器照稳、悬崖右移 0.025、两格救活：
+    E_D=0.45 g=2.0 [12,13,94]→[114,400,400]、E_D=0.48 g=1.975 全 400）。
+    v4.16：天花板≈1.93~1.95 是触发器 1.0 下的天花板，随隔断墙可后移。
+    本轮：同一孢子流（seed 带 4700、同起步王）跑两臂——
+    k_trig=1.0 须逐代复现 v4.7 主跑（dynasties 5、g峰 1.825、到达 [0.45..0.48]）；
+    k_trig=1.2 是实验臂：红皇后用不用抬高的天花板？救援区（1.93~1.97）出王吗？
+    新 g 峰在哪？噪声分叉口径：k_trig 改 rng 消费次数——两臂不同噪声史，
+    对比是机器变体对机器变体，不冒充纯阈值因果。"""
+    ladder = list(dial)
+    i = ladder.index(0.45)
+    extinct_run = 0
+    dyn = 0
+    dead_kings = []
+    stopped = None
+    rng = Random(4700)
+    for gen in range(gens):
+        kids = []
+        for b in range(broods):
+            kids += brood_v37(led, dad, tag=f"s418k{int(k_trig*100)}_g{gen}_b{b}",
+                             seed=4700 + 10 * gen + b, width=width)
+        rows = [arena_v38(led, kid, dad, f"s418k{int(k_trig*100)}_g{gen}_{j}", E_D=ladder[i])
+                for j, kid in enumerate(kids)]
+        steps = [r[1][1] for r in rows]
+        wins_pareto = [r[0] for r in rows].count(True)
+        wins_living = [(rows[j][1][0], kid) for j, kid in enumerate(kids)
+                       if rows[j][0] and steps[j] == 400]
+        if wins_living:
+            _, win = min(wins_living, key=lambda t: t[0])
+            dad = {"g": win["g"], "cap": win["cap"],
+                  "arena_seed": dad["arena_seed"],
+                  "lineage_seed": win["lineage_seed"]}
+            extinct_run = 0
+        else:
+            extinct_run += 1
+        led.append({"task": 418, "case": "stream_gen", "k_trig": k_trig, "gen": gen, "dyn": dyn,
+                    "E_D": ladder[i], "pool": len(kids),
+                    "dad_now": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                    "kids_steps": steps, "wins_pareto": wins_pareto,
+                    "wins_living": len(wins_living),
+                    "crown_rule": "alive_only", "lineage": f"v4.18 触发墙流 k_trig={k_trig}"})
+        if all(s == 400 for s in steps) and i < len(ladder) - 1:
+            i += 1
+        elif all(s < 400 for s in steps) and i > 0:
+            i -= 1
+        if dad["g"] >= 2.9:
+            stopped = "吸收态"; break
+        if extinct_run >= 2:
+            if dead_kings and rng.random() < 0.5:
+                spore = "history"
+                src = dead_kings[rng.randrange(len(dead_kings))]
+                g0, c0 = src["g"], src["cap"]
+            else:
+                spore = "random"
+                g0 = round(rng.uniform(0.8, 2.0), 3)
+                c0 = round(rng.uniform(1.8, 2.4), 3)
+            dead_kings.append({"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)})
+            dad = {"g": g0, "cap": c0, "arena_seed": 42,
+                  "lineage_seed": rng.randrange(10**6)}
+            extinct_run = 0
+            dyn += 1
+            i = ladder.index(0.45)
+            led.append({"task": 418, "case": "dynasty_turnover", "k_trig": k_trig, "gen": gen,
+                        "dyn": dyn, "spore": spore,
+                        "new_dad": {"g": g0, "cap": c0},
+                        "dead_kings": len(dead_kings)})
+    led.append({"task": 418, "case": "stream_stop", "k_trig": k_trig,
+                "reason": stopped or "gens封顶", "gen": gen,
+                "dynasties": dyn + 1,
+                "final_dad": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                "final_E_D": ladder[i]})
+    return dad
