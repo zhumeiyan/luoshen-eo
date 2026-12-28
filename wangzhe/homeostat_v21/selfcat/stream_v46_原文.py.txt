@@ -1,0 +1,53 @@
+def stream_v46(led, dad, gens=24,
+               dial=(0.40, 0.45, 0.46, 0.47, 0.48, 0.49, 0.50, 0.55, 0.60),
+               broods=3, width=0.40):
+    """v4.6 流件：宽变。
+    五流之墙：±20%×9draw 在 0.48 档 P=0 L=0 两连——峰在 ±20% 内是真的。
+    本轮唯一变量：扰动宽度 ±20%→±40%（壳级适配参数，v3.7 原片段未动）。
+    测墙是不是变异宽度墙：仍止步 → 墙在 B 场结构；越得过 → 峰只是窄变异的假象。
+    附带探针：宽变产低 g 子（D 场活得更久），若遇上早死的王，步数维首次可能致胜。
+    其余全照旧：池 9、细梯、加冕只给活人、反馈先于停检查、停名连旷。
+    修 v4.5 契约债：arena tag 用全池索引，跨窝 id 不再撞车。
+    跑到停：g≥2.9 吸收态 / 连旷 2 / gens 封顶；停行必入册。"""
+    ladder = list(dial)
+    i = ladder.index(0.45)
+    extinct_run = 0
+    stopped = None
+    for gen in range(gens):
+        kids = []
+        for b in range(broods):
+            kids += brood_v37(led, dad, tag=f"s46_g{gen}_b{b}",
+                             seed=4600 + 10 * gen + b, width=width)
+        rows = [arena_v38(led, kid, dad, f"s46_g{gen}_{k}", E_D=ladder[i])
+                for k, kid in enumerate(kids)]
+        steps = [r[1][1] for r in rows]
+        wins_pareto = [r[0] for r in rows].count(True)
+        wins_living = [(rows[k][1][0], kid) for k, kid in enumerate(kids)
+                       if rows[k][0] and steps[k] == 400]
+        if wins_living:
+            _, win = min(wins_living, key=lambda t: t[0])
+            dad = {"g": win["g"], "cap": win["cap"],
+                  "arena_seed": dad["arena_seed"],
+                  "lineage_seed": win["lineage_seed"]}
+            extinct_run = 0
+        else:
+            extinct_run += 1
+        led.append({"task": 46, "case": "stream_gen", "gen": gen,
+                    "E_D": ladder[i], "pool": len(kids), "width": width,
+                    "dad_now": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                    "kids_steps": steps, "wins_pareto": wins_pareto,
+                    "wins_living": len(wins_living),
+                    "crown_rule": "alive_only", "lineage": "v4.6 宽变流"})
+        if all(s == 400 for s in steps) and i < len(ladder) - 1:
+            i += 1
+        elif all(s < 400 for s in steps) and i > 0:
+            i -= 1
+        if dad["g"] >= 2.9:
+            stopped = "吸收态"; break
+        if extinct_run >= 2:
+            stopped = "连旷"; break
+    led.append({"task": 46, "case": "stream_stop",
+                "reason": stopped or "gens封顶", "gen": gen,
+                "final_dad": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                "final_E_D": ladder[i], "pool": 3 * broods, "width": width})
+    return dad
