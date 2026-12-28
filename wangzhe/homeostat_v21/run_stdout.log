@@ -1,0 +1,6 @@
+账本已写 ledger.jsonl，共 15 行。末三行回报：
+{"body": {"AT": 0.7, "VT": 0.01, "false_alarms_A": 0, "hits": 0, "median_k_ahead": null, "n": 12, "prev_sha": "b61a8e157926dbd3e359d3332a73367cfe23744df2360fab7be3d36f1ba004f6", "task": 2}, "sha": "59d2c516eb2692d5551dd9f3cd44f9c0f5cc7757f9d0404fbdbbfcd44d70f99c"}
+{"body": {"AT": 0.5, "VT": 0.05, "false_alarms_A": 0, "hits": 0, "median_k_ahead": null, "n": 12, "prev_sha": "59d2c516eb2692d5551dd9f3cd44f9c0f5cc7757f9d0404fbdbbfcd44d70f99c", "task": 2}, "sha": "937e8b3450a742cc16a05b0c2063cb084cb51ef5bcca65e02ede4d684c1b0d36"}
+{"body": {"AT": 0.7, "VT": 0.05, "false_alarms_A": 0, "hits": 0, "median_k_ahead": null, "n": 12, "prev_sha": "937e8b3450a742cc16a05b0c2063cb084cb51ef5bcca65e02ede4d684c1b0d36", "task": 2}, "sha": "e422dfe60ec6811b8130dc8d588b41702f5b789067c91a625b7840d3069bb1e4"}
+
+接单条款见文件尾部。【让，已在文件里。】
