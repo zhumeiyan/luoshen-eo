@@ -1,0 +1,14 @@
+def hunt(led, g, cap, tag):
+    """自养第一件：自己产 task=1。实验是这条链的光合作用。"""
+    hm = Homeostat(g=g, cap=cap, E=0.125, S0=0.0, seed=42)
+    for _ in range(400):
+        hm.step()
+        if not hm.alive:
+            break
+    d = round(abs(hm.S - hm.H), 4)
+    led.append({"task": 1, "case": f"hunt_{tag}",
+                "params": {"g": g, "cap": cap},
+                "d_pred_E/g": round(0.125 / g, 4),
+                "d_measured": d,
+                "verdict": "自产" if hm.alive else "狩猎失败：目标未活"})
+    return d
