@@ -1,0 +1,33 @@
+[接单] 主账本起始行数=1595 链=True
+[契约] 片段 (c) 过滤 task=38/tag；链上为 task=5/case=arena2_s412k100_* → 只读投影视图 216 行(不落盘不改原行)；append 走真链
+[纪律] 片段明令 finding 禁预填 → 变形行 finding 在四组读数之后由实测生成
+
+[影子复算(不调用片段)] B 未折格=5 ; D 细岸={0.45: 1.975, 0.46: 1.975, 0.47: 1.95, 0.48: 1.95} ; kids 行=216/箱=53 ; opt=[1.8, 1.825, 1.85, 1.925, 1.95, 1.975] in_band=True
+[无投影对照] rc=True → stream_curve 行=0, optima=[], in_band=False (契约差若不补投影即空解，如实记)
+
+[synth_v416 主跑] 返回=True ; 新增 63 行；case 分布={"b_fine_curve": 5, "d_fine_shore": 4, "pareto_optima": 1, "stream_curve": 53}
+   {"b_finals": [0.0113, 0.1132, 0.1478], "b_med": 0.1132, "case": "b_fine_curve", "g": 1.8, "task": 416}
+   {"b_finals": [0.0159, 0.1083, 0.1548], "b_med": 0.1083, "case": "b_fine_curve", "g": 1.85, "task": 416}
+   {"b_finals": [0.0105, 0.1024, 0.162], "b_med": 0.1024, "case": "b_fine_curve", "g": 1.9, "task": 416}
+   {"b_finals": [0.0397, 0.1077, 0.1593], "b_med": 0.1077, "case": "b_fine_curve", "g": 1.95, "task": 416}
+   {"b_finals": [0.0776], "b_med": 0.0776, "case": "b_fine_curve", "g": 2.0, "task": 416}
+   {"E_D": 0.45, "case": "d_fine_shore", "shore_g": 1.975, "task": 416}
+   {"E_D": 0.46, "case": "d_fine_shore", "shore_g": 1.975, "task": 416}
+   {"E_D": 0.47, "case": "d_fine_shore", "shore_g": 1.95, "task": 416}
+   {"E_D": 0.48, "case": "d_fine_shore", "shore_g": 1.95, "task": 416}
+   {"case": "pareto_optima", "in_band": true, "king_obs": 1.825, "optima": [1.8, 1.825, 1.85, 1.925, 1.95, 1.975], "task": 416}
+[影子 vs 入册行] 一致=True
+
+[R1 B 细曲线] [(1.8, 0.1132), (1.85, 0.1083), (1.9, 0.1024), (1.95, 0.1077), (2.0, 0.0776)] ; b_med 最小 g=2.0
+[R2 D 细岸] [(0.45, 1.975), (0.46, 1.975), (0.47, 1.95), (0.48, 1.95)]
+[R3 局部最优带] optima=[1.8, 1.825, 1.85, 1.925, 1.95, 1.975] in_band=True (箱数=53)
+[R4 压制侧]
+   1.825 {"bin": 1.825, "B_med": 0.0714, "D_med": 0.2606, "n_double_dominators": 0, "double_dominators": [], "n_B_only_better": 10, "n_D_only_better": 4, "B_best": 0.0447, "D_best": 0.2534}
+   1.95 {"bin": 1.95, "B_med": 0.064, "D_med": 0.9224, "n_double_dominators": 0, "double_dominators": [], "n_B_only_better": 1, "n_D_only_better": 20, "B_best": 0.0447, "D_best": 0.2534}
+   1.975 {"bin": 1.975, "B_med": 0.0447, "D_med": 0.923, "n_double_dominators": 0, "double_dominators": [], "n_B_only_better": 0, "n_D_only_better": 20, "B_best": 0.0447, "D_best": 0.2534}
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/synth_v416_接单件.py", line 320, in <module>
+    main()
+  File "/data/workspace/homeostat_v21/selfcat/synth_v416_接单件.py", line 267, in main
+    "R3 合成(±20% 邻域 B、D 双严格优抵抗)：局部最优带=%s，王 1.825 在带里=%s，"
+ValueError: unsupported format character '?' (0x90bb) at index 11
