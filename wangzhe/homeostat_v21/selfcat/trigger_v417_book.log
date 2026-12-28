@@ -1,0 +1,18 @@
+[续写] 主账本=1704 链=True ; 本轮已入册=43 行；变形行缺席=True
+[影子 vs 入册行] 一致=True (v23@1.2 直接重放)
+[R1] 折叠格=16 fold行=16 deps=0 bds_max=0.4994 fold_step跨度=[4, 337]
+[R2]
+  E_D 0.45 右岸 2.0 首死 None r>0格 1 死步 [114]
+  E_D 0.48 右岸 1.975 首死 2.0 r>0格 1 死步 [62, 100]
+[R3] 等价=True/36 阈值=0.6 diff=40行
+[R4] v4.15岸={'0.45': 1.975, '0.48': 1.95} v4.17右岸={'0.45': 2.0, '0.48': 1.975}
+
+[变形行] sha= b201351c19692d112aed81eaa7b2573ad8406a271a395baf1eb1f488661991a2
+FINAL VERIFY: {"lines": 1705, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.48, "case": "trigger_dcliff", "d_max": 400, "d_med": 400, "d_min": 400, "ds": [400, 400, 400], "g": 1.975, "prev_sha": "97ad608010992ad9a817161d90eb08ceac7fcbc2eb284c71eab9d4d482f58967", "r_counts": [0, 0, 0], "task": 417}, "sha": "a93fe9842d4a1e034c1030640540d4e1cc0c9c6d9c7452094535e898c2ff0fbf"}
+{"body": {"E_D": 0.48, "case": "trigger_dcliff", "d_max": 400, "d_med": 100, "d_min": 62, "ds": [62, 100, 400], "g": 2.0, "prev_sha": "a93fe9842d4a1e034c1030640540d4e1cc0c9c6d9c7452094535e898c2ff0fbf", "r_counts": [0, 3, 3], "task": 417}, "sha": "d2594360cd012d367b335d0095b187c3ce0c178d5941e18760a44db0b1abff1b"}
+{"body": {"by": "本机执行者(v4.17 触发墙接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 trigger_v417(函数体一字未动)；诚实分支主分支建 homeostat_v23.py、契约行(diff+36组等价+sha)先入册、partial 注入 k_trig、v23 影子复算、四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract": {"binding": "functools.partial(HomeostatV23,k_trig=1.2) 绑定模块全局 Homeostat；片段不传 k_trig、函数体一字未动", "diff_lines": 40, "equiv_all": true, "files_untouched": ["homeostat.py", "homeostat_gen2.py", "homeostat_v22.py", "trigger_v417_原文.py.txt", "bfield_v49_接单件.py"], "honest_branch": "干净单旋钮 ⇒ 主分支建 v23", "order": "契约行 sha=b791a6491d7d24
+
+TRIGGER_V417_BOOK PASS
