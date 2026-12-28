@@ -1,0 +1,37 @@
+def map_v424(led, dad, k_trig, E_D=(0.49, 0.50), gs=None, seeds=12):
+    """v4.24 地图件：梯子顶端窗口——E_D 0.49/0.50 细图（本臂 k_trig 由壳绑定）。
+    v4.13/4.14 粗图：0.50 窗 [1.2,1.8]（0.2 格）、高死 2.0；v4.15 细岸：0.45→1.975、
+    0.47/0.48→1.95；0.55/0.60 全闭。v4.20：k1.2 王朝在 0.49/0.50 守 7 代，
+    k1.0 掉回 0.40、从未到 0.49——顶端窗口从没细测，王朝分道没图解释。
+    本轮：E_D ∈ {0.49,0.50} × g 细格 1.70~2.00 步 0.025 × 12 seed 真跑
+    （cap=2.296，v4.14 已证 cap 死维；左岸 ~1.2 在格外来测，只测右岸与死带）——
+    (a) 每档存活窗（d_med=400 的 g 区间）与右岸；
+    (b) 岸移核：两臂各跑同图（壳绑 k_trig），对侧臂右岸差——
+        v4.17 的 +0.025 岸移在梯子顶端还成立否；
+    (c) 闭窗趋势：对照 v4.15 的 0.48 右岸 1.95——0.49/0.50 的走向、左缘抬没抬过 1.70；
+    (d) 王朝分道解释：王 g≈1.9 处窗开着否——k1.2 守 0.49/0.50、k1.0 掉回 0.40 的图。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(1.70 + 0.025 * i, 3) for i in range(13)]
+    cap = 2.296
+    out = {}
+    for E in E_D:
+        rows = {}
+        for g in gs:
+            ds = []
+            for s in range(seeds):
+                kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+                r = arena_v38(led, kid, dad,
+                              f"s424_k{int(k_trig*100)}_E{int(E*100)}_g{int(g*1000)}_s{s}",
+                              E_D=E)
+                ds.append(r[1][1])
+            ds.sort()
+            rows[g] = ds[len(ds) // 2]
+        alive = [g for g in gs if rows[g] == 400]
+        out[f"E{E}"] = {
+            "window": [min(alive), max(alive)] if alive else "空（全离决）",
+            "right_shore": max(alive) if alive else None,
+            "grid": {f"{g:.3f}": rows[g] for g in gs},
+        }
+    led.append({"task": 424, "case": "top_ladder_map", "k_trig": k_trig,
+                "map": out, "grid": "g 1.70~2.00 步 0.025", "seeds": seeds})
+    return True
