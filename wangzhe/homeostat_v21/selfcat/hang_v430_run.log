@@ -1,0 +1,32 @@
+[接单] 主账本起始行数=15643 ; verify={"lines": 15643, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+
+[契约行] sha=8e294afdda8e62ae3f635ef78f78d5cbeb9790accc5af0a9b8539c03fd793c0a
+[单档] k_trig=1.2 E_D=0.61 全局 E=0.61 ; dad={'g': 1.802, 'cap': 2.296, 'arena_seed': 42, 'lineage_seed': 42}
+[预计] 主跑竞技行 588 ; perturb 行 = 长尾数 × 3（预计 234）
+[机制件] hang_v430 返回=True
+[主跑完成] 主账本 15644→16467 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断']
+
+[独立复算] 新增 824 行 = 契约 1 + 主跑竞技 588 + perturb 234 + hang_anatomy 1 ; case 唯一 822 ; 主组 588 / 扰动组 234
+  book.tails vs 入册行=True ; 主跑行 vs 内核重放=True ; book.persist vs 入册行=True ; 扰动行 vs 内核重放=True
+  跨轮复现 v4.28 E0.61=True (588 实例) ; E 绑定=0.61 反证成立
+  tail_count=78 ; D_steps 全谱=[4, 5, 6, 7, 8, 9, 10, 11, 14, 16, 17, 18, 21, 24, 30, 36, 69, 194, 340, 400]
+  长尾 g 分布=[0.8, 0.825, 0.85, 0.875, 0.9, 0.925, 0.95, 0.975, 1.0, 1.025, 1.05, 1.075, 1.1, 1.925, 1.95, 1.975, 2.0]
+  per_g_distinct profile 数=11 ; 含长尾的 g 格数=17 ; 长尾 g 的 profile 数=10
+  (c) 片段扰动 perturbed==base 全等个体=78/78
+  真 rng 扰动探针：至少一个仍吊命=61、全部仍吊命=0、全消失=17 / 78 ; distinct=[4, 5, 6, 7, 9, 10, 11, 14, 16, 17, 24, 30, 36, 69, 340, 400]
+
+[(a) 长尾分布] count=78 全谱=[4, 5, 6, 7, 8, 9, 10, 11, 14, 16, 17, 18, 21, 24, 30, 36, 69, 194, 340, 400] ; 长尾步 distinct=[5, 6, 7, 8, 9, 10, 11, 14, 16, 17, 18, 21, 24, 30, 36, 69, 194, 340] ; 最大=340
+[(b) g 依赖] 长尾 g 格 17 个；profile 总数 11、长尾 g 的 profile 10 种；对齐=True
+[(c) 吊命保不保] 片段扰动不变 78/78（no-op 口径差）
+[(d) 判定] 耦合；真 rng 探针 至少一次仍在=61、全在=0、全消失=17
+
+[变形行] sha=1eee3bc022ccce7d561a75d98f77e4f24fd14da11fafd45ac0cf6d355f0f0fed
+FINAL VERIFY: {"lines": 16468, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_s430p3_g2000_s8", "dad": {"B_d": 0.0708, "D_d": 0.9369, "D_steps": 4, "cap": 2.296, "g": 1.802}, "kid": {"B_d": 0.2614, "D_d": 0.7337, "D_steps": 69, "cap": 2.296, "g": 2.0}, "prev_sha": "cb7922ed09c834fef00fbcd7263ae0981d3e84d91daaa9c12de8b5ce557eb972", "task": 5, "verdict": "子败"}, "sha": "53386b15c470fbf73eb4cca1e2bcaa73a6b1dc60cbe7ed6c3614f7a2c7f32b94"}
+{"body": {"E_D": 0.61, "case": "hang_anatomy", "grid": "g 0.80~2.00 步 0.025", "k_trig": 1.2, "persist": {"g0.800_s1": {"base": 5, "perturbed": [5, 5, 5]}, "g0.800_s3": {"base": 5, "perturbed": [5, 5, 5]}, "g0.800_s4": {"base": 5, "perturbed": [5, 5, 5]}, "g0.800_s7": {"base": 5, "perturbed": [5, 5, 5]}, "g0.800_s8": {"base": 5, "perturbed": [5, 5, 5]}, "g0.825_s1": {"base": 5, "perturbed": [5, 5, 5]}, "g0.825_s3": {"base": 5, "perturbed": [5, 5, 5]}, "g0.825_s4": {"base": 5, "perturbed": [5, 5, 5]}, "g0.825_s7": {"
+{"body": {"E_D": 0.61, "arena_rows": 822, "by": "本机执行者(v4.30 吊命解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 hang_v430(函数体一字未动)；契约行(壳绑定+悬空名 E+lineage_seed 口径差+单 Ledger+R1R2)先入册；主图与 perturb 真跑 + 三轨独立复算 + 跨轮复现 + 真 rng 扰动探针 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "8e294afdda8e62ae3f635ef78f78d5cbeb9790accc5af0a9b8539c03fd793c0a", "dad": {"arena_seed": 42, "cap": 2.296, "g": 1.802, "lineage_seed": 42}, "finding": ["机制件 hang_v430 真跑(片段函数体一字未动)：契约行(arena_
+
+HANG_V430_RUN PASS
