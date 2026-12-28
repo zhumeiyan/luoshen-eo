@@ -1,0 +1,42 @@
+[接单] 主账本起始行数=1457 链=True
+[契约] 复用 v4.9 壳级 Homeostat 适配类(cap 显式支持，无新增契约差)；基础内核 homeostat_gen2.py 一字未动；k 通道/cap=2.0 固定网格两口径不混
+[纪律] 片段明令 finding 禁预填 → 变形行 finding 在四组读数之后由实测生成
+
+[dfield_v414 主跑] 返回=True ; 新增 96 行 (dwindow_cell=96 ; 2 E_D × 4 cap × 12 g × 3 seed)
+  E_D=0.45  cap=1.8  d_med by g=[(0.8, 6), (1.0, 400), (1.2, 400), (1.4, 400), (1.6, 400), (1.8, 400), (2.0, 13), (2.2, 6), (2.4, 6), (2.6, 6), (2.8, 6), (3.0, 6)]
+  E_D=0.45  cap=2.0  d_med by g=[(0.8, 6), (1.0, 400), (1.2, 400), (1.4, 400), (1.6, 400), (1.8, 400), (2.0, 13), (2.2, 6), (2.4, 6), (2.6, 6), (2.8, 6), (3.0, 6)]
+  E_D=0.45  cap=2.2  d_med by g=[(0.8, 6), (1.0, 400), (1.2, 400), (1.4, 400), (1.6, 400), (1.8, 400), (2.0, 13), (2.2, 6), (2.4, 6), (2.6, 6), (2.8, 6), (3.0, 6)]
+  E_D=0.45  cap=2.4  d_med by g=[(0.8, 6), (1.0, 400), (1.2, 400), (1.4, 400), (1.6, 400), (1.8, 400), (2.0, 13), (2.2, 6), (2.4, 6), (2.6, 6), (2.8, 6), (3.0, 6)]
+  E_D=0.48  cap=1.8  d_med by g=[(0.8, 5), (1.0, 7), (1.2, 400), (1.4, 400), (1.6, 400), (1.8, 400), (2.0, 6), (2.2, 6), (2.4, 6), (2.6, 6), (2.8, 6), (3.0, 6)]
+  E_D=0.48  cap=2.0  d_med by g=[(0.8, 5), (1.0, 7), (1.2, 400), (1.4, 400), (1.6, 400), (1.8, 400), (2.0, 6), (2.2, 6), (2.4, 6), (2.6, 6), (2.8, 6), (3.0, 6)]
+  E_D=0.48  cap=2.2  d_med by g=[(0.8, 5), (1.0, 7), (1.2, 400), (1.4, 400), (1.6, 400), (1.8, 400), (2.0, 6), (2.2, 6), (2.4, 6), (2.6, 6), (2.8, 6), (3.0, 6)]
+  E_D=0.48  cap=2.4  d_med by g=[(0.8, 5), (1.0, 7), (1.2, 400), (1.4, 400), (1.6, 400), (1.8, 400), (2.0, 6), (2.2, 6), (2.4, 6), (2.6, 6), (2.8, 6), (3.0, 6)]
+
+[影子复算] 96 格逐项一致=True (基础 v2.1 内核壳级重放，非片段执行)
+
+[R1 存活窗/右岸]
+  E_D/cap=0.45/1.8   窗=[1.0, 1.8]     右岸=1.8   左岸=1.0   首个高死 g=2.0
+  E_D/cap=0.45/2.0   窗=[1.0, 1.8]     右岸=1.8   左岸=1.0   首个高死 g=2.0
+  E_D/cap=0.45/2.2   窗=[1.0, 1.8]     右岸=1.8   左岸=1.0   首个高死 g=2.0
+  E_D/cap=0.45/2.4   窗=[1.0, 1.8]     右岸=1.8   左岸=1.0   首个高死 g=2.0
+  E_D/cap=0.48/1.8   窗=[1.2, 1.8]     右岸=1.8   左岸=1.2   首个高死 g=2.0
+  E_D/cap=0.48/2.0   窗=[1.2, 1.8]     右岸=1.8   左岸=1.2   首个高死 g=2.0
+  E_D/cap=0.48/2.2   窗=[1.2, 1.8]     右岸=1.8   左岸=1.2   首个高死 g=2.0
+  E_D/cap=0.48/2.4   窗=[1.2, 1.8]     右岸=1.8   左岸=1.2   首个高死 g=2.0
+[R2 右岸移法] {"0.45": {"right_bank_by_cap": [[1.8, 1.8], [2.0, 1.8], [2.2, 1.8], [2.4, 1.8]], "monotone_nondecreasing": true, "n_valid": 4}, "0.48": {"right_bank_by_cap": [[1.8, 1.8], [2.0, 1.8], [2.2, 1.8], [2.4, 1.8]], "monotone_nondecreasing": true, "n_valid": 4}}
+[R3 cap=2.2/2.4 与 1.825 落点]
+  0.45/2.2 {"right_bank": 1.8, "first_high_death_g": 2.0, "peak_1825_within_window": false, "peak_1825_at_right_bank": false, "peak_1825_beyond_right_bank": true, "peak_1825_before_high_death": true}
+  0.45/2.4 {"right_bank": 1.8, "first_high_death_g": 2.0, "peak_1825_within_window": false, "peak_1825_at_right_bank": false, "peak_1825_beyond_right_bank": true, "peak_1825_before_high_death": true}
+  0.48/2.2 {"right_bank": 1.8, "first_high_death_g": 2.0, "peak_1825_within_window": false, "peak_1825_at_right_bank": false, "peak_1825_beyond_right_bank": true, "peak_1825_before_high_death": true}
+  0.48/2.4 {"right_bank": 1.8, "first_high_death_g": 2.0, "peak_1825_within_window": false, "peak_1825_at_right_bank": false, "peak_1825_beyond_right_bank": true, "peak_1825_before_high_death": true}
+[R4 重选] r>0 格=76/96
+
+[变形行] sha=e2ffa8e7a961d193cc201d752b70f9c8b422d6a881d0d68393ace3539b5caf03
+FINAL VERIFY: {"lines": 1554, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.48, "cap": 2.4, "case": "dwindow_cell", "d_max": 6, "d_med": 6, "d_min": 4, "ds": [4, 6, 6], "g": 2.8, "prev_sha": "5ba2058a238d385a55cd031d55a594af9a073deb3fd37afd86f8a810b60935dc", "r_counts": [3, 3, 3], "task": 414}, "sha": "07c93453ef39aad21f061ef4962bc831f7264c3a4503c977d48d23e29c938d89"}
+{"body": {"E_D": 0.48, "cap": 2.4, "case": "dwindow_cell", "d_max": 6, "d_med": 6, "d_min": 4, "ds": [4, 6, 6], "g": 3.0, "prev_sha": "07c93453ef39aad21f061ef4962bc831f7264c3a4503c977d48d23e29c938d89", "r_counts": [3, 3, 3], "task": 414}, "sha": "6ad56caa5955e1f98d588de01178dffc918b47938879cbaf38e94b6bf1d4711f"}
+{"body": {"by": "本机执行者(v4.14 D窗 cap 维接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 96, "change": "接入 dfield_v414(函数体一字未动)；复用 v4.9 壳级 Homeostat 适配类(cap 显式支持、无新增契约差)、基础内核独立影子复算、四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract": {"cap_note": "cap 本就是适配类显式构造参数；v4.12 k 通道 / v4.13 cap=2.0 固定网格不混", "files_untouched": ["homeostat_gen2.py", "homeostat.py", "homeostat_v22.py", "dfield_v414_原文.py.txt", "bfield_v49_接单件.py"], "new_gap": false, "reuse": "bfield_v49_接单件.Homeostat"}, "finding": ["D 窗 cap 维真跑 96 格(2 E_D × 4 cap × 12 g × 3 seed)，主账本新增 96 行；基础内核独立影子复算逐
+
+DFIELD_V414_RUN PASS
