@@ -1,0 +1,22 @@
+def fold_v410(led, E_B=0.125, steps=400, seeds=(11, 22, 33)):
+    """v4.10 测件：超稳定重选的边缘与时刻。
+    v4.9 地形：谷底 g=1.8；g≥2.0 触发超稳定重选折回 0.43~0.68。
+    本轮把墙的边缘磨清：
+    (a) 细网格 g∈[1.80,2.20]×0.05 × cap=2.0 × 3 seed——折叠阈值到 0.05 精度；
+    (b) 折叠时刻——触发格里 g 首次跌破 1.0 的步序；
+    (c) 折叠落点——每 seed 折回的 g。
+    只测量只入册；四读数进变形行；finding 禁预填。"""
+    for k in range(9):
+        g0 = round(1.80 + 0.05 * k, 2)
+        for s in seeds:
+            a = Homeostat(g=g0, cap=2.0, arena_seed=42, lineage_seed=s)
+            fold_step = None
+            for t in range(steps):
+                a.step(E=E_B, field="B")
+                if fold_step is None and a.g < 1.0:
+                    fold_step = t
+            led.append({"task": 410, "case": "fold_cell", "g0": g0, "seed": s,
+                        "E_B": E_B, "fold_step": fold_step,
+                        "g_final": round(a.g, 4),
+                        "b_final": round(a.B_d(), 4)})
+    return True
