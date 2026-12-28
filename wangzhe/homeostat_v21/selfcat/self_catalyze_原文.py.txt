@@ -1,0 +1,20 @@
+def self_catalyze(led, gen):
+    """第二窍最小件：输出的一部分回头生成生产者。quine×遗传。"""
+    # 1. 吃账本：用本代实测决定变异方向（不手拍）
+    last = [json.loads(l) for l in open(led.path, encoding="utf-8")][-8:]
+    d_measured = [r["body"].get("d_measured") for r in last
+                  if r["body"].get("task") == 1 if r["body"]["d_measured"] is not None]
+    # 2. 变异规则（可证伪）：残差大 → cap 变异；残差小 → g 继承
+    if d_measured and min(d_measured) > 0.3:
+        new_g, new_cap = led_best_g(), uniform(0.6, 1.4)   # 邪重，改容量
+    else:
+        new_g, new_cap = uniform(0.4, 0.9), led_best_cap()  # 正位，改增益
+    # 3. 自指写出：复制本文件源码，改血统注释与默认参数 → 下一代
+    src = open(__file__, encoding="utf-8").read()
+    nxt = src.replace("g=0.5, cap=1.0", f"g={new_g:.3f}, cap={new_cap:.3f}")
+    nxt = nxt.replace("血统：", f"血统：v3.{gen} 自催化代(g={new_g:.3f},cap={new_cap:.3f})；", 1)
+    with open(f"homeostat_gen{gen+1}.py", "w", encoding="utf-8") as f:
+        f.write(nxt)
+    led.append({"task": 3, "self_catalyze": True, "gen": gen,
+                "mut": {"g": round(new_g, 3), "cap": round(new_cap, 3)}})
+    # 第 gen+1 代的运行，不再需要这只手按第一次以外的键
