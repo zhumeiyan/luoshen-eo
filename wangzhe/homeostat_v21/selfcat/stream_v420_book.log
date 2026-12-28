@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/stream_v420_book.py", line 13, in <module>
+    from stream_v420_接单件 import (arm_rows, v418_rows, strong_check,
+ImportError: cannot import name 'dad0' from 'stream_v420_接单件' (/data/workspace/homeostat_v21/selfcat/stream_v420_接单件.py)
+[续写] 主账本=4177 链错=['line2200: sha mismatch'] ; 主跑已入册=1964 行 ; 契约行 sha=92cf465983f5932ea3d3d55162739f8fba5d4916c38cfa4dd10dde0877554a2b
+[壳疏漏] 接单件首跑 rc=1 NameError: name 'k' is not defined (strong_check 内 key 函数残留形参 k)，发生在 1964 行已入册之后；只修该处、由本脚本续写，不重跑 stream_v420
+[(a) 强校验 k=1.0] 前24代逐代=True spore=True arena 216 对=True ⇒ all_pass=True
+[(a) 强校验 k=1.2] 前24代逐代=True spore=True arena 216 对=True ⇒ all_pass=True
+[(c) 等时] 差=[0.144, 0.02, 0.02, 0.02] 首→末=收窄 单调不减=False
+[影子 k=1.0] {"per_gen": true, "turn_rows": true, "stop_row": true}
+[影子 k=1.2] {"per_gen": true, "turn_rows": true, "stop_row": true}
+[臂 k=1.0] gens=96 arena=864 峰=1.954@gen41 max_crowned_g=1.944 g>=1.97=0 g>=2.0=0 到达=[0.4, 0.45, 0.46, 0.47, 0.48] stop=gens封顶
+[臂 k=1.2] gens=96 arena=864 峰=1.974@gen44 max_crowned_g=1.974 g>=1.97=11 g>=2.0=0 到达=[0.45, 0.46, 0.47, 0.48, 0.49, 0.5] stop=gens封顶
+
+[变形行] sha=d4c53dde03bff07e97d5e1bb59f2ba868c2174999d2e5ee88aef670b63d41e0f
+[壳疏漏行] sha=538af0f767000309847a991176e4fb4d2fefcbaf8e3bb1a2e30b5e36379bc8e8
+FINAL VERIFY: {"lines": 4179, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
+
+=== 主账本末三行 ===
+{"body": {"case": "stream_stop", "dynasties": 21, "final_E_D": 0.46, "final_dad": {"cap": 1.873, "g": 1.689}, "gen": 95, "k_trig": 1.2, "max_crowned_g": 1.974, "prev_sha": "33f94263e302ae6d7d99254dc9b192fa156ea05f27ddc0871899ea5b8e427d27", "reason": "gens封顶", "task": 420}, "sha": "5a6125740d28bf349d63f556d9144945fc1f01323fe370700c744549e89f454a"}
+{"body": {"arms": {"1.0": {"arena_rows": 864, "dynasties": 23, "final_E_D": 0.45, "final_dad": {"cap": 1.955, "g": 1.647}, "g_ge_197": [], "g_ge_20": [], "g_peak_dadnow": 1.954, "gens": 96, "max_crowned_g": 1.944, "peak_gen": 41, "reached_E": [0.4, 0.45, 0.46, 0.47, 0.48], "spore": ["random", "history", "random", "random", "random", "history", "random", "history", "history", "random", "random", "random", "random", "history", "random", "history", "random", 
+{"body": {"append_only": true, "by": "本机执行者(v4.20 链核)", "change": "登记接单件首跑 NameError；只修壳、不重跑主流程、不改旧行", "finding": ["stream_v420_接单件.py 首跑 rc=1 NameError: name 'k' is not defined（strong_check 的 key(s,k) 残留形参但调用未传）；错误发生在契约行 + 1964 行两臂 96 代主跑全部入册之后、强校验/变形行生成处", "R2 生效：本轮 tee -a 留档，traceback 完整保留在 stream_v420_run.log；不像 v4.11/v4.13-16/v4.18 那样被 > 覆盖丢失", "修法：key(s) 去掉 k 形参(py_compile OK)；由 stream_v420_book.py 只读续写强校验/等时对照/影子流/四组读数/变形行，不重复 append 任何 case=420 行、不
+
+STREAM_V420_BOOK PASS
