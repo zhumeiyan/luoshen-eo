@@ -1,0 +1,49 @@
+def stream_v44(led, dad, gens=24,
+               dial=(0.40, 0.45, 0.46, 0.47, 0.48, 0.49, 0.50, 0.55, 0.60)):
+    """v4.4 流件：细梯入崖。
+    三流同崖：0.45 全活 400、0.50 全死 4 步，0.05 网格上分化档无落脚点。
+    本轮梯子细化到 0.01，让档位反馈把 dial 打进崖内——中间步数(非4非400)
+    才是分化档，D 场从二元变梯度，选择重新二维。
+    两修照旧：加冕只给活人（v4.3 实证）；档位反馈先于停检查（v4.3 gen6 被截断之修）；
+    停名如实："连旷"=无活者加冕累计 2 次，不是生理连灭。
+    跑到停：g≥2.9 吸收态 / 连旷 2 / gens 封顶；停行必入册，
+    final_E_D 为末次反馈后档位（可能未被下一代消费，如实记）。"""
+    ladder = list(dial)
+    i = ladder.index(0.45)
+    extinct_run = 0
+    stopped = None
+    for gen in range(gens):
+        kids = brood_v37(led, dad, tag=f"s44_g{gen}", seed=4400 + gen)
+        rows = [arena_v38(led, kid, dad, f"s44_g{gen}_{kid['id']}", E_D=ladder[i])
+                for kid in kids]
+        steps = [r[1][1] for r in rows]
+        wins_pareto = [r[0] for r in rows].count(True)
+        wins_living = [(rows[k][1][0], kid) for k, kid in enumerate(kids)
+                       if rows[k][0] and steps[k] == 400]
+        if wins_living:
+            _, win = min(wins_living, key=lambda t: t[0])
+            dad = {"g": win["g"], "cap": win["cap"],
+                  "arena_seed": dad["arena_seed"],
+                  "lineage_seed": win["lineage_seed"]}
+            extinct_run = 0
+        else:
+            extinct_run += 1
+        led.append({"task": 44, "case": "stream_gen", "gen": gen,
+                    "E_D": ladder[i],
+                    "dad_now": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                    "kids_steps": steps, "wins_pareto": wins_pareto,
+                    "wins_living": len(wins_living),
+                    "crown_rule": "alive_only", "lineage": "v4.4 细梯流"})
+        if all(s == 400 for s in steps) and i < len(ladder) - 1:
+            i += 1                                  # 反馈先行，末代生理入账
+        elif all(s < 400 for s in steps) and i > 0:
+            i -= 1
+        if dad["g"] >= 2.9:
+            stopped = "吸收态"; break
+        if extinct_run >= 2:
+            stopped = "连旷"; break
+    led.append({"task": 44, "case": "stream_stop",
+                "reason": stopped or "gens封顶", "gen": gen,
+                "final_dad": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                "final_E_D": ladder[i]})
+    return dad
