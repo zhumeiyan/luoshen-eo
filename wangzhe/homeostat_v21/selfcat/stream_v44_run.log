@@ -1,0 +1,45 @@
+[接单] 主账本起始行数=170 链=True
+[起点] 同 v4.1/2/3 起点={'g': 1.303, 'cap': 1.914, 'arena_seed': 42, 'lineage_seed': 33} ; dial=(0.4, 0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.55, 0.6) (0.01 细梯), i0=1(0.45), gens=24, seed=4400+gen
+
+[stream_v44 主跑] 新增 21 行 (task44=6, arena2_s44=15)
+  gen=0  E_D=0.45 dad=(1.404,2.188) steps=[400, 400, 400]      P=1 L=1
+  gen=1  E_D=0.46 dad=(1.543,2.29) steps=[400, 400, 400]      P=2 L=2
+  gen=2  E_D=0.47 dad=(1.708,2.25) steps=[400, 400, 400]      P=2 L=2
+  gen=3  E_D=0.48 dad=(1.708,2.25) steps=[400, 8, 400]        P=0 L=0
+  gen=4  E_D=0.48 dad=(1.708,2.25) steps=[400, 6, 400]        P=0 L=0
+  STOP reason=连旷 gen=4 final_dad={'cap': 2.25, 'g': 1.708} final_E_D=0.48
+[stream 返回] final_dad={'g': 1.708, 'cap': 2.25, 'arena_seed': 42, 'lineage_seed': 33}
+
+[影子流复算] 逐代轨迹:
+  gen=0  E=0.45 i=1→2 升档   →E'=0.46 steps=[400, 400, 400]      P=1 L=1 dad=(1.404,2.188) stop=None
+  gen=1  E=0.46 i=2→3 升档   →E'=0.47 steps=[400, 400, 400]      P=2 L=2 dad=(1.543,2.29) stop=None
+  gen=2  E=0.47 i=3→4 升档   →E'=0.48 steps=[400, 400, 400]      P=2 L=2 dad=(1.708,2.25) stop=None
+  gen=3  E=0.48 i=4→4 保持   →E'=0.48 steps=[400, 8, 400]        P=0 L=0 dad=(1.708,2.25) stop=None
+  gen=4  E=0.48 i=4→4 保持   →E'=0.48 steps=[400, 6, 400]        P=0 L=0 dad=(1.708,2.25) stop=连旷
+[影子流] 逐代一致=True ; 停行一致=True
+
+[崖内检索] 出现中间步数(非4非400)的代=[{"gen": 3, "E_D": 0.48, "steps": [400, 8, 400]}, {"gen": 4, "E_D": 0.48, "steps": [400, 6, 400]}]
+[D 场步数取值集合] [6, 8, 400]
+[到达档位] [0.45, 0.46, 0.47, 0.48] ; 0.45–0.50 细梯到达=[0.45, 0.46, 0.47, 0.48]
+[Pareto 步数维参与] 出现 kid/dad D_steps 不等的行=2
+   {"case": "arena2_s44_g3_1", "k_steps": 8, "d_steps": 400, "verdict": "子败"}
+   {"case": "arena2_s44_g4_1", "k_steps": 6, "d_steps": 400, "verdict": "子败"}
+  (共 2 条，前 8 条示例)
+
+[两修] 死王当朝代=[] (应空) ; 末代反馈后档 E'=0.48 / 停行 final_E_D=0.48 / 本代消费 E=0.48
+[停名] reason=连旷 ; extinct_run 逐代=[0, 0, 0, 1, 2]
+
+[流代血统] stream_v44_lineage.jsonl 行=5 (隔离账本，非主账本、非 homeostat_genN 生产者)
+
+[档位反馈] [{"gen": 0, "E": 0.45, "rule": "升档", "i": "1→2", "E_after": 0.46}, {"gen": 1, "E": 0.46, "rule": "升档", "i": "2→3", "E_after": 0.47}, {"gen": 2, "E": 0.47, "rule": "升档", "i": "3→4", "E_after": 0.48}, {"gen": 3, "E": 0.48, "rule": "保持", "i": "4→4", "E_after": 0.48}, {"gen": 4, "E": 0.48, "rule": "保持", "i": "4→4", "E_after": 0.48}]
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+[变形行] sha=b918fb36f7e6362b99c2ba7fbf9ccc014ac4e15cbd3f11fa09f90898f5d0c764
+FINAL VERIFY: {"lines": 192, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.48, "case": "stream_gen", "crown_rule": "alive_only", "dad_now": {"cap": 2.25, "g": 1.708}, "gen": 4, "kids_steps": [400, 6, 400], "lineage": "v4.4 细梯流", "prev_sha": "9301b25311b9b874e6527d4e33dcea008e90bb0f4f9693428c73d2f1ba479139", "task": 44, "wins_living": 0, "wins_pareto": 0}, "sha": "d0aba22ebf13b71cf30d0e33ef519e4815ef407a5ce6a3d971b3b77fdc9e8a90"}
+{"body": {"case": "stream_stop", "final_E_D": 0.48, "final_dad": {"cap": 2.25, "g": 1.708}, "gen": 4, "prev_sha": "d0aba22ebf13b71cf30d0e33ef519e4815ef407a5ce6a3d971b3b77fdc9e8a90", "reason": "连旷", "task": 44}, "sha": "a9761085ab8b7165acea330ca591f83fabd4b9914f7a0ebf20f43dc8c6a8e812"}
+{"body": {"arena_s44_rows_n": 15, "by": "本机执行者(v4.4 细梯入崖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；gens=24 是流内代次(不同口径)，不调用 self_catalyze、gen4 不生成，不无限扩生产者", "change": "接入 stream_v44(函数体一字未动)+最小壳；复用 v4.1 的 brood_v37 壳级适配与 arena_v38 绑定；起点取 v4.1/2/3 同一起点；0.01 细梯 gens=24 真跑 + 独立影子流 + 崖内中间步数检索 + Pareto 步数维参与核 + 流代血统隔离账本；不扩代", "cliff": {"distinct_steps": [6, 8, 400], "fine_ladder_reached": [0.45, 0.46, 0.47, 0.48], "mid_step_gens": [{"E_D": 0.48, "gen": 3, "steps": [400, 8, 400]}, {"E_D": 0.48, "gen": 4, "steps": [400, 6, 400]}], "pareto_steps_active_rows": 2, "pareto_steps_active_sample": [{"case": "arena
+
+STREAM_V44_RUN PASS
