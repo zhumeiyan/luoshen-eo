@@ -1,0 +1,27 @@
+[收口] 起始非空行 16470 splitlines 16472 verify {"lines": 16470, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[诊断] [{"line": 2200, "kind": "sha mismatch", "case": null, "task": "变形补充(触发墙流三问落核)", "prev_ok": true}, {"line": 7194, "kind": "prev_sha断", "case": "arena2_s426cmin_bd_g38_4", "sha_recalc_ok": true}, {"line": 7207, "kind": "prev_sha断", "case": "arena2_s426cmin_bd_g39_8", "sha_recalc_ok": true}, {"line": 9733, "kind": "prev_sha断", "case": null, "sha_recalc_ok": true}, {"line": 10016, "kind": "prev_sha断", "case": "arena2_s427_k120_E65_g1350_s9", "sha_recalc_ok": true}, {"line": 15271, "kind": "prev_sha断", "case": "arena2_s429_k120_E605_g1250_s7", "sha_recalc_ok": true}, {"line": 16469, "kind": "sha mismatch", "case": null, "task": "变形补充(吊命解剖细核)", "prev_ok": true}, {"line": 16470, "kind": "sha mismatch", "case": null, "task": "变形补充(吊命解剖细核)", "prev_ok": true}]
+[空行 splitlines 索引] [7208, 10018]
+[R1 违例] 16469 数值键路径 51 个 ; 16470 51 个
+  样例 ['.readings.b_tail_spectrum.tail_d_hist.5', '.readings.b_tail_spectrum.tail_d_hist.6', '.readings.b_tail_spectrum.tail_d_hist.7', '.readings.b_tail_spectrum.tail_d_hist.8', '.readings.b_tail_spectrum.tail_d_hist.9', '.readings.b_tail_spectrum.tail_d_hist.10'] ... ['.readings.e_real_seed_probe.vanish_by_g.1.925', '.readings.e_real_seed_probe.vanish_by_g.1.95', '.readings.e_real_seed_probe.vanish_by_g.1.975', '.readings.e_real_seed_probe.vanish_by_g.2.0']
+  两行路径集合相同: True
+[规范化] 重刻前 sha(原写入对象口径) = 7c1ff5c0491ea846 ; 读回字符串键版 canon sha = 6e2636d80d734b0e ; 两者不同 ⇒ 序列化口径事故而非数据错
+[精确化] 长尾 g 带 [[0.8, 1.1, 13], [1.925, 2.0, 4]] ; profile 11 种、长尾 g 占 10 种 ; 对齐 True
+[精确化] 每 g 格 (长尾数,仍吊命,全消失) 分布 {(5, 4, 1): 15, (1, 0, 1): 1, (2, 1, 1): 1}
+[精确化] 真 rng 探针 {'n_any_still': 61, 'n_all_still': 0, 'n_all_vanish': 17, 'n': 78, 'verdict': '耦合'}
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/hang_v430_chainfix.py", line 174, in <module>
+    s4 = led.append({"task": "变形补充(终核精确化)",
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/homeostat_gen0.py", line 66, in append
+    body = json.dumps(body, ensure_ascii=False, sort_keys=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/yb/runtimes/python/3.12/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/yb/runtimes/python/3.12/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/yb/runtimes/python/3.12/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+TypeError: keys must be str, int, float, bool or None, not tuple
