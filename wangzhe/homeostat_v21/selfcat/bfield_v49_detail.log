@@ -1,0 +1,43 @@
+[细核] 主账本=829 链=True ; 首跑新增=49 (bfield=48)
+
+[1 自纠定位] 变形行 finding 写『谷底…(网格右上角)，与 E_B/g 单调降期望同向』
+  实测谷底 g=1.8 (不是 3.0/右上角) ; g 曲线单调不增=False
+  变形行末条 finding 写『B 场单维地形单调偏好更高 g、无内峰…峰不是 B 场单维谷底』
+  与读数3(非单调)、读数1(谷在 1.8) 直接冲突 → 模板预判未回填实测，须反转
+
+[2 重选机制] 逐 g 记录 reselect 后 g_eff 与末步残差(seed=11,cap=1.8)
+  g=0.8  r=0 g_eff=0.8     after=[]           alive=True B_d=0.1854
+  g=1.0  r=0 g_eff=1.0     after=[]           alive=True B_d=0.1595
+  g=1.2  r=0 g_eff=1.2     after=[]           alive=True B_d=0.1454
+  g=1.4  r=0 g_eff=1.4     after=[]           alive=True B_d=0.1364
+  g=1.6  r=0 g_eff=1.6     after=[]           alive=True B_d=0.1272
+  g=1.8  r=0 g_eff=1.8     after=[]           alive=True B_d=0.1132
+  g=2.0  r=1 g_eff=0.6832  after=[0.6832]     alive=True B_d=0.2024
+  g=2.2  r=1 g_eff=0.621   after=[0.621]      alive=True B_d=0.2221
+  g=2.4  r=1 g_eff=0.4346  after=[0.4346]     alive=True B_d=0.3126
+  g=2.6  r=1 g_eff=0.5488  after=[0.5488]     alive=True B_d=0.2502
+  g=2.8  r=1 g_eff=0.4279  after=[0.4279]     alive=True B_d=0.3173
+  g=3.0  r=1 g_eff=0.4279  after=[0.4279]     alive=True B_d=0.3173
+  触发重选的标称 g=[2.0, 2.2, 2.4, 2.6, 2.8, 3.0] (起点 g≥2.0)
+
+[3 未污染区] g=[0.8, 1.0, 1.2, 1.4, 1.6, 1.8] (共 24 格)
+  cap=1.8 曲线=[(0.8, 0.1854), (1.0, 0.1595), (1.2, 0.1454), (1.4, 0.1352), (1.6, 0.1272), (1.8, 0.1132)] ; 单调不增=True
+  与 E_B/g 偏离=[{"g": 0.8, "b_med": 0.1854, "EB_over_g": 0.1562, "diff": 0.0292}, {"g": 1.0, "b_med": 0.1595, "EB_over_g": 0.125, "diff": 0.0345}, {"g": 1.2, "b_med": 0.1454, "EB_over_g": 0.1042, "diff": 0.0412}, {"g": 1.4, "b_med": 0.1352, "EB_over_g": 0.0893, "diff": 0.0459}, {"g": 1.6, "b_med": 0.1272, "EB_over_g": 0.0781, "diff": 0.0491}, {"g": 1.8, "b_med": 0.1132, "EB_over_g": 0.0694, "diff": 0.0438}]
+  → 未污染区呈 E_B/g 式单调降，谷底应在网格右端；实测全局谷底提前到 g=1.8，是 g≥2.0 被重选折回造成的『地形墙』
+
+[4 谷底↔峰带] 1.6-2.0 带 b_med=[0.1132, 0.1217, 0.1272]
+  谷底 g=1.8 恰落 v4.1..4.8 观测的 g≈1.7-2.0 峰带内
+  → v4.8『峰仍在 → 墙在 Homeostat 的 B 场结构里，更深』得到机制落点：B 场地形在 g≈1.8 有单维谷，g≥2.0 触发超稳定重选把高 g 折回 0.4-0.9，残差回升形成墙；cap 全程不进 B 场(限幅未激活)
+
+[5 其余] 48 格中 3 seed bds 非全同=48 ; 12 个 g 下 4 cap b_med 全同=True
+  重选污染格=24/48 ; 等价自检全等=True ; 影子复算一致=True
+  b_med 与 E_B/g 最大偏离=0.1458 (末步瞬时残差，排序意义)
+  隔离探针 probe_v49_terrain.jsonl 行=18
+
+自纠行 sha= 175286d30ee945d83d20290566867ba2f7f821841e29addd16fdacc8ea0f24c0
+FINAL VERIFY: {"lines": 830, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_B": 0.125, "b_max": 0.3173, "b_med": 0.1678, "b_min": 0.124, "bds": [0.124, 0.1678, 0.3173], "cap": 2.4, "case": "bfield_cell", "g": 3.0, "prev_sha": "85ea4e0cf7d0bd86ce68c8d12f7612b1bd862bbef230d5bb34534802b35788a1", "task": 49}, "sha": "083cc882bd8d1291cbe87c73c80c04c4fb55400636526403d4cec70b22937ac3"}
+{"body": {"by": "本机执行者(v4.9 B场地形接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是测件非流件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 48, "change": "接入 bfield_v49(函数体一字未动)+最小壳；壳补同名 Homeostat 适配类(沿用 v2.1 动力学/E 提为 step 形参/B_d=末步瞬时残差/rng 绑定登记)、等价自检、基础内核独立影子复算、四读数进本变形行；不扩代", "contract_gap": {"actual_local": "homeostat_gen2.Homeostat(H,S0,g,cap,E,seed) + step() 无参 + 无 B_d()", "expected": "片段 Homeostat(g,cap,arena_seed,lineage_seed) + step(E=E_B,field='B') + a.B_d()", "files_untouched": ["homeostat_gen2.py", "
+{"body": {"by": "本机执行者(v4.9 地形细核)", "change": "更正变形行两处模板预判措辞、把地形判反转并给出重选机制落点；复算未污染区/谷底-峰带对应/3seed分布；不重跑片段、不改旧行", "clean_region": {"cells": 24, "curve_cap18": [[0.8, 0.1854], [1.0, 0.1595], [1.2, 0.1454], [1.4, 0.1352], [1.6, 0.1272], [1.8, 0.1132]], "deviation": [{"EB_over_g": 0.1562, "b_med": 0.1854, "diff": 0.0292, "g": 0.8}, {"EB_over_g": 0.125, "b_med": 0.1595, "diff": 0.0345, "g": 1.0}, {"EB_over_g": 0.1042, "b_med": 0.1454, "diff": 0.0412, "g": 1.2}, {"EB_over_g": 0.0893, "b_med": 0.1352, 
