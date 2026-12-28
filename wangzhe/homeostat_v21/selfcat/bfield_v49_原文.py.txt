@@ -1,0 +1,19 @@
+def bfield_v49(led, E_B=0.125, steps=400, seeds=(11, 22, 33)):
+    """v4.9 测件：B 场地形——墙在 B 场结构里，下一步是读地形。
+    网格：g∈[0.8,3.0]×0.2（12 格）× cap∈{1.8,2.0,2.2,2.4}（4 格）× 3 seed。
+    每格记 B_d 的 min/med/max——B_d 是末步瞬时残差（v4.8 自纠），
+    3 seed 出分布，不冒充稳态均值。只测量只入册；四读数进变形行。"""
+    for k in range(12):
+        g = round(0.8 + 0.2 * k, 2)
+        for cap in (1.8, 2.0, 2.2, 2.4):
+            bds = []
+            for s in seeds:
+                a = Homeostat(g=g, cap=cap, arena_seed=42, lineage_seed=s)
+                for _ in range(steps):
+                    a.step(E=E_B, field="B")
+                bds.append(round(a.B_d(), 4))
+            bds.sort()
+            led.append({"task": 49, "case": "bfield_cell", "g": g, "cap": cap,
+                        "E_B": E_B, "bds": bds,
+                        "b_min": bds[0], "b_med": bds[1], "b_max": bds[2]})
+    return True
