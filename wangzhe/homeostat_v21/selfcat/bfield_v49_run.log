@@ -1,0 +1,42 @@
+[接单] 主账本起始行数=780 链=True
+[契约差] 片段 Homeostat(g,cap,arena_seed,lineage_seed)+step(E,field)+B_d()
+         本机 v2.1 内核 (H,S0,g,cap,E,seed)+无参 step()+无 B_d()
+         壳补同名适配：动力学逐行沿用、E 提为形参、B_d=末步瞬时残差
+
+[等价自检] 适配类 vs 基础内核 24 组末值/重选/存活全等=True
+
+[bfield_v49 主跑] 返回=True ; 新增 48 行 (task49=48)
+  g=0.8  cap=1.8  bds=[0.1143, 0.1854, 0.2033]
+  g=0.8  cap=2.0  bds=[0.1143, 0.1854, 0.2033]
+  g=0.8  cap=2.2  bds=[0.1143, 0.1854, 0.2033]
+  g=0.8  cap=2.4  bds=[0.1143, 0.1854, 0.2033]
+  g=1.0  cap=1.8  bds=[0.0807, 0.1595, 0.1693]
+  g=1.0  cap=2.0  bds=[0.0807, 0.1595, 0.1693]
+  ... 共 48 格 (12 g × 4 cap)
+[影子复算] 48 格逐项一致=True
+
+[读数1 谷底] g=1.8 cap=1.8 b_med=0.1132 bds=[0.0113, 0.1132, 0.1478]
+[读数2 cap列] 全 12 个 g 下 4 cap 的 b_med 全同=True
+[读数3 g曲线(cap=1.8)] [(0.8, 0.1854), (1.0, 0.1595), (1.2, 0.1454), (1.4, 0.1352), (1.6, 0.1272), (1.8, 0.1132), (2.0, 0.1217), (2.2, 0.2009), (2.4, 0.1902), (2.6, 0.1904), (2.8, 0.1904), (3.0, 0.1678)] ; 单调不增=False
+[读数4 重选污染] 24/48 格有 reselect/离决
+   g=2.0 cap=1.8 reselects=[1, 1, 0] alives=[True, True, True]
+   g=2.0 cap=2.0 reselects=[1, 1, 0] alives=[True, True, True]
+   g=2.0 cap=2.2 reselects=[1, 1, 0] alives=[True, True, True]
+   g=2.0 cap=2.4 reselects=[1, 1, 0] alives=[True, True, True]
+   g=2.2 cap=1.8 reselects=[1, 1, 1] alives=[True, True, True]
+   g=2.2 cap=2.0 reselects=[1, 1, 1] alives=[True, True, True]
+   g=2.2 cap=2.2 reselects=[1, 1, 1] alives=[True, True, True]
+   g=2.2 cap=2.4 reselects=[1, 1, 1] alives=[True, True, True]
+[峰带 1.6-2.0 b_med] [[1.6, 1.8, 0.1272], [1.6, 2.0, 0.1272], [1.6, 2.2, 0.1272], [1.6, 2.4, 0.1272], [1.8, 1.8, 0.1132], [1.8, 2.0, 0.1132], [1.8, 2.2, 0.1132], [1.8, 2.4, 0.1132], [2.0, 1.8, 0.1217], [2.0, 2.0, 0.1217], [2.0, 2.2, 0.1217], [2.0, 2.4, 0.1217]]
+
+[标度核] b_med 与 E_B/g 期望最大偏离=0.1458 (末步瞬时残差，仅供排序意义)
+
+[变形行] sha=a264b7d0f991d0df856ba330d4652a66de08f2cca49b615a4804381676a08ca2
+FINAL VERIFY: {"lines": 829, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_B": 0.125, "b_max": 0.3173, "b_med": 0.1678, "b_min": 0.124, "bds": [0.124, 0.1678, 0.3173], "cap": 2.2, "case": "bfield_cell", "g": 3.0, "prev_sha": "56f4e7f18f2d46132d2a3887cb58aa728d6ef923987ab98ee7f370a519add4ef", "task": 49}, "sha": "85ea4e0cf7d0bd86ce68c8d12f7612b1bd862bbef230d5bb34534802b35788a1"}
+{"body": {"E_B": 0.125, "b_max": 0.3173, "b_med": 0.1678, "b_min": 0.124, "bds": [0.124, 0.1678, 0.3173], "cap": 2.4, "case": "bfield_cell", "g": 3.0, "prev_sha": "85ea4e0cf7d0bd86ce68c8d12f7612b1bd862bbef230d5bb34534802b35788a1", "task": 49}, "sha": "083cc882bd8d1291cbe87c73c80c04c4fb55400636526403d4cec70b22937ac3"}
+{"body": {"by": "本机执行者(v4.9 B场地形接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是测件非流件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 48, "change": "接入 bfield_v49(函数体一字未动)+最小壳；壳补同名 Homeostat 适配类(沿用 v2.1 动力学/E 提为 step 形参/B_d=末步瞬时残差/rng 绑定登记)、等价自检、基础内核独立影子复算、四读数进本变形行；不扩代", "contract_gap": {"actual_local": "homeostat_gen2.Homeostat(H,S0,g,cap,E,seed) + step() 无参 + 无 B_d()", "expected": "片段 Homeostat(g,cap,arena_seed,lineage_seed) + step(E=E_B,field='B') + a.B_d()", "files_untouched": ["homeostat_gen2.py", "homeostat.py", "bfield_v49_原文.py.txt"], "rng_binding": "Random(arena_seed*1000003 + lineage_seed) ——
+
+BFIELD_V49_RUN PASS
