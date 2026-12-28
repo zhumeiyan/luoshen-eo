@@ -1,0 +1,6 @@
+{"kind": "rule_variant", "mismatch_head": [1, 2, 3, 4, 5, 6, 7, 8], "n_match": 0, "n_mismatch": 2210, "prev_sha_breaks": [], "variant": "fragment_original(sep+prev_prefix)"}
+{"kind": "rule_variant", "mismatch_head": [1, 2, 3, 4, 5, 6, 7, 8], "n_match": 0, "n_mismatch": 2210, "prev_sha_breaks": [], "variant": "A_only_default_sep(sep改默认,留prev前缀)"}
+{"kind": "rule_variant", "mismatch_head": [1, 2, 3, 4, 5, 6, 7, 8], "n_match": 0, "n_mismatch": 2210, "prev_sha_breaks": [], "variant": "B_only_no_prev_prefix(留sep,去prev前缀)"}
+{"kind": "rule_variant", "mismatch_head": [2200], "n_match": 2209, "n_mismatch": 1, "prev_sha_breaks": [], "variant": "chain_rule(默认sep+无prev前缀)"}
+{"differing_keys": ["by", "change", "finding", "prev_sha", "task"], "kind": "recanon_equiv", "nonmeta_diff": [], "orig_line": 2200, "recanon_line": 2202, "same_keys": ["ceiling", "discipline", "events_fork", "finding_rule", "probe_file", "rescue_replay", "scope", "shell_self_correction", "skeleton_vs_path", "three_answers", "v412_contrast"]}
+{"R1_new_rows_clean": true, "R2": {"bytes": 5891, "has_contract_line": true, "has_final_verify": true, "has_pass": true, "log_exists": true, "redirect": "tee -a (append)"}, "kind": "rules_compliance"}
