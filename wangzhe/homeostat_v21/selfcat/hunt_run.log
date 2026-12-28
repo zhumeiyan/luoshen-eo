@@ -1,0 +1,21 @@
+[接单] 起始账本行数=21 链=True
+[接单] 起始末8行 d_measured = [] (上一轮饥饿态)
+[hunt] a g=0.5 cap=2.0 → d_measured=0.2525  E/g=0.2500
+[hunt] b g=0.4 cap=2.0 → d_measured=0.3134  E/g=0.3125
+[hunt] c g=0.3 cap=2.0 → d_measured=0.1389  E/g=0.4167
+
+[自养后] 末8行 d_measured = [0.2525, 0.3134, 0.1389]  账本行数= 24
+[门] gen2_gate = PASS
+[门] PASS → self_catalyze(gen=2) 已扩代
+
+[gen3] {"exists": true, "compile": true, "bloodline": "血统：v3.2 自催化代(g=0.839,cap=2.000)；v3.1 自催化代(g=0.740,cap=2.000)；v3.0 自催化代(g=0.700,cap=0.929)；跑单v2.1 → 第二窍自催化接单件。", "default": "def __init__(self, H=0.0, S0=0.6, g=0.839, cap=2.000, E=0.0, seed=None):", "replace_base": "g=0.839, cap=2.000", "gen2_gate_on_gen3": "AssertionError: 哑凿：基串失配，replace 将静默失败，禁跑"}
+[gen3] 门代专属复验: AssertionError: 哑凿：基串失配，replace 将静默失败，禁跑
+
+FINAL VERIFY: {"lines": 26, "errors": [], "chain_ok": true}
+
+=== 账本末三行 ===
+{"body": {"case": "hunt_c", "d_measured": 0.1389, "d_pred_E/g": 0.4167, "params": {"cap": 2.0, "g": 0.3}, "prev_sha": "04a767ac482516a1f037d7daaa38c286fe4c752a1d544111b431ea08dcb86ec1", "task": 1, "verdict": "自产"}, "sha": "4a617a31e21c959f28f847c52a5a1dfda7dab8bf661654bebbe0d7764f807b6e"}
+{"body": {"gen": 2, "mut": {"cap": 2.0, "g": 0.839}, "prev_sha": "4a617a31e21c959f28f847c52a5a1dfda7dab8bf661654bebbe0d7764f807b6e", "self_catalyze": true, "task": 3}, "sha": "ad28c8c1a9695736a57b12aea95184c5d87e9bfc1038b17e9e317d87458c4468"}
+{"body": {"by": "本机执行者(hunt 自养接单)", "cap_note": "门封顶 gen>=5；本件只到 gen3 且未运行 gen3，不无限扩代(病毒行为)", "change": "接入 hunt 片段(函数体一字未动)+最小壳；真跑自养闭环，片段 gen2_gate 原样引入作复查；gen3 仅 compile 不运行", "finding": "hunt 自产 task=1 行补回滑窗 → 饥饿门从 None 转 PASS → 扩代恢复；且 gen3 的 replace 基串随代自更新，硬编码 gen2 基串的 gen2_gate 对 gen3 源码必哑凿失败——门是代专属的，不是通用门。如实记，不改片段", "gen3": {"bloodline": "血统：v3.2 自催化代(g=0.839,cap=2.000)；v3.1 自催化代(g=0.740,cap=2.000)；v3.0 自催化代(g=0.700,cap=0.929)；跑单v2.1 → 第二窍自催化接单件。", "compile": true, "default": "def __init__(self, H=0.0, S0=0.6, g=0.839, cap=2.000, E=0.0, seed=None):", "exists": true, "gen2_gate_on_gen3": "AssertionError: 哑凿：基串失配，replace 将静默失败，禁跑", "probe_ledger": {"chain_ok": true, "errors": [], "lines": 0}, "replace_base": "g=0.839, cap=2.000"}, "hunt_results": [{"E/g": 0.25, "cap": 2.0, "d": 0.2525, "g": 0.5, "tag": "a"}, {"E/g": 0.3125, "cap": 2.0, "d": 0.3134, "g": 0.4, "tag": "b"}, {"E/g": 0.4167, "cap": 2.0, "d": 0.1389, "g": 0.3, "tag": "c"}], "prev_sha": "ad28c8c1a9695736a57b12aea95184c5d87e9bfc1038b17e9e317d87458c4468", "scope": "变形只发生在本账本行与 gen3 文件；hunt_原文.py.txt、homeostat_gen0/1/2.py、gen2_gate_接单件.py 原样未改", "seed": "random.seed(20261228+42)，hunt 内 Homeostat(seed=42) 固定，可复现", "starvation_to_pass": {"after_d": [0.2525, 0.3134, 0.1389], "before_d": [], "gate": "PASS", "gen3_written": true, "self_catalyze_called": true}, "task": "变形"}, "sha": "6bc19919f03481db19cec295cc22980887ec8f12ba8e71e56343dfe99f769e72"}
+
+HUNT_RUN PASS
