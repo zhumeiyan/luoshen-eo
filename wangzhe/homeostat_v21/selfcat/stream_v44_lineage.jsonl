@@ -1,0 +1,5 @@
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.188, "g": 1.404}, "gen": 0, "lineage": "v4.4 细梯流", "wins_living": 1, "wins_pareto": 1}
+{"E_D": 0.46, "crown_rule": "alive_only", "dad_now": {"cap": 2.29, "g": 1.543}, "gen": 1, "lineage": "v4.4 细梯流", "wins_living": 2, "wins_pareto": 2}
+{"E_D": 0.47, "crown_rule": "alive_only", "dad_now": {"cap": 2.25, "g": 1.708}, "gen": 2, "lineage": "v4.4 细梯流", "wins_living": 2, "wins_pareto": 2}
+{"E_D": 0.48, "crown_rule": "alive_only", "dad_now": {"cap": 2.25, "g": 1.708}, "gen": 3, "lineage": "v4.4 细梯流", "wins_living": 0, "wins_pareto": 0}
+{"E_D": 0.48, "crown_rule": "alive_only", "dad_now": {"cap": 2.25, "g": 1.708}, "gen": 4, "lineage": "v4.4 细梯流", "wins_living": 0, "wins_pareto": 0}
