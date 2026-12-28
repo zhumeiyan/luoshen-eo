@@ -1,0 +1,38 @@
+def stream_v41(led, dad, gens=6, dial=(0.40, 0.45, 0.50)):
+    """v4.1 流件：脉冲变流。一次执行连续 gens 代，红皇后自动升档。
+    每代：brood_v37 抽窝 → arena_v38(E_D=当档) 逐只判 → 幸存者(B_d 最小)为下一代 dad。
+    档位反馈：全窝 D_steps==400 → 升半档；全灭 → 降半档；分化 → 保持。
+    停：winner.g≥2.9（吸收态）或连灭 2 次。血统逐代入账，gen 文件由壳按代写出。"""
+    ladder = list(dial)
+    i = ladder.index(0.40)
+    extinct_run = 0
+    for gen in range(gens):
+        kids = brood_v37(led, dad, tag=f"stream_g{gen}", seed=42 + gen)
+        rows = [arena_v38(led, kid, dad, f"stream_g{gen}_{kid['id']}", E_D=ladder[i])
+                for kid in kids]
+        steps = [r[1][1] for r in rows]            # 各 kid 的 D_steps
+        wins = [(r[1][0], kid) for r, kid in zip(rows, kids) if r[0]]
+        if wins:
+            _, win = min(wins, key=lambda t: t[0])
+            dad = {"g": win["g"], "cap": win["cap"],
+                  "arena_seed": dad["arena_seed"],
+                  "lineage_seed": win["lineage_seed"]}
+            extinct_run = 0
+        else:
+            extinct_run += 1
+        led.append({"task": 41, "case": "stream_gen", "gen": gen,
+                    "E_D": ladder[i], "dad_now": {"g": round(dad["g"], 3),
+                    "cap": round(dad["cap"], 3)},
+                    "kids_steps": steps, "n_survivors": len(wins),
+                    "lineage": "v4.1 红皇后流"})
+        if dad["g"] >= 2.9:
+            led.append({"task": 41, "case": "stream_stop",
+                        "reason": "吸收态", "gen": gen}); break
+        if extinct_run >= 2:
+            led.append({"task": 41, "case": "stream_stop",
+                        "reason": "连灭", "gen": gen}); break
+        if all(s == 400 for s in steps) and i < len(ladder) - 1:
+            i += 1                                  # 没毒死人 → 升档
+        elif not wins and i > 0:
+            i -= 1                                  # 全灭 → 降档
+    return dad
