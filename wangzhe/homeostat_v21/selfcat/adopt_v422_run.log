@@ -1,0 +1,33 @@
+[接单] 主账本起始行数=4186 ; verify={"lines": 4186, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+[裸跑] 本轮不装 builtins.open 适配(v4.21 用壳级适配)；验 v2 器官(1) '每写开关句柄'是否结构性消除 EIO 相撞模式
+
+[契约行] sha=8dcb06e5133ac739e9cf8bb4e1ac85a28e80dea12d4964811393ed2e0ca7a132
+[路径改写] main=/data/workspace/homeostat_v21/selfcat/ledger.jsonl ; scratch=/data/workspace/homeostat_v21/selfcat/v422_selftest.jsonl ; log=/data/workspace/homeostat_v21/selfcat/v422_writer.log
+
+[adopt_v422 主跑] 返回=True ; led.lines(重绑后已冻结)=4187 起始=4187
+[主账本真行数]=4189 ; 片段净新增=2 行
+  新增行 case=adoption task=422 keys=['case', 'old_append', 'prev_sha', 'swapped', 'task']
+  新增行 case=adopt_selftest task=422 keys=['adopted', 'bad_refused', 'case', 'chain_verified', 'gate_ok', 'good_rows_ok', 'main_mismatch', 'normalized_written']
+
+[接种行] {"task": 422, "case": "adoption", "swapped": true, "old_append": "保留可回退", "prev_sha": "8dcb06e5133ac739e9cf8bb4e1ac85a28e80dea12d4964811393ed2e0ca7a132"}
+[自检自报] {"task": 422, "case": "adopt_selftest", "good_rows_ok": true, "bad_refused": true, "normalized_written": true, "chain_verified": true, "tamper_halts": true, "tamper_reported": "chain mismatch at lines [3]", "main_mismatch": [2200], "gate_ok": true, "adopted": true, "prev_sha": "3c80ab03deed8c1c7fa27ba3ed84fb97e785c2636f73ba49738166e48cbf2efb"}
+
+[独立复算] 主账本 4189 行 mismatch=[2200] ; 新增行全绿=True prev 连续=True
+  scratch 6 行 mismatch=[3] 首行 prev_sha='GENESIS' ; 篡改行={'n': 999, 'sha': '7ef047e11cc054c162da6ef24f51963e89f936d8c258d4084da52397863f7161', 'recalc': 'fa8dc538208d9729cfc35d0af8d05fcff02661963d27496a6f17125195e906ca'}
+  日志 10 行 事件={'APPEND': 8, 'NORMALIZE': 1, 'REFUSE': 1} 时间戳不减=True CHAINFAIL=0
+  main 新增 {'case': 'adoption', 'task': 422, 'prev_sha_head': '8dcb06e5133ac739', 'sha_head': '3c80ab03deed8c1c'}
+  main 新增 {'case': 'adopt_selftest', 'task': 422, 'prev_sha_head': '3c80ab03deed8c1c', 'sha_head': '69a3a799520d7914'}
+
+[入册 vs 独立复算] 逐项一致=True ; {"gate_ok": {"book": true, "recheck": true}, "main_mismatch": {"book": [2200], "recheck": [2200]}, "tamper_halts": {"book": true, "recheck": true}, "chain_verified": {"book": true, "recheck": true}, "adopted": {"book": true, "recheck": true}, "bad_refused": {"book": true, "recheck": true}, "normalized_written": {"book": true, "recheck": true}, "good_rows_ok": {"book": true, "recheck": true}}
+
+[变形行] sha=4ec70e0209fd424c520656eb39265211c37f6e071a5b469e67780383c2c95a8f (走接种后新 append 路径)
+FINAL VERIFY: {"lines": 4190, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误是否仅第 2200 行: True
+
+=== 主账本末三行 ===
+{"body": {"task": 422, "case": "adoption", "swapped": true, "old_append": "保留可回退", "prev_sha": "8dcb06e5133ac739e9cf8bb4e1ac85a28e80dea12d4964811393ed2e0ca7a132"}, "sha": "3c80ab03deed8c1c7fa27ba3ed84fb97e785c2636f73ba49738166e48cbf2efb"}
+{"body": {"task": 422, "case": "adopt_selftest", "good_rows_ok": true, "bad_refused": true, "normalized_written": true, "chain_verified": true, "tamper_halts": true, "tamper_reported": "chain mismatch at lines [3]", "main_mismatch": [2200], "gate_ok": true, "adopted": true, "prev_sha": "3c80ab03deed8c1c7fa27ba3ed84fb97e785c2636f73ba49738166e48cbf2efb"}, "sha": "69a3a799520d7914c89d3a5b27ba8182c6a6fead85448e4a0e402147023bd99e"}
+{"body": {"task": "变形", "by": "本机执行者(v4.22 接种接单)", "change": "接入 adopt_v422(函数体一字未动)；契约行(路径改写+接种门+old_append 可回退+R1/R2)先入册；裸跑 v2 接种自检 + 独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "8dcb06e5133ac739e9cf8bb4e1ac85a28e80dea12d4964811393ed2e0ca7a132", "fragment_ok": true, "main": "/data/workspace/homeostat_v21/selfcat/ledger.jsonl", "scratch": "/data/workspace/homeostat_v21/selfcat/v422_selftest.jsonl", "logpath": "/data/workspace/homeostat_v21/selfcat/v422_writer.log", "lines_before": 4187, "lines_after": 4189, "new_rows": 2, "adoption_row": {"task": 422, "case": "adoption", "sw
+
+ADOPT_V422_RUN PASS
