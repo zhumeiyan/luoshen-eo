@@ -1,0 +1,38 @@
+[接单] 主账本起始行数=72 链=True
+[记忆源] probe_v39_sweep_flat.jsonl 行数=420 (v3.11 纯投影派生视图，裸行)
+[当代] kids=[(0, 0.868, 1.896), (1, 0.808, 2.259), (2, 0.967, 2.123)]
+[当代] dad=(g=0.839,cap=2.0)
+
+[主跑 prophecy_v312 E_D=0.40] 预言入册 4 行：
+  who=0   g=0.868 cap=1.896  → steps=10    d=0.6184  alive=False
+  who=1   g=0.808 cap=2.259  → steps=8     d=0.788   alive=False
+  who=2   g=0.967 cap=2.123  → steps=400   d=0.4107  alive=True
+  who=dad g=0.839 cap=2.0    → steps=None  d=None    alive=False
+
+[实测对账] 动力学真跑 vs 预言：
+  who=0   预言=[10, 0.6184]   实测=[10, 0.6184]   steps=True d=True → 兑现
+  who=1   预言=[8, 0.788]     实测=[8, 0.788]     steps=True d=True → 兑现
+  who=2   预言=[400, 0.4107]  实测=[400, 0.4107]  steps=True d=True → 兑现
+  who=dad 预言=[None, None]   实测=[10, 0.6202]   steps=None d=None → 表外：无预言，实测值不判对错
+[成绩单] 兑现=3/3(仅表内计入) 失配=0 表外不计入=1
+
+[对照 E_D=0.35 隔离账本] {"lines": 4, "errors": [], "chain_ok": true} ; 预言行=4
+  who=0   预言=(400,0.4019) 实测=(400,0.4019)
+  who=1   预言=(400,0.4328) 实测=(400,0.4328)
+  who=2   预言=(400,0.359) 实测=(400,0.359)
+  who=dad 预言=(None,None) 实测=(400,0.4163)
+
+[v3.11 预测核销] E_D=0.40 是当代带首个分化档(alive=3,dead=9)；若下轮要步数维真分化，这是查表给出的可证伪档位。本轮遵守『账本是记忆，不重跑』，未跑 arena 验证，不冒充…
+[v3.11 预测核销] E=0.40 当代带查表 alive=3/dead=9；本轮预言 3 kids 中 2 死 1 活，实测逐项兑现=True
+
+[封顶] 本轮不调用 self_catalyze；gen4 不存在 = True
+
+[变形行] sha=9778c0d4b34ad9be940ca76d2f3e51a0aff0cd5700597dbe2b8e66b2a23d03be
+FINAL VERIFY: {"lines": 77, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.4, "cap": 2.123, "case": "prophecy", "g": 0.967, "prev_sha": "daf2b0a78ad0de7068257a4376c4d4cb802741d43dce13a50270e0b76f8d3520", "prophesied_D_d": 0.4107, "prophesied_D_steps": 400, "prophesied_alive": true, "task": 12, "who": 2}, "sha": "080293c39ec61471b330e9009f45a67b3b2913c3ff2b8eaa078d5a370e0800de"}
+{"body": {"E_D": 0.4, "cap": 2.0, "case": "prophecy", "g": 0.839, "prev_sha": "080293c39ec61471b330e9009f45a67b3b2913c3ff2b8eaa078d5a370e0800de", "prophesied_D_d": null, "prophesied_D_steps": null, "prophesied_alive": false, "task": 12, "who": "dad"}, "sha": "1a97e947e523c875cfeb9186c91da185815533ff1717d2408eacbd81c82a55a2"}
+{"body": {"E_D": {"source": "v3.11 查表给出的当代带首个分化档(alive=3,dead=9)，其 prediction_for_next 明确留给下轮作可证伪档位", "v311_prediction": "E_D=0.40 是当代带首个分化档(alive=3,dead=9)；若下轮要步数维真分化，这是查表给出的可证伪档位。本轮遵守『账本是记忆，不重跑』，未跑 arena 验证，不冒充已验", "value": 0.4}, "audit": [{"alive_match": true, "cap": 1.896, "d_match": true, "g": 0.868, "has_table_entry": true, "measured": [10, 0.6184], "prophesied": [10, 0.6184], "steps_match": true, "verdict": "兑现", "who": 0}, {"alive_match": true, "cap": 2.259, "d_match": true, "g": 0.808, "has_table_entry": true, "measured": [8, 0.788], "prophesied": [8, 0.788], "steps_match": true, "ver
+
+PROPHECY_V312_RUN PASS
