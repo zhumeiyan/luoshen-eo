@@ -1,0 +1,5 @@
+{"t": 1798448996.635, "msg": {"event": "APPEND", "sha": "bb15c49ea2e4a549", "ok": true}}
+{"t": 1798448996.669, "msg": {"event": "REFUSE", "bad_keys": [".7"]}}
+{"t": 1798448996.998, "msg": {"event": "APPEND", "sha": "ad52a022396f0ae6", "ok": true}}
+{"t": 1798449044.193, "msg": {"event": "APPEND", "sha": "485ea9bc2e0b9fbc", "ok": true}}
+{"t": 1798449044.55, "msg": {"event": "APPEND", "sha": "f24f1fe15d714f5b", "ok": true}}
