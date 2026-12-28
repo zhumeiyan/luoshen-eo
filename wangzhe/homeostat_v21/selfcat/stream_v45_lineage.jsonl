@@ -1,0 +1,5 @@
+{"E_D": 0.45, "crown_rule": "alive_only", "dad_now": {"cap": 2.152, "g": 1.5}, "gen": 0, "lineage": "v4.5 扩池流", "pool": 9, "wins_living": 6, "wins_pareto": 6}
+{"E_D": 0.46, "crown_rule": "alive_only", "dad_now": {"cap": 1.966, "g": 1.675}, "gen": 1, "lineage": "v4.5 扩池流", "pool": 9, "wins_living": 3, "wins_pareto": 3}
+{"E_D": 0.47, "crown_rule": "alive_only", "dad_now": {"cap": 2.226, "g": 1.939}, "gen": 2, "lineage": "v4.5 扩池流", "pool": 9, "wins_living": 2, "wins_pareto": 2}
+{"E_D": 0.48, "crown_rule": "alive_only", "dad_now": {"cap": 2.226, "g": 1.939}, "gen": 3, "lineage": "v4.5 扩池流", "pool": 9, "wins_living": 0, "wins_pareto": 0}
+{"E_D": 0.48, "crown_rule": "alive_only", "dad_now": {"cap": 2.226, "g": 1.939}, "gen": 4, "lineage": "v4.5 扩池流", "pool": 9, "wins_living": 0, "wins_pareto": 0}
