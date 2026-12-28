@@ -1,0 +1,19 @@
+[续写] 主账本=1658 链=True ; 已入册本轮行=63 (case=416)；变形行缺席=True
+[影子 vs 入册行] 一致=True ; 无投影对照 optima=[] in_band=False ; 投影视图=216 行
+[R1] [(1.8, 0.1132), (1.85, 0.1083), (1.9, 0.1024), (1.95, 0.1077), (2.0, 0.0776)] argmin 2.0
+[R2] [(0.45, 1.975), (0.46, 1.975), (0.47, 1.95), (0.48, 1.95)]
+[R3] optima=[1.8, 1.825, 1.85, 1.925, 1.95, 1.975] in_band=True n_bins=53
+[R4]
+   1.825 {"bin": 1.825, "B_med": 0.0714, "D_med": 0.2606, "n_double_dominators": 0, "double_dominators": [], "n_B_only_better": 10, "n_D_only_better": 4, "B_best": 0.0447, "D_best": 0.2534}
+   1.95 {"bin": 1.95, "B_med": 0.064, "D_med": 0.9224, "n_double_dominators": 0, "double_dominators": [], "n_B_only_better": 1, "n_D_only_better": 20, "B_best": 0.0447, "D_best": 0.2534}
+   1.975 {"bin": 1.975, "B_med": 0.0447, "D_med": 0.923, "n_double_dominators": 0, "double_dominators": [], "n_B_only_better": 0, "n_D_only_better": 20, "B_best": 0.0447, "D_best": 0.2534}
+
+[变形行] sha= 85d37d8dfc52c93559e3655f47da76633db02bc4ab24bd44e767dbf58662eb3d
+FINAL VERIFY: {"lines": 1659, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"B_med": 0.1864, "D_med": 0.8591, "case": "stream_curve", "g_bin": 2.125, "n": 1, "prev_sha": "393a8d94000cc4cbda2ce0d59c1751166e57d2568969e094013917eaded8d5ef", "task": 416}, "sha": "7b15583c199b0283e2dac754d95c2af211a5385bfb2413106a43a5a8c3d1b54d"}
+{"body": {"case": "pareto_optima", "in_band": true, "king_obs": 1.825, "optima": [1.8, 1.825, 1.85, 1.925, 1.95, 1.975], "prev_sha": "7b15583c199b0283e2dac754d95c2af211a5385bfb2413106a43a5a8c3d1b54d", "task": 416}, "sha": "baf3d1bf441de9f7e670a7441b51aedb86c75b42f41cc33ad43d16bf55bbe5c5"}
+{"body": {"by": "本机执行者(v4.16 合图接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是只读合图测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 63, "change": "接入 synth_v416(函数体一字未动)；只读投影壳补 (c) 契约差、无投影对照探针(隔离账本)、壳级影子复算、四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract": {"files_untouched": ["homeostat_gen2.py", "homeostat.py", "homeostat_v22.py", "synth_v416_原文.py.txt", "bfield_v49_接单件.py"], "gap": "片段 (c) 需 task=38/tag；链上为 task=5/case/无tag", "no_projection_control": {"in_band": false, "lines": 10, "optima": [], "path": "probe_v416_noprojection.jsonl"}, "projected_rows": 216, "resolution": "只读投影视图(临时 dict，不落盘不改原行)
+
+SYNTH_V416_BOOK PASS
