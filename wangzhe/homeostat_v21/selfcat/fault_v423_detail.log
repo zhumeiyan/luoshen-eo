@@ -1,0 +1,57 @@
+[细核] 主账本=4195 ; 本轮新增=4 ; finding=10 条
+[边界] 细核新进程新实例 ⇒ append 仍是旧 bound method；本细核行走旧 append，实证类级替换非持久化
+
+[模块逐字] 复原一致=True 类 74 行
+[(1) 注入点] 第2次 'r' open 前改写 body.n=999999 ; msg='写后验链失败，停机' ; CHAINFAIL=1 ; 日志序=['APPEND', 'CHAINFAIL', 'APPEND']
+  ⇒ append 内『写后验链失败即停机』分支实证；与 v4.22 的 verify_chain raise 是两条不同路径
+[(2) 两态分离] 无注入 APPEND=True CHAINFAIL 1→1 不增=True 时间戳不减=True
+[(3) 篡改末态] 3 行 mismatch=[2] n=999999 未修复；sha 断、prev 连续=True
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/fault_v423_detail.py", line 121, in <module>
+    pr = chain(probe)
+         ^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/fault_v423_detail.py", line 35, in chain
+    rr = [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/yb/runtimes/python/3.12/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/yb/runtimes/python/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'probe_v423_swap_scope.jsonl'
+[细核] 主账本=4195 ; 本轮新增=4 ; finding=10 条
+[边界] 细核新进程新实例 ⇒ append 仍是旧 bound method；本细核行走旧 append，实证类级替换非持久化
+
+[模块逐字] 复原一致=True 类 74 行
+[(1) 注入点] 第2次 'r' open 前改写 body.n=999999 ; msg='写后验链失败，停机' ; CHAINFAIL=1 ; 日志序=['APPEND', 'CHAINFAIL', 'APPEND']
+  ⇒ append 内『写后验链失败即停机』分支实证；与 v4.22 的 verify_chain raise 是两条不同路径
+[(2) 两态分离] 无注入 APPEND=True CHAINFAIL 1→1 不增=True 时间戳不减=True
+[(3) 篡改末态] 3 行 mismatch=[2] n=999999 未修复；sha 断、prev 连续=True
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/fault_v423_detail.py", line 132, in <module>
+    os.remove(probe)
+FileNotFoundError: [Errno 2] No such file or directory: 'probe_v423_swap_scope.jsonl'
+[细核] 主账本=4195 ; 本轮新增=4 ; finding=10 条
+[边界] 细核新进程新实例 ⇒ append 仍是旧 bound method；本细核行走旧 append，实证类级替换非持久化
+
+[模块逐字] 复原一致=True 类 74 行
+[(1) 注入点] 第2次 'r' open 前改写 body.n=999999 ; msg='写后验链失败，停机' ; CHAINFAIL=1 ; 日志序=['APPEND', 'CHAINFAIL', 'APPEND']
+  ⇒ append 内『写后验链失败即停机』分支实证；与 v4.22 的 verify_chain raise 是两条不同路径
+[(2) 两态分离] 无注入 APPEND=True CHAINFAIL 1→1 不增=True 时间戳不减=True
+[(3) 篡改末态] 3 行 mismatch=[2] n=999999 未修复；sha 断、prev 连续=True
+[(4) 持久化边界] 细核进程旧 bound method=True ; 旧路遇坏行=TypeError(sort_keys 混合键)：旧路不产生 R1 的 ValueError 拒写
+  主跑探针 1 行 mismatch=[] persist 事件=['APPEND', 'REFUSE', 'APPEND', 'APPEND', 'APPEND'] ⇒ 拒写=硬化路径实证
+[(5) 主链] [2200] ; 新增行全绿=True prev 连续=True R1=True
+[链] {"lines": 4195, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[R2] {'run_log_exists': True, 'traceback_kept': True, 'book_log_pass': True, 'redirect': 'tee -a (append)'}
+  隔离探针 probe_v423_fault.jsonl 行=7
+
+细核行 sha=89947d1abca3d717accd690e62c4ce14e71d33cee9f5630de6301ca97a9d9864 (走旧 append，实证类级替换边界)
+FINAL VERIFY: {"lines": 4196, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
+
+=== 主账本末三行 ===
+{"body": {"task": "变形", "by": "本机执行者(v4.23 停机反事实接单)", "change": "接入 fault_v423(函数体一字未动)；契约行(模块级契约差+路径+类级替换+R1/R2)先入册；真跑注入反事实 + 独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "7e6f96654052a38f19bf28c6b4e83d9413f7c23fa2c26280ccd82431f544435a", "fragment_ok": true, "module": "/data/workspace/homeostat_v21/selfcat/hardened_v2_module.py", "main": "/data/workspace/homeostat_v21/selfcat/ledger.jsonl", "scratch": "/data/workspace/homeostat_v21/selfc
+{"body": {"task": "变形补充(壳疏漏登记)", "by": "本机执行者(v4.23 链核)", "change": "登记接单件首跑 KeyError；只修壳键名、不重跑主流程、不改旧行", "finding": ["fault_v423_接单件.py 首跑 rc=1 KeyError: 'probe_mismatch'，发生在契约行 + 片段真跑(fault_selftest)全部入册之后、独立复算打印处；独立复算返回键为 probe_mism，打印/check 处用 probe_mismatch", "R2 生效：本轮 tee -a 留档，traceback 完整保留在 fault_v423_run.log；不像 v4.11/v4.13-16/v4.18 那样被 > 覆盖丢失", "修法：独立复算返回加 probe_mismatch 别名(py_compile OK)；由 fault_v423_book.py 只读续写独立复算/核对/变形行，不重复 append 任何 case=42
+{"body": {"by": "本机执行者(v4.23 细核)", "chain_errors": ["line2200: sha mismatch"], "change": "复算注入点机理/两态分离/篡改末态/类级替换边界/主链门/模块逐字/R1R2；不重跑片段、不改旧行", "discipline": "本行只据已入册行/交付证据只读复算，未新增 case=423 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + 交付证据只读复算；不重跑片段、不新增 case=423 行；变形行四组读数数据字段正确", "模块级契约差复核：hardened_v2_module.py 的类文本重加 4 空格缩进后与 adopt_v422_原文.py.txt 内嵌类片段逐字一致=True，74 行 ⇒ v2 本体一字不动", "(1) 注入机理钉准：HW2.append 对账本路径有两次 'r' open，①读 prev 末行 sha、②写后验证读 last；FaultInjecto
