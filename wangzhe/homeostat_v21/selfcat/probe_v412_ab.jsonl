@@ -1,0 +1,120 @@
+{"E": 0.125, "cap": 2.0, "diff": true, "g": 2.0, "k1": {"alive": true, "b": 0.1413, "g_final": 0.8489, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1123, "g_final": 1.0611, "r": 1, "steps": 400}, "kind": "positive_control", "seed": 42}
+{"E": 0.125, "cap": 2.0, "diff": true, "g": 2.0, "k1": {"alive": true, "b": 0.1775, "g_final": 0.7685, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1444, "g_final": 0.9606, "r": 1, "steps": 400}, "kind": "positive_control", "seed": 11}
+{"E": 0.125, "cap": 1.8, "diff": true, "g": 2.2, "k1": {"alive": true, "b": 0.1611, "g_final": 0.6527, "r": 2, "steps": 400}, "k125": {"alive": true, "b": 0.2365, "g_final": 0.5186, "r": 1, "steps": 400}, "kind": "positive_control", "seed": 42}
+{"E": 0.125, "cap": 1.8, "diff": true, "g": 2.2, "k1": {"alive": true, "b": 0.1703, "g_final": 0.8048, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.138, "g_final": 1.006, "r": 1, "steps": 400}, "kind": "positive_control", "seed": 11}
+{"E": 0.45, "cap": 2.0, "diff": true, "g": 2.4, "k1": {"alive": false, "b": 0.8384, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.6861, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "positive_control", "seed": 42}
+{"E": 0.45, "cap": 2.0, "diff": true, "g": 2.4, "k1": {"alive": false, "b": 0.6826, "g_final": 0.656, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.5343, "g_final": 0.8937, "r": 3, "steps": 7}, "kind": "positive_control", "seed": 11}
+{"E": 0.48, "cap": 2.0, "diff": true, "g": 3.0, "k1": {"alive": false, "b": 0.8477, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7239, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "positive_control", "seed": 42}
+{"E": 0.48, "cap": 2.0, "diff": true, "g": 3.0, "k1": {"alive": false, "b": 0.7541, "g_final": 0.656, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.5925, "g_final": 0.8199, "r": 3, "steps": 6}, "kind": "positive_control", "seed": 11}
+{"E": 0.47, "cap": 2.138, "g": 1.968, "gen": 2, "j": 0, "k1": {"alive": false, "b": 0.923, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7823, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.193, "g": 1.991, "gen": 2, "j": 1, "k1": {"alive": false, "b": 0.8533, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7123, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.566, "g": 1.949, "gen": 2, "j": 2, "k1": {"alive": false, "b": 0.9214, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.782, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.853, "g": 2.068, "gen": 4, "j": 5, "k1": {"alive": true, "b": 0.1807, "g_final": 0.6725, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1428, "g_final": 0.8406, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.48, "cap": 2.853, "g": 2.068, "gen": 4, "j": 5, "k1": {"alive": false, "b": 0.8742, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7278, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.48, "cap": 2.787, "g": 1.931, "gen": 5, "j": 2, "k1": {"alive": false, "b": 0.9399, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7988, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.905, "g": 2.027, "gen": 5, "j": 5, "k1": {"alive": true, "b": 0.2153, "g_final": 0.5683, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1705, "g_final": 0.7104, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.48, "cap": 2.905, "g": 2.027, "gen": 5, "j": 5, "k1": {"alive": false, "b": 0.8725, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7275, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 1.839, "g": 0.958, "gen": 6, "j": 0, "k1": {"alive": false, "b": 0.6967, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5397, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 0, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.39, "g": 0.888, "gen": 6, "j": 1, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 1, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.611, "g": 0.97, "gen": 6, "j": 2, "k1": {"alive": false, "b": 0.696, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5394, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 2, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 3, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.202, "g": 0.788, "gen": 6, "j": 4, "k1": {"alive": false, "b": 0.504, "g_final": 0.8461, "r": 3, "steps": 5}, "k125": {"alive": false, "b": 0.6689, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 4, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 5, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.118, "g": 0.882, "gen": 6, "j": 6, "k1": {"alive": false, "b": 0.8851, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 6, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.705, "g": 0.97, "gen": 6, "j": 7, "k1": {"alive": false, "b": 0.696, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5394, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 7, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.368, "g": 0.765, "gen": 6, "j": 8, "k1": {"alive": false, "b": 0.5042, "g_final": 0.8461, "r": 3, "steps": 5}, "k125": {"alive": false, "b": 0.6689, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.272, "g": 0.888, "gen": 6, "j": 8, "k1": {"alive": false, "b": 0.8848, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7484, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.287, "g": 0.955, "gen": 7, "j": 3, "k1": {"alive": false, "b": 0.6969, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5397, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.654, "g": 0.851, "gen": 7, "j": 5, "k1": {"alive": false, "b": 0.8866, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7487, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.148, "g": 2.004, "gen": 10, "j": 5, "k1": {"alive": true, "b": 0.1577, "g_final": 0.7649, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1248, "g_final": 0.9561, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.148, "g": 2.004, "gen": 10, "j": 5, "k1": {"alive": false, "b": 0.8538, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7124, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.64, "g": 2.021, "gen": 10, "j": 6, "k1": {"alive": true, "b": 0.2153, "g_final": 0.5683, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1705, "g_final": 0.7104, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.64, "g": 2.021, "gen": 10, "j": 6, "k1": {"alive": false, "b": 0.8545, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7125, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.615, "g": 2.031, "gen": 11, "j": 1, "k1": {"alive": true, "b": 0.1613, "g_final": 0.7491, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1276, "g_final": 0.9363, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.615, "g": 2.031, "gen": 11, "j": 1, "k1": {"alive": false, "b": 0.8549, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7126, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.599, "g": 1.993, "gen": 11, "j": 7, "k1": {"alive": false, "b": 0.8534, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7123, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.02, "g": 2.007, "gen": 12, "j": 1, "k1": {"alive": true, "b": 0.1577, "g_final": 0.7649, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1248, "g_final": 0.9561, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.02, "g": 2.007, "gen": 12, "j": 1, "k1": {"alive": false, "b": 0.8539, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7124, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.434, "g": 1.961, "gen": 12, "j": 6, "k1": {"alive": false, "b": 0.9224, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7822, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.48, "cap": 1.992, "g": 1.983, "gen": 14, "j": 0, "k1": {"alive": false, "b": 0.8707, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7272, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.46, "g": 2.007, "gen": 15, "j": 0, "k1": {"alive": true, "b": 0.1577, "g_final": 0.7649, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1248, "g_final": 0.9561, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.48, "cap": 2.46, "g": 2.007, "gen": 15, "j": 0, "k1": {"alive": false, "b": 0.8717, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7274, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.196, "g": 1.999, "gen": 15, "j": 2, "k1": {"alive": true, "b": 0.1858, "g_final": 0.6548, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1469, "g_final": 0.8185, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.48, "cap": 2.196, "g": 1.999, "gen": 15, "j": 2, "k1": {"alive": false, "b": 0.8714, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7273, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.427, "g": 2.026, "gen": 16, "j": 3, "k1": {"alive": true, "b": 0.2153, "g_final": 0.5683, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1705, "g_final": 0.7104, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.427, "g": 2.026, "gen": 16, "j": 3, "k1": {"alive": false, "b": 0.8192, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.6827, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.466, "g": 2.037, "gen": 16, "j": 4, "k1": {"alive": true, "b": 0.1613, "g_final": 0.7491, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1276, "g_final": 0.9363, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 2.466, "g": 2.037, "gen": 16, "j": 4, "k1": {"alive": false, "b": 0.8196, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.6828, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 3.0, "g": 2.029, "gen": 17, "j": 8, "k1": {"alive": true, "b": 0.2153, "g_final": 0.5683, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1705, "g_final": 0.7104, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 3.0, "g": 2.029, "gen": 17, "j": 8, "k1": {"alive": false, "b": 0.8193, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.6827, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 1.657, "g": 0.973, "gen": 18, "j": 0, "k1": {"alive": false, "b": 0.6958, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5394, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 0, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 1, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 2, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 2.13, "g": 0.788, "gen": 18, "j": 3, "k1": {"alive": false, "b": 0.504, "g_final": 0.8461, "r": 3, "steps": 5}, "k125": {"alive": false, "b": 0.6689, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 3, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 4, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 5, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 1.71, "g": 0.93, "gen": 18, "j": 6, "k1": {"alive": false, "b": 0.883, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.748, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 6, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 1.79, "g": 0.792, "gen": 18, "j": 7, "k1": {"alive": false, "b": 0.8212, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.6831, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 7, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 1.933, "g": 0.965, "gen": 18, "j": 8, "k1": {"alive": false, "b": 0.6963, "g_final": 0.6527, "r": 3, "steps": 10}, "k125": {"alive": false, "b": 0.5395, "g_final": 0.8158, "r": 3, "steps": 10}, "kind": "instance_diff", "who": "dad"}
+{"E": 0.45, "cap": 1.832, "g": 0.923, "gen": 19, "j": 7, "k1": {"alive": false, "b": 0.8833, "g_final": 0.4149, "r": 3, "steps": 8}, "k125": {"alive": false, "b": 0.7481, "g_final": 0.5186, "r": 3, "steps": 8}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 1.819, "g": 2.125, "gen": 22, "j": 0, "k1": {"alive": true, "b": 0.1864, "g_final": 0.6527, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1473, "g_final": 0.8158, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 1.819, "g": 2.125, "gen": 22, "j": 0, "k1": {"alive": false, "b": 0.8591, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7133, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 1.902, "g": 2.083, "gen": 22, "j": 1, "k1": {"alive": true, "b": 0.1807, "g_final": 0.6725, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1428, "g_final": 0.8406, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 1.902, "g": 2.083, "gen": 22, "j": 1, "k1": {"alive": false, "b": 0.8571, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.713, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 1.948, "g": 2.094, "gen": 22, "j": 8, "k1": {"alive": true, "b": 0.1864, "g_final": 0.6527, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1473, "g_final": 0.8158, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 1.948, "g": 2.094, "gen": 22, "j": 8, "k1": {"alive": false, "b": 0.8576, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7131, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.125, "cap": 2.353, "g": 2.016, "gen": 23, "j": 8, "k1": {"alive": true, "b": 0.1727, "g_final": 0.7019, "r": 1, "steps": 400}, "k125": {"alive": true, "b": 0.1365, "g_final": 0.8773, "r": 1, "steps": 400}, "kind": "instance_diff", "who": "kid"}
+{"E": 0.47, "cap": 2.353, "g": 2.016, "gen": 23, "j": 8, "k1": {"alive": false, "b": 0.8543, "g_final": 0.4435, "r": 3, "steps": 6}, "k125": {"alive": false, "b": 0.7125, "g_final": 0.5543, "r": 3, "steps": 6}, "kind": "instance_diff", "who": "kid"}
+{"diff_fields": ["kid.D_d"], "key": [2, 0], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [2, 1], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [2, 2], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [4, 5], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [5, 2], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [5, 5], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d", "dad.D_d"], "key": [6, 0], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d", "dad.D_d"], "key": [6, 1], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d", "dad.D_d"], "key": [6, 2], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["dad.D_d"], "key": [6, 3], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_steps", "kid.D_d", "dad.D_d"], "key": [6, 4], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["dad.D_d"], "key": [6, 5], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d", "dad.D_d"], "key": [6, 6], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d", "dad.D_d"], "key": [6, 7], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_steps", "kid.D_d", "dad.D_d"], "key": [6, 8], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [7, 3], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [7, 5], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [10, 5], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [10, 6], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [11, 1], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [11, 7], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [12, 1], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [12, 6], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [14, 0], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [15, 0], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [15, 2], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [16, 3], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [16, 4], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [17, 8], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d", "dad.D_d"], "key": [18, 0], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["dad.D_d"], "key": [18, 1], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["dad.D_d"], "key": [18, 2], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_steps", "kid.D_d", "dad.D_d"], "key": [18, 3], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["dad.D_d"], "key": [18, 4], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["dad.D_d"], "key": [18, 5], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d", "dad.D_d"], "key": [18, 6], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d", "dad.D_d"], "key": [18, 7], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["dad.D_d"], "key": [18, 8], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.D_d"], "key": [19, 7], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [22, 0], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [22, 1], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [22, 8], "kind": "arena_pair_diff", "verdict_equal": true}
+{"diff_fields": ["kid.B_d", "kid.D_d"], "key": [23, 8], "kind": "arena_pair_diff", "verdict_equal": true}
