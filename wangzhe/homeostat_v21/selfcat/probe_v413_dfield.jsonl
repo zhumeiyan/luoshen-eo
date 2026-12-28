@@ -1,0 +1,42 @@
+{"E_D": 0.4, "alive_by_g": {"1.0": 400, "1.2": 400, "1.4": 400, "1.6": 400, "1.8": 400}, "alive_window": [1.0, 1.8], "dead_by_g": {"0.8": 7, "2.0": 98, "2.2": 9, "2.4": 6, "2.6": 6, "2.8": 6, "3.0": 6}, "dead_high": [2.0, 2.2, 2.4, 2.6, 2.8, 3.0], "dead_low": [0.8], "kind": "survival_window", "n_alive_cells": 5}
+{"E_D": 0.45, "alive_by_g": {"1.0": 400, "1.2": 400, "1.4": 400, "1.6": 400, "1.8": 400}, "alive_window": [1.0, 1.8], "dead_by_g": {"0.8": 6, "2.0": 13, "2.2": 6, "2.4": 6, "2.6": 6, "2.8": 6, "3.0": 6}, "dead_high": [2.0, 2.2, 2.4, 2.6, 2.8, 3.0], "dead_low": [0.8], "kind": "survival_window", "n_alive_cells": 5}
+{"E_D": 0.48, "alive_by_g": {"1.2": 400, "1.4": 400, "1.6": 400, "1.8": 400}, "alive_window": [1.2, 1.8], "dead_by_g": {"0.8": 5, "1.0": 7, "2.0": 6, "2.2": 6, "2.4": 6, "2.6": 6, "2.8": 6, "3.0": 6}, "dead_high": [2.0, 2.2, 2.4, 2.6, 2.8, 3.0], "dead_low": [0.8, 1.0], "kind": "survival_window", "n_alive_cells": 4}
+{"E_D": 0.5, "alive_by_g": {"1.2": 400, "1.4": 400, "1.6": 400, "1.8": 400}, "alive_window": [1.2, 1.8], "dead_by_g": {"0.8": 5, "1.0": 7, "2.0": 6, "2.2": 6, "2.4": 6, "2.6": 6, "2.8": 6, "3.0": 6}, "dead_high": [2.0, 2.2, 2.4, 2.6, 2.8, 3.0], "dead_low": [0.8, 1.0], "kind": "survival_window", "n_alive_cells": 4}
+{"E_D": 0.55, "alive_by_g": {}, "alive_window": null, "dead_by_g": {"0.8": 4, "1.0": 4, "1.2": 4, "1.4": 4, "1.6": 4, "1.8": 4, "2.0": 4, "2.2": 4, "2.4": 4, "2.6": 4, "2.8": 4, "3.0": 4}, "dead_high": [], "dead_low": [0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0], "kind": "survival_window", "n_alive_cells": 0}
+{"E_D": 0.6, "alive_by_g": {}, "alive_window": null, "dead_by_g": {"0.8": 4, "1.0": 4, "1.2": 4, "1.4": 4, "1.6": 4, "1.8": 4, "2.0": 4, "2.2": 4, "2.4": 4, "2.6": 4, "2.8": 4, "3.0": 4}, "dead_high": [], "dead_low": [0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0], "kind": "survival_window", "n_alive_cells": 0}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.4, "g": 0.8, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.48, "g": 0.8, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 0.8, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.4, "g": 0.8, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.48, "g": 0.8, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 0.8, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.4, "g": 0.8, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.48, "g": 0.8, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 0.8, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [0, 0, 0], "D_r_max": 0, "E_D": 0.4, "g": 1.2, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [0, 0, 3], "D_r_max": 3, "E_D": 0.48, "g": 1.2, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 1.2, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [0, 0, 0], "D_r_max": 0, "E_D": 0.4, "g": 1.2, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [0, 0, 3], "D_r_max": 3, "E_D": 0.48, "g": 1.2, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 1.2, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [0, 0, 0], "D_r_max": 0, "E_D": 0.4, "g": 1.2, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [0, 0, 3], "D_r_max": 3, "E_D": 0.48, "g": 1.2, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 1.2, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [0, 0, 0], "D_r_max": 0, "E_D": 0.4, "g": 1.8, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [0, 0, 3], "D_r_max": 3, "E_D": 0.48, "g": 1.8, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 1.8, "kind": "field_dependence", "seed": 11}
+{"B_r": 0, "D_r_counts": [0, 0, 0], "D_r_max": 0, "E_D": 0.4, "g": 1.8, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [0, 0, 3], "D_r_max": 3, "E_D": 0.48, "g": 1.8, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 1.8, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [0, 0, 0], "D_r_max": 0, "E_D": 0.4, "g": 1.8, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [0, 0, 3], "D_r_max": 3, "E_D": 0.48, "g": 1.8, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 1.8, "kind": "field_dependence", "seed": 33}
+{"B_r": 1, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.4, "g": 2.0, "kind": "field_dependence", "seed": 11}
+{"B_r": 1, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.48, "g": 2.0, "kind": "field_dependence", "seed": 11}
+{"B_r": 1, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 2.0, "kind": "field_dependence", "seed": 11}
+{"B_r": 1, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.4, "g": 2.0, "kind": "field_dependence", "seed": 22}
+{"B_r": 1, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.48, "g": 2.0, "kind": "field_dependence", "seed": 22}
+{"B_r": 1, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 2.0, "kind": "field_dependence", "seed": 22}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.4, "g": 2.0, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.48, "g": 2.0, "kind": "field_dependence", "seed": 33}
+{"B_r": 0, "D_r_counts": [3, 3, 3], "D_r_max": 3, "E_D": 0.55, "g": 2.0, "kind": "field_dependence", "seed": 33}
