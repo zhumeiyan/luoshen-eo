@@ -1,0 +1,39 @@
+def map_v427(led, dad, k_trig, E_D=(0.65, 0.70, 0.75, 0.80), gs=None, seeds=12):
+    """v4.27 地图件：触发机器的真天花板——表盘之上的世界（本臂 k_trig 由壳绑定）。
+    v4.25：0.55/0.60 对 k1.2 几乎全谱开窗（0.55 [1.0,1.975]、0.60 [1.1,1.925]）；
+    v4.26：min_g 王冠殖民 0.55/0.60（0.60 守 17 代）——但表盘到 0.60 为止，
+    之上从没测过。触发解耦有没有极限？机制预期：场压过墙之日即闭窗之时——
+    折回深度随 E_D 涨，S 终将击穿抬高的阈值 0.5*k_trig。
+    本轮：E_D ∈ {0.65,0.70,0.75,0.80} × g 细格 0.80~2.00 步 0.025（49 格全谱）
+    × 12 seed × k1.2；另 k1.0 对照档 0.65（基础机器应仍闭）——
+    (a) 各档窗与右岸、左缘——闭窗从哪档开始、两缘怎么合拢；
+    (b) 触发解耦的极限：哪档全闭（若全闭看死步谱，对照 v4.25 的 [4]）；
+    (c) k1.0 对照：0.65 仍全 4 步离决（闭锁归因再钉一遍）；
+    (d) 天花板判定：找到 k1.2 的闭窗档 ⇒ 入册为触发机器的真天花板；
+        若 0.80 仍开 ⇒ 表盘之上还有世界，流件随后扩表盘。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    out = {}
+    for E in E_D:
+        rows = {}
+        for g in gs:
+            ds = []
+            for s in range(seeds):
+                kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+                r = arena_v38(led, kid, dad,
+                              f"s427_k{int(k_trig*100)}_E{int(E*100)}_g{int(g*1000)}_s{s}",
+                              E_D=E)
+                ds.append(r[1][1])
+            ds.sort()
+            rows[g] = ds[len(ds) // 2]
+        alive = [g for g in gs if rows[g] == 400]
+        out[f"E{E}"] = {
+            "window": [min(alive), max(alive)] if alive else "空（全离决）",
+            "width": round(max(alive) - min(alive), 3) if alive else 0,
+            "death_steps_distinct": sorted(set(rows.values())),
+            "grid": {f"{g:.3f}": rows[g] for g in gs},
+        }
+    led.append({"task": 427, "case": "beyond_dial_map", "k_trig": k_trig,
+                "map": out, "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
