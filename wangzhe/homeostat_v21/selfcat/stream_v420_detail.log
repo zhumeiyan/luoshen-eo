@@ -1,0 +1,30 @@
+[细核] 主账本=4179 ; 本轮新增=1966 ; finding=9 条
+[(b) k=1.0] 24代峰=1.825 96代峰=1.954 Δ=0.129 @gen41 ; max_crowned_g=1.944 口径差=0.01 ; 首次≥1.825=gen21 首次≥1.97=genNone ; ≥1.97 共 0 代=[]
+[(b) k=1.2] 24代峰=1.969 96代峰=1.974 Δ=0.005 @gen44 ; max_crowned_g=1.974 口径差=0.0 ; 首次≥1.825=gen2 首次≥1.97=gen35 ; ≥1.97 共 11 代=[35, 36, 37, 38, 39, 40, 44, 45, 46, 72, 73]
+  ⇒ 1.825 是 24 代样本(k1.0 96代峰 1.954 / 加冕峰 1.944，+0.129/+0.119)；1.97 接近渐近线(k1.2 96代峰 1.974，较 1.969 仅 +0.005，且 ≥1.97 加冕代 11、g>=2.0 加冕代 0)
+
+[2 口径差归因 k=1.0] 峰 1.954 出现代=[41, 42]
+  gen41 dad={'cap': 2.003, 'g': 1.954} wins_living=0 最近更替=gen40 新王={'cap': 2.003, 'g': 1.954} 孢子新王=True
+  gen42 dad={'cap': 2.003, 'g': 1.954} wins_living=0 最近更替=gen40 新王={'cap': 2.003, 'g': 1.954} 孢子新王=True
+  ⇒ max_crowned_g=1.944 < dad_now 峰 1.954，差额来自 gen40 random 孢子新王(g=1.954)；片段 max_g 只在 wins_living 加冕分支更新，孢子新王不计入，口径自洽
+
+[3 (c) 收窄机制] 节点差=[0.144, 0.02, 0.02, 0.02]；k1.0 在 gen40 由 random 孢子抽到 g=1.954，把累计峰从 1.825 抬到 1.954，k1.2 在 gen44 加冕到 1.974 ⇒ 差从 0.144 收窄到 0.02 并持平
+  ⇒ 收窄主要由孢子库随机带(g∈[0.8,2.0])贡献，不是 k1.0 臂加冕红皇后追上；k1.0 最高加冕 g=1.944，仍高于 1.825
+[(d) k=1.0] 到达档分布=[(0.4, 3), (0.45, 45), (0.46, 17), (0.47, 23), (0.48, 8)] ; ≥0.49 代=[] ; ==0.40 代=[44, 45, 46] ; max dad_now.g=1.954 吸收态(≥2.9)=False ; spore=[['history', 7], ['random', 15]]
+[(d) k=1.2] 到达档分布=[(0.45, 36), (0.46, 16), (0.47, 15), (0.48, 22), (0.49, 3), (0.5, 4)] ; ≥0.49 代=[53, 54, 55, 56, 57, 62, 63] ; ==0.40 代=[] ; max dad_now.g=1.974 吸收态(≥2.9)=False ; spore=[['history', 6], ['random', 14]]
+  ⇒ k1.2 爬到 0.49/0.50（7 代）、k1.0 反降到 0.40（3 代）；吸收态两臂均未触发，只验到未达，不冒充已验触发行为
+
+[5 R1] 本轮 1966 新行递归非字符串键={} 全合规=True
+[5 R2] {'run_log_exists': True, 'run_log_bytes': 1940, 'run_has_traceback': True, 'run_has_main_output': True, 'book_log_exists': True, 'book_has_pass': True, 'redirect': 'tee -a (append)'}
+[6 链] verify={"lines": 4179, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[7 纪律] 契约行先入册、片段函数体一字未动、(a) 强校验两臂全 True、96 代影子流全 True、finding 在读数后生成、append-only 不回改 line2200；接单件首跑 NameError 已由 R2 留档并续写修复，细核 rc=0 无新增疏漏
+  隔离探针 probe_v420_long.jsonl 行=7
+
+细核行 sha=9cd335bf6858062324d78192644f9dc42addb9ce0ab67b1c232f95359bcc0029
+FINAL VERIFY: {"lines": 4180, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
+
+=== 主账本末三行 ===
+{"body": {"arms": {"1.0": {"arena_rows": 864, "dynasties": 23, "final_E_D": 0.45, "final_dad": {"cap": 1.955, "g": 1.647}, "g_ge_197": [], "g_ge_20": [], "g_peak_dadnow": 1.954, "gens": 96, "max_crowned_g": 1.944, "peak_gen": 41, "reached_E": [0.4, 0.45, 0.46, 0.47, 0.48], "spore": ["random", "history", "random", "random", "random", "history", "random", "history", "history", "random", "random", "random", "random", "history", "random", "history", "random", 
+{"body": {"append_only": true, "by": "本机执行者(v4.20 链核)", "change": "登记接单件首跑 NameError；只修壳、不重跑主流程、不改旧行", "finding": ["stream_v420_接单件.py 首跑 rc=1 NameError: name 'k' is not defined（strong_check 的 key(s,k) 残留形参但调用未传）；错误发生在契约行 + 1964 行两臂 96 代主跑全部入册之后、强校验/变形行生成处", "R2 生效：本轮 tee -a 留档，traceback 完整保留在 stream_v420_run.log；不像 v4.11/v4.13-16/v4.18 那样被 > 覆盖丢失", "修法：key(s) 去掉 k 形参(py_compile OK)；由 stream_v420_book.py 只读续写强校验/等时对照/影子流/四组读数/变形行，不重复 append 任何 case=420 行、不
+{"body": {"asymptote": {"1.0": {"crowned_vs_dadnow_gap": 0.01, "delta": 0.129, "first_ge_1825": 21, "first_ge_1970": null, "gens_ge_197": [], "max_crowned_g": 1.944, "n_ge_197": 0, "p24": 1.825, "p96": 1.954, "peak_gen": 41}, "1.2": {"crowned_vs_dadnow_gap": 0.0, "delta": 0.005, "first_ge_1825": 2, "first_ge_1970": 35, "gens_ge_197": [35, 36, 37, 38, 39, 40, 44, 45, 46, 72, 73], "max_crowned_g": 1.974, "n_ge_197": 11, "p24": 1.969, "p96": 1.974, "peak_gen"
