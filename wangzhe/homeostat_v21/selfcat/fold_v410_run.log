@@ -1,0 +1,54 @@
+[接单] 主账本起始行数=830 链=True
+[契约] 复用 v4.9 壳级 Homeostat 适配类(无新增契约差)；基础内核 homeostat_gen2.py 一字未动
+[纪律] 片段明令 finding 禁预填 → 变形行 finding 在四读数之后由实测生成
+
+[fold_v410 主跑] 返回=True ; 新增 27 行 (task410=27 ; 9 g × 3 seed)
+  g0=1.8   seed=11  fold_step=None  g_final=1.8      b_final=0.1132
+  g0=1.8   seed=22  fold_step=None  g_final=1.8      b_final=0.0113
+  g0=1.8   seed=33  fold_step=None  g_final=1.8      b_final=0.1478
+  g0=1.85  seed=11  fold_step=None  g_final=1.85     b_final=0.1083
+  g0=1.85  seed=22  fold_step=None  g_final=1.85     b_final=0.0159
+  g0=1.85  seed=33  fold_step=None  g_final=1.85     b_final=0.1548
+  g0=1.9   seed=11  fold_step=None  g_final=1.9      b_final=0.1024
+  g0=1.9   seed=22  fold_step=None  g_final=1.9      b_final=0.0105
+  g0=1.9   seed=33  fold_step=None  g_final=1.9      b_final=0.162
+  g0=1.95  seed=11  fold_step=None  g_final=1.95     b_final=0.1077
+  g0=1.95  seed=22  fold_step=None  g_final=1.95     b_final=0.0397
+  g0=1.95  seed=33  fold_step=None  g_final=1.95     b_final=0.1593
+  g0=2.0   seed=11  fold_step=353   g_final=0.6832   b_final=0.2024
+  g0=2.0   seed=22  fold_step=298   g_final=0.8249   b_final=0.1217
+  g0=2.0   seed=33  fold_step=None  g_final=2.0      b_final=0.0776
+  g0=2.05  seed=11  fold_step=56    g_final=0.4009   b_final=0.3375
+  g0=2.05  seed=22  fold_step=31    g_final=0.8954   b_final=0.1127
+  g0=2.05  seed=33  fold_step=48    g_final=0.6416   b_final=0.2108
+  g0=2.1   seed=11  fold_step=20    g_final=0.811    b_final=0.1705
+  g0=2.1   seed=22  fold_step=21    g_final=0.6745   b_final=0.15
+  g0=2.1   seed=33  fold_step=20    g_final=0.8729   b_final=0.1471
+  g0=2.15  seed=11  fold_step=10    g_final=0.7818   b_final=0.177
+  g0=2.15  seed=22  fold_step=19    g_final=0.6627   b_final=0.1529
+  g0=2.15  seed=33  fold_step=14    g_final=0.8331   b_final=0.1559
+  g0=2.2   seed=11  fold_step=8     g_final=0.621    b_final=0.2221
+  g0=2.2   seed=22  fold_step=19    g_final=0.6627   b_final=0.1529
+  g0=2.2   seed=33  fold_step=10    g_final=0.6701   b_final=0.2009
+
+[影子复算] 27 格逐项一致=True
+
+[R1 折叠阈值] 按 seed 首个折叠 g0=[2.0, 2.0, 2.05] ; 共识(保守)=2.05 ; 网格精度 0.05
+  seed=11 first_fold=2.0 clean_upto=1.95 folded=[2.0, 2.05, 2.1, 2.15, 2.2]
+  seed=22 first_fold=2.0 clean_upto=1.95 folded=[2.0, 2.05, 2.1, 2.15, 2.2]
+  seed=33 first_fold=2.05 clean_upto=2.0 folded=[2.05, 2.1, 2.15, 2.2]
+[R2 折叠时刻] 触发格=14 ; min/med/max=8/20.0/353
+  按 g0: {"2.0": [353, 298], "2.05": [56, 31, 48], "2.1": [20, 21, 20], "2.15": [10, 19, 14], "2.2": [8, 19, 10]}
+[R3 折叠落点] g_final 范围=[0.4009,0.8954] 全落[0.4,0.9]=True ; 未触发格 g_final==g0=True
+[R4 墙陡度] [{"seed": 11, "clean_g0": 1.95, "fold_g0": 2.0, "b_clean": 0.1077, "b_fold": 0.2024, "delta": 0.0947}, {"seed": 22, "clean_g0": 1.95, "fold_g0": 2.0, "b_clean": 0.0397, "b_fold": 0.1217, "delta": 0.082}, {"seed": 33, "clean_g0": 2.0, "fold_g0": 2.05, "b_clean": 0.0776, "b_fold": 0.2108, "delta": 0.1332}]
+[事件对齐] fold_step == events[0][1]-1 全成立=True (14 项)
+
+[变形行] sha=d76715f77f6b44475365af29267128fb2dc05c7dd31074f347cc7d10b77d64fd
+FINAL VERIFY: {"lines": 858, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"E_B": 0.125, "b_final": 0.1529, "case": "fold_cell", "fold_step": 19, "g0": 2.2, "g_final": 0.6627, "prev_sha": "d3d9273843edd328c3d37aeef5c4ea2e19935fb5069227490ff21a44be6fe442", "seed": 22, "task": 410}, "sha": "906af6dd022735dfadad9920c6fc4f927ee59e2596f686cccf31dd58362099bc"}
+{"body": {"E_B": 0.125, "b_final": 0.2009, "case": "fold_cell", "fold_step": 10, "g0": 2.2, "g_final": 0.6701, "prev_sha": "906af6dd022735dfadad9920c6fc4f927ee59e2596f686cccf31dd58362099bc", "seed": 33, "task": 410}, "sha": "3516b5250d034b7cb16e2a5540f07f77c761426c5fd9ebad4b36910f678d10da"}
+{"body": {"by": "本机执行者(v4.10 折叠边缘接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是测件非流件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 27, "change": "接入 fold_v410(函数体一字未动)；复用 v4.9 壳级 Homeostat 适配类(无新增契约差)、基础内核独立影子复算、四读数进本变形行；finding 在四读数后由实测生成(禁预填)；不扩代", "contract": {"files_untouched": ["homeostat_gen2.py", "homeostat.py", "fold_v410_原文.py.txt", "bfield_v49_接单件.py"], "new_gap": false, "reuse": "bfield_v49_接单件.Homeostat"}, "finding": ["折叠边缘真跑 27 格(9 g × 3 seed, cap=2.0, E_B=0.125)，主账本新增 27 行；基础内核独立影子复算逐项一致=True；复用 v4.9 适配类、无新增契约差", "R1 阈值：按 seed 首个折叠 g0=[2.0, 2.0, 2.05]，保守共识=2.05(0.05 精度)；v4.9 粗网格声称 g>=
+
+FOLD_V410_RUN PASS
