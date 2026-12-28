@@ -1,0 +1,43 @@
+def brood(dad, seed_bank=(11, 22, 33)):
+    """第5窍件1：一窝候选。同父变异，参数各不同。"""
+    return [{"id": i, "seed": sd,
+             "g": round(uniform(0.4, 0.9), 3),
+             "cap": round(uniform(0.6, 1.4), 3)} for i, sd in enumerate(seed_bank)]
+
+def arena(led, kid, dad, tag, E=0.125, steps=400):
+    """第5窍件2：同场竞技。父子同 seed 同环境——胜败归参数，不归运气。"""
+    def run(params, arena_seed):
+        hm = Homeostat(g=params["g"], cap=params["cap"], E=E, S0=0.0,
+                       seed=arena_seed)
+        for _ in range(steps):
+            hm.step()
+            if not hm.alive:
+                break
+        return {"g_eff": round(hm.g, 4), "final_d": round(abs(hm.S - hm.H), 4),
+                "alive": hm.alive}
+    a_seed = dad["seed"]                      # 同场：父子同一环境序列
+    k, d = run(kid, a_seed), run(dad, a_seed)
+    wins = k["alive"] == d["alive"] and k["final_d"] < d["final_d"]
+    led.append({"task": 5, "case": f"arena_{tag}",
+                "kid": {"g": kid["g"], "cap": kid["cap"], **k},
+                "dad": {"g": dad["g"], "cap": dad["cap"], **d},
+                "verdict": "子胜" if wins else
+                           ("平局判父胜" if k["final_d"] == d["final_d"] else "子败")})
+    return wins, k["final_d"]
+
+def cull(led, kids, dad, tag):
+    """第5窍件3：末位淘汰。死行入册，幸存者扩代，全灭则父代继承。"""
+    results = [arena(led, kid, dad, f"{tag}_{kid['id']}") for kid in kids]
+    survivors = sorted([(fd, kid) for (w, fd), kid in zip(results, kids) if w])
+    for (w, fd), kid in zip(results, kids):
+        if not w:
+            led.append({"task": 5, "case": f"death_{tag}_{kid['id']}",
+                        "dead": {"g": kid["g"], "cap": kid["cap"]},
+                        "cause": "不胜父", "verdict": "个体死，账本在"})
+    if survivors:
+        fd, win = survivors[0]                 # 幸存者>1 时取 final_d 最小
+        return {"g": win["g"], "cap": win["cap"], "seed": win["seed"],
+                "n_survivors": len(survivors)}
+    led.append({"task": 5, "case": f"extinct_{tag}",
+                "verdict": "全窝覆灭：父代继承，链不死"})
+    return {"g": dad["g"], "cap": dad["cap"], "seed": dad["seed"], "n_survivors": 0}
