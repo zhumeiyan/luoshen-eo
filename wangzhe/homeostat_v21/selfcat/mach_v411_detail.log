@@ -1,0 +1,56 @@
+[细核] 主账本=886 链=True ; mach 格=24 ; 契约行 sha=88b2fdaebdab13d0513d53d180fceb5fe5fa31511cc61c25d74cada784a032e2
+[契约行复核] honest_branch=走主分支(构造复制件) ; 等价自检全等=True
+
+[1 谷右移机制] 逐 g 的 b_med 差(k=1.25 - k=1.0)
+  g=0.8  k1=0.1854  k125=0.1854  delta=0.0
+  g=1.0  k1=0.1595  k125=0.1595  delta=0.0
+  g=1.2  k1=0.1454  k125=0.1454  delta=0.0
+  g=1.4  k1=0.1352  k125=0.1352  delta=0.0
+  g=1.6  k1=0.1272  k125=0.1272  delta=0.0
+  g=1.8  k1=0.1132  k125=0.1132  delta=0.0
+  g=2.0  k1=0.1217  k125=0.1002  delta=-0.0215
+  g=2.2  k1=0.2009  k125=0.1549  delta=-0.046
+  g=2.4  k1=0.1902  k125=0.1458  delta=-0.0444
+  g=2.6  k1=0.1904  k125=0.1459  delta=-0.0445
+  g=2.8  k1=0.1904  k125=0.1459  delta=-0.0445
+  g=3.0  k1=0.1678  k125=0.1266  delta=-0.0412
+  有变化格=6/12 ; 全部 delta<=0=True ; 变化起点 g=2.0
+  k=1.25 高 g 带整体下移但仅 g=2.0(0.1002) 跌破 k=1.0 谷 0.1132；g=1.8 及未折叠区逐点不变 → 旋钮只作用于折回落点，不动未折叠动力学
+
+[2 折叠阈值] k=1.0 折叠 g=[2.0, 2.2, 2.4, 2.6, 2.8, 3.0] ; k=1.25=[2.0, 2.2, 2.4, 2.6, 2.8, 3.0] ; 格集合全同=True
+  g=2.0 clean_mask k1=[False, False, True] k125=[False, False, True] 同=True
+  g=2.2 clean_mask k1=[False, False, False] k125=[False, False, False] 同=True
+  g=2.4 clean_mask k1=[False, False, False] k125=[False, False, False] 同=True
+  g=2.6 clean_mask k1=[False, False, False] k125=[False, False, False] 同=True
+  g=2.8 clean_mask k1=[False, False, False] k125=[False, False, False] 同=True
+  g=3.0 clean_mask k1=[False, False, False] k125=[False, False, False] 同=True
+  各 seed『是否折叠』身份全同=True → 触发条件 abs(S-H)>0.5 / r<3 未改，且折叠前的 S 演化不读包络，故首次折叠阈值与时刻不可能变；旋钮只改折回后的落点。这是『隔断墙』比谷右移更强的证据
+
+[3 检测器失效] v4.10 的 a.g<1.0 在 k=1.25 下漏判的格:
+  g=2.0 g_finals=[0.854, 1.0311, 2.0] 真折叠=2 旧检测器判=1 漏=1
+  g=3.0 g_finals=[0.5349, 0.9797, 1.0121] 真折叠=3 旧检测器判=2 漏=1
+  合计漏判 seed 数=2 ; 本轮用 g_final!=g0 正确
+
+[4 rng 消费分叉] 9 组 (3g×3seed) 中事件步序/折回值或 r 不同的组=8
+  g=2.0 seed=11 k1=[(353, 'reselect', 0.6832)] k125=[(353, 'reselect', 0.854)]
+  g=2.0 seed=22 k1=[(298, 'reselect', 0.8249)] k125=[(298, 'reselect', 1.0311)]
+  g=2.2 seed=11 k1=[(8, 'reselect', 0.621)] k125=[(8, 'reselect', 0.7762)]
+  g=2.2 seed=22 k1=[(19, 'reselect', 0.6627)] k125=[(19, 'reselect', 0.8284)]
+  g=2.2 seed=33 k1=[(10, 'reselect', 0.6701)] k125=[(10, 'reselect', 0.8376)]
+  g=3.0 seed=11 k1=[(3, 'reselect', 0.4279)] k125=[(3, 'reselect', 0.5349)]
+  契约行 strict_boundary 写『累计 rng 消费序列可分叉』：本样本实测确有分叉
+  注：即使事件步序同，折回 g 不同会使后续 rand() 值映射到不同 S，故『调用序列』与『噪声值流』是两个口径，不混
+
+[5 边界] 二分支 verdict={"load_bearing": false, "partition": true}
+  『隔断』= 谷右移 + bds 有界 + departures=0 + 折叠仍发生；只测 k=1.25 一档(包络 0.5~1.125)，不外推 k→∞ 或更小 k；『机器照稳』指 400 步内无 departure 且末步残差有界，不冒充李雅普诺夫/形式稳定性证明；B_d 是末步瞬时残差(v4.8 自纠)，不冒充稳态均值
+
+[6 壳疏漏] 接单件首跑 rc=1 IndentationError(二分支落核处中文变量名行缩进 3/5 空格)；编译期错、未 append 任何行，修为统一 4 空格后 py_compile OK 再跑；首跑 traceback 被 `>` 重跑覆盖，未留在 mach_v411_run.log，本行是唯一在册记录
+  隔离探针 probe_v411_partition.jsonl 行=38
+
+细核行 sha= cddef4fd8b85d871defda800e4d3dc3a5980d21513a13e2fc57cb643cd60b756
+FINAL VERIFY: {"lines": 887, "errors": [], "chain_ok": true}
+
+=== 主账本末三行 ===
+{"body": {"b_med": 0.1266, "bds": [0.1016, 0.1266, 0.2565], "case": "mach_cell", "g": 3.0, "g_finals": [0.5349, 0.9797, 1.0121], "k": 1.25, "prev_sha": "b6505edc5e9ad81e9bd400492e0507625135ab43f7b80967ab4a7c60e1ccde25", "task": 411}, "sha": "d20912cbe35b9d820231ebc39ac9074bdcca7f62f4f4406aa394f281d8a823ae"}
+{"body": {"by": "本机执行者(v4.11 承重/隔断接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是测件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cells_n": 24, "change": "接入 mach_v411(函数体一字未动)；新建内核复制件 homeostat_v22.py(重选包络单旋钮 k)、契约行(diff+k=1.0 全等自检)先于主跑入册；真跑 2k×12g×3seed + 基础内核影子复算 + 四读数/二分支落核", "contract_sha": "88b2fdaebdab13d0513d53d180fceb5fe5fa31511cc61c25d74cada784a032e2", "finding": ["mach_v411 真跑 24 格(2k × 12g × 3seed)，主账本新增 24 行；契约行先入册(diff + k=1.0 全网格 36 组等价自检全等=True)；基础内核影子复算逐项一致=True", "读数1 谷：k=1.0 谷 g=1.8、k=1.25 谷 
+{"body": {"by": "本机执行者(v4.11 机制细核)", "change": "复算谷右移逐 g 差值、折叠阈值/seed 身份不变、检测器漏判实证、rng 分叉核、结论边界与壳首跑疏漏；不重跑片段、不改旧行", "changed_cells": 6, "delta_by_g": [{"b1": 0.1854, "b125": 0.1854, "delta": 0.0, "g": 0.8}, {"b1": 0.1595, "b125": 0.1595, "delta": 0.0, "g": 1.0}, {"b1": 0.1454, "b125": 0.1454, "delta": 0.0, "g": 1.2}, {"b1": 0.1352, "b125": 0.1352, "delta": 0.0, "g": 1.4}, {"b1": 0.1272, "b125": 0.1272, "delta": 0.0, "g": 1.6}, {"b1": 0.1132, "b125": 0.1132, "delta": 0.0, "g": 1.8}, {"b1": 0.1217,
