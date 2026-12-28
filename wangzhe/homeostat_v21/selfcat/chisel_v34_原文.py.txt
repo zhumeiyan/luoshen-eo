@@ -1,0 +1,30 @@
+import re
+
+def chisel_gate(src):
+    """先天门 v3.4：不认值，认同步。凿子（replace靶）与基因（__init__默认）必须同代。"""
+    chisel = re.search(r'replace\("g=([\d.]+), cap=([\d.]+)"', src)
+    gene = re.search(r'g=([\d.]+), cap=([\d.]+)', src.split("def __init__", 1)[1][:200])
+    assert chisel and gene, "哑凿：门内找不到凿子或基因"
+    assert (chisel.group(1), chisel.group(2)) == (gene.group(1), gene.group(2)), \
+        "异代凿：凿子(%s)≠基因(%s)，本门对此代无效" % (chisel.groups(), gene.groups())
+    return "PASS"
+
+
+def hunt_attributed(led, g, cap, tag):
+    """hunt v3.4：归因两列——g_effective 与 resets。内层抢先抓现行。"""
+    hm = Homeostat(g=g, cap=cap, E=0.125, S0=0.0, seed=42)
+    resets, g_seen = 0, []
+    for _ in range(400):
+        before = hm.g
+        hm.step()
+        if not hm.alive:
+            break
+        if hm.g != before:
+            resets += 1; g_seen.append(round(hm.g, 4))   # 重选器被抓现行
+    led.append({"task": 1, "case": f"hunt_{tag}",
+                "g_initial": g, "g_effective": round(hm.g, 4), "resets": resets,
+                "d_measured": round(abs(hm.S - hm.H), 4),
+                "d_pred_E/g_init": round(0.125 / g, 4),
+                "d_pred_E/g_eff": round(0.125 / hm.g, 4),
+                "verdict": "内层抢先" if resets else "外层信号干净"})
+    return resets, hm.g
