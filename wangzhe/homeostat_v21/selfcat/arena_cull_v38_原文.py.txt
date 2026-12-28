@@ -1,0 +1,49 @@
+def arena_v38(led, kid, dad, tag, E_B=0.125, E_D=0.5, steps=400):
+    """v3.8 双场景竞技。B: 稳态残差小者优。D: 邪重，离决步多者优(满400=活)，
+    同步比残差。子胜=Pareto占优(两场不劣+一场严格)，平局判父胜。
+    E_D 由壳从 v2.1 场景表取原值传入，签名默认 0.5 仅占位。本函数只判决。"""
+    def run(p, E):
+        hm = Homeostat(g=p["g"], cap=p["cap"], E=E, S0=0.0,
+                       seed=p["arena_seed"])
+        for i in range(steps):
+            hm.step()
+            if not hm.alive:
+                break
+        return i + 1, round(abs(hm.S - hm.H), 4)
+    kB, kD = run(kid, E_B), run(kid, E_D)
+    dB, dD = run(dad, E_B), run(dad, E_D)
+    sb = lambda r: -r[1]                      # B 分：残差取负，大者优
+    sd = lambda r: (r[0], -r[1])              # D 分：步数优先，残差次之
+    b_ok, d_ok = sb(kB) >= sb(dB), sd(kD) >= sd(dD)
+    strict = sb(kB) > sb(dB) or sd(kD) > sd(dD)
+    wins = b_ok and d_ok and strict
+    led.append({"task": 5, "case": f"arena2_{tag}",
+                "kid": {"g": kid["g"], "cap": kid["cap"],
+                        "B_d": kB[1], "D_steps": kD[0], "D_d": kD[1]},
+                "dad": {"g": dad["g"], "cap": dad["cap"],
+                        "B_d": dB[1], "D_steps": dD[0], "D_d": dD[1]},
+                "verdict": "子胜" if wins else "子败"})
+    return wins, (kB[1], kD[0], kD[1])
+
+def cull_v38(led, kids, dad, tag):
+    """v3.8 契约升级：读 arena_seed/lineage_seed，'seed' 键退役。
+    幸存者按 (B_d 小, D_steps 大) 取胜。本函数只判决，扩代是壳职责。"""
+    results = [arena_v38(led, kid, dad, f"{tag}_{kid['id']}") for kid in kids]
+    survivors = sorted([(r[1], kid) for r, kid in zip(results, kids) if r[0]],
+                        key=lambda t: (t[0][0], -t[0][1]))
+    for r, kid in zip(results, kids):
+        if not r[0]:
+            led.append({"task": 5, "case": f"death_{tag}_{kid['id']}",
+                        "dead": {"g": kid["g"], "cap": kid["cap"]},
+                        "cause": "不胜父（二维 Pareto）", "verdict": "个体死，账本在"})
+    if survivors:
+        _, win = survivors[0]
+        return {"g": win["g"], "cap": win["cap"],
+                "arena_seed": dad["arena_seed"],
+                "lineage_seed": win["lineage_seed"],
+                "n_survivors": len(survivors)}
+    led.append({"task": 5, "case": f"extinct_{tag}",
+                "verdict": "全窝覆灭：父代继承，链不死"})
+    return {"g": dad["g"], "cap": dad["cap"],
+            "arena_seed": dad["arena_seed"],
+            "lineage_seed": dad.get("lineage_seed"), "n_survivors": 0}
