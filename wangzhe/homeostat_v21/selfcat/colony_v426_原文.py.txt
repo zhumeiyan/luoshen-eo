@@ -1,0 +1,105 @@
+def colony_v426(led, dad, k_trig, crown="min_bd", gens=96,
+                dial=(0.40, 0.45, 0.46, 0.47, 0.48, 0.49, 0.50, 0.55, 0.60),
+                broods=3, width=0.20):
+    """v4.26 殖民件：梯顶殖民三臂——天花板是场的还是王冠的？
+    v4.25：闭锁区对 k1.2 几乎全谱开窗；但 v4.20 的 k1.2 流 96 代从未到 0.55。
+    算术：0.50 爬档要全子 400（右岸 1.975），王 g≥1.647 必有子出岸；
+    min_B_d 王冠锚王在 B 谷 1.8~1.9 ⇒ 卡 0.50。假说：天花板归王冠规则。
+    本轮三臂各 96 代（同机 k1.2、同孢子带 4700、同起步王、机器不变）：
+    (a) 王冠 A "min_bd"：照 v4.20——强校验 96 代逐代复现 k1.2 臂；
+    (b) 王冠 B "min_g"：活子中最低 g 加冕——反转锚（左缘锚）；
+    (c) 王冠 C "near16"：活子中最接近 1.6 加冕——工程锚（图知识选锚，
+        不冒充自然选择）；
+    (d) 读数：三臂到达档、王 g 轨迹、E_D=0.50 处全子 400 事件数、王朝统计；
+    (e) 判读：C 臂殖民 0.55/0.60 ⇒ 天花板归王冠锚；B 臂左墙死 ⇒ 锚决定撞哪堵墙。
+    另有合成读数：v4.20 k1.2 臂在 0.49/0.50 的近失结构（现有行，不新跑）。
+    R1/R2 照旧；只测只入册；读数进变形行；finding 禁预填。"""
+    # 合成读数：v4.20 k1.2 臂近失结构
+    alive_counts, dad_gs = {}, []
+    for r in led:
+        if r.get("task") == 420 and r.get("case") == "stream_gen" \
+           and r.get("k_trig") == 1.2 and r.get("E_D") in (0.49, 0.50):
+            c = sum(1 for s in r["kids_steps"] if s == 400)
+            alive_counts[str(c)] = alive_counts.get(str(c), 0) + 1
+            dad_gs.append(r["dad_now"]["g"])
+    led.append({"task": 426, "case": "near_miss_v420", "crown": crown,
+                "alive_count_hist": alive_counts,
+                "dad_g_range": [min(dad_gs), max(dad_gs)] if dad_gs else None,
+                "n_rows": len(dad_gs)})
+    ladder = list(dial)
+    i = ladder.index(0.45)
+    extinct_run = 0
+    dyn = 0
+    dead_kings = []
+    stopped = None
+    max_g = 0.0
+    reached = set()
+    all400_at_050 = 0
+    rng = Random(4700)
+    for gen in range(gens):
+        kids = []
+        for b in range(broods):
+            kids += brood_v37(led, dad, tag=f"s426c{crown}_g{gen}_b{b}",
+                             seed=4700 + 10 * gen + b, width=width)
+        rows = [arena_v38(led, kid, dad, f"s426c{crown}_g{gen}_{j}", E_D=ladder[i])
+                for j, kid in enumerate(kids)]
+        steps = [r[1][1] for r in rows]
+        wins_pareto = [r[0] for r in rows].count(True)
+        alive = [(j, kid) for j, kid in enumerate(kids) if rows[j][0] and steps[j] == 400]
+        if alive:
+            if crown == "min_g":
+                _, win = min(alive, key=lambda t: t[1]["g"])
+            elif crown == "near16":
+                _, win = min(alive, key=lambda t: abs(t[1]["g"] - 1.6))
+            else:  # min_bd
+                _, win = min(alive, key=lambda t: rows[t[0]][1][0])
+            dad = {"g": win["g"], "cap": win["cap"],
+                  "arena_seed": dad["arena_seed"],
+                  "lineage_seed": win["lineage_seed"]}
+            extinct_run = 0
+            max_g = max(max_g, dad["g"])
+        else:
+            extinct_run += 1
+        if ladder[i] == 0.50 and all(s == 400 for s in steps):
+            all400_at_050 += 1
+        reached.add(ladder[i])
+        led.append({"task": 426, "case": "colony_gen", "crown": crown, "gen": gen, "dyn": dyn,
+                    "E_D": ladder[i], "pool": len(kids),
+                    "dad_now": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                    "kids_steps": steps, "wins_pareto": wins_pareto,
+                    "wins_living": len(alive),
+                    "crown_rule": crown, "lineage": f"v4.26 殖民 k_trig={k_trig}"})
+        if all(s == 400 for s in steps) and i < len(ladder) - 1:
+            i += 1
+        elif all(s < 400 for s in steps) and i > 0:
+            i -= 1
+        if dad["g"] >= 2.9:
+            stopped = "吸收态"; break
+        if extinct_run >= 2:
+            if dead_kings and rng.random() < 0.5:
+                spore = "history"
+                src = dead_kings[rng.randrange(len(dead_kings))]
+                g0, c0 = src["g"], src["cap"]
+            else:
+                spore = "random"
+                g0 = round(rng.uniform(0.8, 2.0), 3)
+                c0 = round(rng.uniform(1.8, 2.4), 3)
+            dead_kings.append({"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)})
+            dad = {"g": g0, "cap": c0, "arena_seed": 42,
+                  "lineage_seed": rng.randrange(10**6)}
+            extinct_run = 0
+            dyn += 1
+            i = ladder.index(0.45)
+            led.append({"task": 426, "case": "dynasty_turnover", "crown": crown, "gen": gen,
+                        "dyn": dyn, "spore": spore,
+                        "new_dad": {"g": g0, "cap": c0},
+                        "dead_kings": len(dead_kings)})
+    led.append({"task": 426, "case": "colony_stop", "crown": crown,
+                "reason": stopped or "gens封顶", "gen": gen,
+                "dynasties": dyn + 1,
+                "final_dad": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                "final_E_D": ladder[i],
+                "reached": sorted(reached),
+                "max_crowned_g": round(max_g, 3),
+                "all400_at_050": all400_at_050})
+    return dad
