@@ -1,0 +1,72 @@
+def stream_v47(led, dad, gens=24,
+               dial=(0.40, 0.45, 0.46, 0.47, 0.48, 0.49, 0.50, 0.55, 0.60),
+               broods=3, width=0.20):
+    """v4.7 流件：孢子库——王朝会死，流不死。
+    六流实测：条条止于连旷（王朝级灭绝），gens=24 封顶从未用尽。
+    本轮：连旷只终结王朝——从孢子库抽新王续流（王朝更替行入册）；
+    流级停只在 g≥2.9 吸收态或 gens 封顶。地球器官：物种灭绝，生物圈照流。
+    孢子库：本流已死王朝的王（历史）与随机带（g∈[0.8,2.0], cap∈[1.8,2.4]）各半抽签。
+    其余全照旧：±20%、池 9、细梯、活者加冕、反馈先行、停行必入册。"""
+    ladder = list(dial)
+    i = ladder.index(0.45)
+    extinct_run = 0
+    dyn = 0
+    dead_kings = []
+    stopped = None
+    rng = Random(4700)
+    for gen in range(gens):
+        kids = []
+        for b in range(broods):
+            kids += brood_v37(led, dad, tag=f"s47_g{gen}_b{b}",
+                             seed=4700 + 10 * gen + b, width=width)
+        rows = [arena_v38(led, kid, dad, f"s47_g{gen}_{k}", E_D=ladder[i])
+                for k, kid in enumerate(kids)]
+        steps = [r[1][1] for r in rows]
+        wins_pareto = [r[0] for r in rows].count(True)
+        wins_living = [(rows[k][1][0], kid) for k, kid in enumerate(kids)
+                       if rows[k][0] and steps[k] == 400]
+        if wins_living:
+            _, win = min(wins_living, key=lambda t: t[0])
+            dad = {"g": win["g"], "cap": win["cap"],
+                  "arena_seed": dad["arena_seed"],
+                  "lineage_seed": win["lineage_seed"]}
+            extinct_run = 0
+        else:
+            extinct_run += 1
+        led.append({"task": 47, "case": "stream_gen", "gen": gen, "dyn": dyn,
+                    "E_D": ladder[i], "pool": len(kids),
+                    "dad_now": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                    "kids_steps": steps, "wins_pareto": wins_pareto,
+                    "wins_living": len(wins_living),
+                    "crown_rule": "alive_only", "lineage": "v4.7 孢子流"})
+        if all(s == 400 for s in steps) and i < len(ladder) - 1:
+            i += 1
+        elif all(s < 400 for s in steps) and i > 0:
+            i -= 1
+        if dad["g"] >= 2.9:
+            stopped = "吸收态"; break
+        if extinct_run >= 2:
+            if dead_kings and rng.random() < 0.5:
+                spore = "history"
+                src = dead_kings[rng.randrange(len(dead_kings))]
+                g0, c0 = src["g"], src["cap"]
+            else:
+                spore = "random"
+                g0 = round(rng.uniform(0.8, 2.0), 3)
+                c0 = round(rng.uniform(1.8, 2.4), 3)
+            dead_kings.append({"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)})
+            dad = {"g": g0, "cap": c0, "arena_seed": 42,
+                  "lineage_seed": rng.randrange(10**6)}
+            extinct_run = 0
+            dyn += 1
+            i = ladder.index(0.45)
+            led.append({"task": 47, "case": "dynasty_turnover", "gen": gen,
+                        "dyn": dyn, "spore": spore,
+                        "new_dad": {"g": g0, "cap": c0},
+                        "dead_kings": len(dead_kings)})
+    led.append({"task": 47, "case": "stream_stop",
+                "reason": stopped or "gens封顶", "gen": gen,
+                "dynasties": dyn + 1,
+                "final_dad": {"g": round(dad["g"], 3), "cap": round(dad["cap"], 3)},
+                "final_E_D": ladder[i]})
+    return dad
