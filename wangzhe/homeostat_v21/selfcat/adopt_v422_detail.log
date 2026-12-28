@@ -1,0 +1,23 @@
+[细核] 主账本=4190 ; 本轮新增=4 ; finding=9 条
+[接种边界] 细核是新进程、新 Ledger 实例 ⇒ 其 append 仍是旧 bound method；本细核行将走旧 append，实证接种非持久化替换
+
+[(1) EIO 器官级修复] {'shell_open_adaptation_used': False, 'fragment_rc': 0, 'eio_occurred': False, 'log_lines': 11, 'timestamps_nondecreasing': True, 'v21_needed_shell_adapt': True, 'v22_naked_pass': True, 'mism_main': [2200]}
+[(2) 停机反事实] reported='chain mismatch at lines [3]' scratch mismatch=[3] ; 日志 CHAINFAIL=0 ⇒ 停机由 verify_chain raise 实证，append 内写后验链停机分支仍未构造反事实
+[(3) genesis 对齐] scratch='GENESIS' main='GENESIS' 对齐=True (v4.21 为 '')
+[(4) 接种门] [2200] 与 v4.19 一致=True；『不一致即停报差异不硬接』分支未触发，只验代码在位
+[(5) 接种自指] 第一行硬化行=case adoption (第 4188 行) ; 其后全绿=True prev 连续=True
+[(5) 回退探针] 旧 bound method=True 探针链 mismatch=[] (探针已清理，不写主链)
+
+[R1 主链本轮 4 新行] 非字符串键={} 全合规=True
+[链] {"lines": 4190, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[纪律] 契约行先入册、片段函数体一字未动、裸跑无壳适配 rc=0、四组读数进变形行、finding 在读数后生成、append-only 不回改 line2200
+  隔离探针 probe_v422_adopt.jsonl 行=10
+
+细核行 sha=59585877f1b8983ad00b0bc61daa7e521b8e6f119df24411692c967ffe15c3c9 (走旧 append，实证接种边界)
+FINAL VERIFY: {"lines": 4191, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+错误仅2200行: True
+
+=== 主账本末三行 ===
+{"body": {"task": 422, "case": "adopt_selftest", "good_rows_ok": true, "bad_refused": true, "normalized_written": true, "chain_verified": true, "tamper_halts": true, "tamper_reported": "chain mismatch at lines [3]", "main_mismatch": [2200], "gate_ok": true, "adopted": true, "prev_sha": "3c80ab03deed8c1c7fa27ba3ed84fb97e785c2636f73ba49738166e48cbf2efb"}, "sha": "69a3a799520d7914c89d3a5b27ba8182c6a6fead85448e4a0e402147023bd99e"}
+{"body": {"task": "变形", "by": "本机执行者(v4.22 接种接单)", "change": "接入 adopt_v422(函数体一字未动)；契约行(路径改写+接种门+old_append 可回退+R1/R2)先入册；裸跑 v2 接种自检 + 独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "8dcb06e5133ac739e9cf8bb4e1ac85a28e80dea12d4964811393ed2e0ca7a132", "fragment_ok": true, "main": "/data/workspace/homeostat_v21/selfcat/ledger.jsonl", "scratch": "/data/workspace/homeostat_v21/selfcat/v422_selftest.jsonl", "logpath": "/data/workspace/homeostat_v
+{"body": {"R1_n_rows": 4, "R1_new_rows_clean": true, "boundary": {"append_chainfail_branch": "仍未构造反事实复现", "append_rebind_scope": "本次 led 实例属性", "detail_row_written_by": "新 Ledger 实例的旧 append", "gate_reject_branch": "未触发，只验代码在位", "persistent_replacement": false}, "by": "本机执行者(v4.22 细核)", "chain_errors": ["line2200: sha mismatch"], "change": "逐项复算 v2 五件证据、区分 verify_chain 停机与 append 内 CHAINFAIL 分支、隔离探针验旧 append 可回退、钉准接种非持久化边界；不重跑片段、不改旧行", "discipline": "本行只据已
