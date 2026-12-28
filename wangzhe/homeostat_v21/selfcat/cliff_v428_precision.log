@@ -1,0 +1,11 @@
+[终核] 起始行数 15046 verify {"lines": 15046, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断"], "chain_ok": false}
+[两层] 窗 {'E0.61': {'window': '空（全离决）', 'alive': 0}, 'E0.62': {'window': '空（全离决）', 'alive': 0}, 'E0.63': {'window': '空（全离决）', 'alive': 0}, 'E0.64': {'window': '空（全离决）', 'alive': 0}} ; 中间态数 {'E0.61': 18, 'E0.62': 14, 'E0.63': 5, 'E0.64': 0} ; profile 数 {'E0.61': 11, 'E0.62': 11, 'E0.63': 6, 'E0.64': 1}
+
+[精确化行] sha=e113745415795765a7ec375ae5db905b57a023e7ef6df859c266b2444d9fda45
+FINAL VERIFY: {"lines": 15047, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断"], "chain_ok": false}
+错误恰为既有五处: True
+
+=== 主账本末三行 ===
+{"body": {"E_D": [0.61, 0.62, 0.63, 0.64], "arena_rows": 2352, "by": "本机执行者(v4.28 悬崖精测接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 cliff_v428(函数体一字未动)；契约行(壳绑定+单臂+网格+R1R2)先入册；单臂真跑同图 + 双口径三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "b72aecfaf1a1e538d5480899ba6007efaf90da9e3470a2bfd1c7b7e3dcbb89a6", "dad": {"arena_seed": 42, "cap": 2.296, "g": 1.802, "lineage_seed": 42}, "finding": ["地图件 cli
+{"body": {"by": "本机执行者(v4.28 细核)", "change": "双口径复算复核 + 悬崖档/过渡形状/击穿时间性/机制量化/天花板判定/dad 与 cap 不变性探针/R1R2；不重跑片段、不改旧行", "discipline": "本行只据已入册行/内核重放只读复算，未新增 case=428 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + 内核重放只读复算；不重跑片段、不新增 case=428 行；变形行四组读数数据字段正确", "双口径复算复核：196 格 grid_median 复核=196、per_g_distinct 复核=196、逐格 12 seed 与内核重放全等=True；竞技行 2352、case 唯一 2352、组 196", "(a) 悬崖档：首个全闭档=0.61、此前开档=[]；左缘={'E0.61': None, 'E0.62': None, 'E0.63': None, 'E0.64': None}、右缘={'E0
+{"body": {"append_only": true, "by": "本机执行者(v4.28 链核)", "ceiling_refined": {"band_before": "(0.60, 0.65]（v4.27）", "band_now": "(0.60, 0.61]", "deform_finding": "闭窗档 X=0.61 ⇒ 可居世界 = [0.40, 0.61)，表盘即世界", "evidence": "v4.25 已入册 0.60 有窗、本轮 0.61 首个全闭；0.60~0.61 之间未测 ⇒ 真天花板落在 (0.60, 0.61]，不冒充边界恰为 0.61", "no_dial_extension": "本轮未跑流件、未扩表盘", "v426_dial": "v4.26 min_g 王冠殖民 0.60 守 17 代 ⇒ 表盘 0.60 恰是最后可居档，『表盘即世界』由流件历史与地图实测双向对齐"}, "chain_clean": {"arena_rows": 2352, "bla
