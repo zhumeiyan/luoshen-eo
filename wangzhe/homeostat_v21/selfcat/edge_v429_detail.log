@@ -1,0 +1,22 @@
+[细核] 主账本=15641 ; 本轮新增=594 ; finding=10 条
+[入册] 竞技行 588 / cliff_edge 1 ; case 唯一 588 ; 组 49
+[(a) 三口径] 49 格 grid_median 复核=49、per_g_distinct 复核=49、内核重放全等=True；mid_values 复核=True
+[(a) 开闭] alive=0 window=空（全离决） 左/右缘=None/None ⇒ 边界 (0.60, 0.605]；v4.25 0.60={'window': [1.1, 1.925], 'width': 0.825, 'death_steps_distinct': [5, 6, 400]}
+[(b) 斜坡] mid_profiles=17 vs v4.28 0.61=18 ; 长尾最大=340 ≥100 步=[194, 340] ; 更缓=False
+  mid_values=[5, 6, 7, 10, 11, 14, 16, 17, 18, 21, 30, 44, 54, 58, 69, 194, 340]
+[(c) 分叉带] distinct profile 数=11 g无关=False 互异格数=43 ; v4.28 0.61 profiles=11 ; 分叉带起点早于 0.61=True
+[机制量化] {'E0.6': [0.8132, 158.42], 'E0.605': [0.847, 114.31], 'E0.61': [0.8484, 114.28], 'E0.62': [0.9029, 92.14], 'E0.63': [0.9921, 26.03], 'E0.64': [1.0348, 4.0], 'E0.65': [1.0508, 4.0]}
+[(d) 边界] 合并 v4.28：首个闭窗档 X=0.605 ⇒ 可居世界 = [0.40, 0.605)，表盘即世界 ; 区间 (0.60, 0.605]（v4.28 前值 (0.60, 0.61]）
+
+[不变性探针] dad=True cap=True 探针已清理=True
+[R1] 594 新行非字符串键全空=True ; 无新增链错=True ; 链=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断']
+  隔离探针 probe_v429_edge.jsonl 行=8
+
+细核行 sha=f38f66315587366e89fc6d387fbeebc01f799b69b33127dfc52a9cb15b389780
+FINAL VERIFY: {"lines": 15642, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断"], "chain_ok": false}
+错误恰为收口后六处: True
+
+=== 主账本末三行 ===
+{"body": {"append_only": true, "by": "本机执行者(v4.29 链核)", "change": "钉准 (a) 0.605 开闭/(b) 斜坡起点机制预期是否落/(c) 分叉带起点/(d) 可居世界 X 与区间；append-only 不回改变形行", "finding": ["(a) 0.605 闭：alive_cells=0、窗空、左右缘皆 None ⇒ 真天花板区间 **(0.60, 0.605]**、X=0.605；v4.25 0.60 宽窗 [1.1,1.925] 仍是最后实测开档；0.60~0.605 之间未测、不冒充边界恰为 0.605", "(b) 片段机制预期『越靠近 0.60 斜坡越缓、个体吊命越长』**未落**：0.605 mid_profiles=17（0.61 为 18，未更缓）、长尾最大同为 340（未更长）；0.605 独有 44/54/58、0.61 独有 8/9/24/36。斜坡真实形状是 0.60 [5,6,400] → 0.605/0
+{"body": {"R2": {"log": "edge_v429_run.log / edge_v429_detail.log / edge_v429_chainfix.log (tee -a)", "note": "主跑与细核均 rc=0 无 traceback；诊断/补刻/精确化过程全部入册留档", "traceback_or_diag_kept": true}, "append_only": true, "by": "本机执行者(v4.29 链核)", "change": "登记本轮壳疏漏与 R2 遵守；只追加登记行，不回改旧行、不重跑主流程", "finding": ["两笔壳疏漏逐笔登记：expect_err 硬编码 / 落盘丢行；均不是片段函数体错误，片段 edge_v429 一字未动", "R2 生效：主跑/细核/收口日志全部 tee -a 留档，诊断与补刻过程入册，不出现 v4.11/v4.13-16/v4.18 那样 > 覆盖丢失", "链上错误由 5 处增至 6 处，本轮如实交付、不
+{"body": {"by": "本机执行者(v4.29 细核)", "change": "三口径复算复核 + 0.605 开闭/斜坡起点/分叉带/机制量化/边界钉定/dad 与 cap 不变性探针/R1R2；不重跑片段、不改旧行", "discipline": "本行只据已入册行/内核重放只读复算，未新增 case=429 行、未重跑片段、未改链上旧行", "finding": ["细核据已入册主账本行 + 内核重放只读复算；不重跑片段、不新增 case=429 行；变形行四组读数数据字段正确", "三口径复算复核：49 格 grid_median 复核=49、per_g_distinct 复核=49、逐格 12 seed 与内核重放全等=True、mid_values 复核=True；竞技行 588、case 唯一 588、组 49", "(a) 0.605 开闭：alive_cells=0、window=空（全离决）、左/右缘=None/None、开=False ⇒ 边界 (0.60, 0.605]；
