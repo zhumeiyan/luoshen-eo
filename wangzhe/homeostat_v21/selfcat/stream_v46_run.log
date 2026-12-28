@@ -1,0 +1,33 @@
+[接单] 主账本起始行数=249 链=True
+[起点] 同 v4.1..4.5 起点={'g': 1.303, 'cap': 1.914, 'arena_seed': 42, 'lineage_seed': 33} ; gens=24, broods=3→pool=9, width=0.40
+[seed] 4600+10*gen+b (b=0..2)；与 v4.5 的 4500+10*gen+b 不同带
+[适配等价自检] width=0.20 与 v4.1 适配 kids 全等=True
+
+[stream_v46 主跑] 新增 31 行 (task46=4, arena2_s46=27)
+  gen=0  E_D=0.45 pool=9 w=0.4 dad=(1.802,2.296) P=7 L=7 steps=[400, 400, 400, 10, 400, 400, 400, 10, 400]
+  gen=1  E_D=0.45 pool=9 w=0.4 dad=(1.802,2.296) P=0 L=0 steps=[400, 400, 400, 400, 400, 400, 400, 6, 6]
+  gen=2  E_D=0.45 pool=9 w=0.4 dad=(1.802,2.296) P=0 L=0 steps=[400, 400, 6, 6, 6, 400, 400, 6, 6]
+  STOP reason=连旷 gen=2 final_dad={'cap': 2.296, 'g': 1.802} final_E_D=0.45 pool=9 w=0.4
+[stream 返回] final_dad={'g': 1.802, 'cap': 2.296, 'arena_seed': 42, 'lineage_seed': 22}
+
+[影子流复算] 逐代轨迹:
+  gen=0  E=0.45 i=1→1 保持   →E'=0.45 P=7 L=7 dad=(1.802,2.296) steps=[400, 400, 400, 10, 400, 400, 400, 10, 400] stop=None
+  gen=1  E=0.45 i=1→1 保持   →E'=0.45 P=0 L=0 dad=(1.802,2.296) steps=[400, 400, 400, 400, 400, 400, 400, 6, 6] stop=None
+  gen=2  E=0.45 i=1→1 保持   →E'=0.45 P=0 L=0 dad=(1.802,2.296) steps=[400, 400, 6, 6, 6, 400, 400, 6, 6] stop=连旷
+[影子流] 逐代一致=True ; 停行一致=True
+
+[case 契约债] arena2_s46 行=27 ; 不同 case 串=27 ; 重复串=0
+  v4.5 是 45行/15串/15重复串(各×3)；本轮 tag=f's46_g{gen}_{k}' 用全池索引 k=0..8
+
+[宽变核心] 到达档=[0.45] ; 步数集合=[6, 10, 400]
+  0.48 档各代=[]
+  越过 0.48 的档=[] ; 0.48 档出现活者加冕=False
+
+[附带探针] 步数维参与行=9 ; 其中『子胜且 k_steps>d_steps』=0
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/stream_v46_接单件.py", line 389, in <module>
+    main()
+  File "/data/workspace/homeostat_v21/selfcat/stream_v46_接单件.py", line 262, in main
+    print("  各代 kids 最小 g=%s ; width=0.40 下最低=%s (v4.5 ±20% 下界约 0.8×前代 g)" %
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: not enough arguments for format string
