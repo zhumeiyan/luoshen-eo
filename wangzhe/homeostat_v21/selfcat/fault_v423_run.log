@@ -1,0 +1,24 @@
+[接单] 主账本起始行数=4191 ; verify={"lines": 4191, "errors": ["line2200: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+
+[契约行] sha=7e6f96654052a38f19bf28c6b4e83d9413f7c23fa2c26280ccd82431f544435a (旧 append)
+[模块] /data/workspace/homeostat_v21/selfcat/hardened_v2_module.py ; 逐字复原一致=True
+[路径] scratch=/data/workspace/homeostat_v21/selfcat/v423_fault.jsonl ; log=/data/workspace/homeostat_v21/selfcat/v423_fault.log ; probe=/data/workspace/homeostat_v21/selfcat/v423_persistence_probe.jsonl
+[类级替换] Ledger.append → hardened_append ; 旧类方法壳侧保留=True
+
+[fault_v423 主跑] 返回=True ; 主账本 4192→4193 行
+  新增行 case=fault_selftest task=423
+
+[自检自报] {"task": 423, "case": "fault_selftest", "fault_raised": true, "fault_msg": "写后验链失败，停机", "chainfail_count": 1, "append_ok_after": true, "chainfail_count_final": 1, "scratch_mismatch": [2], "main_mismatch": [2200], "main_gate_ok": true, "probe_bad_refused": true, "probe_gate_ok": true, "probe_mismatch": [], "prev_sha": "7e6f96654052a38f19bf28c6b4e83d9413f7c23fa2c26280ccd82431f544435a"}
+
+[独立复算] 主账本 4193 行 mismatch=[2200] ; 新增行全绿=True prev 连续=True
+  scratch 3 行 mismatch=[2] cases=['pre', 'fault', 'post'] 首行 prev_sha='GENESIS'
+  篡改行={'line': 2, 'n': 999999, 'sha': '57bf408645b899662588397c7c1a705e8de372633073a471af54313c13e3280d', 'recalc': '6d4b7ffe6a24aebfc2b87e92c59fcd83e2843bd7305e4f4a0ed923256326e0cc'}
+  fault 日志 3 行 事件={'APPEND': 2, 'CHAINFAIL': 1} 时间戳不减=True
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/fault_v423_接单件.py", line 397, in <module>
+    main()
+  File "/data/workspace/homeostat_v21/selfcat/fault_v423_接单件.py", line 275, in main
+    print(f"  probe {R['probe_rows']} 行 mismatch={R['probe_mismatch']} "
+                                                   ~^^^^^^^^^^^^^^^^^^
+KeyError: 'probe_mismatch'
