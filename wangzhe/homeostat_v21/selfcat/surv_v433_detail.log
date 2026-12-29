@@ -1,0 +1,14 @@
+[细核] 主账本=17134 ; 本轮新增=259 ; finding=10 条
+[A 三轨+跨轮] {'arena_rows': 256, 'case_unique': 256, 'pert_groups': 256, 'book_vs_rows': True, 'rows_vs_kernel': True, 'cross_round_v428': {'s1_all_400': True, 's8_all_4': True, 'n_book63': 588}}
+[(a)(b)] keep400=0 两端同谱=True
+[(c)] pairs={'400vs4': 32} gap=396 s8行verdict={'子败': 67, '子胜': 61}
+[(d)] broke={'0': 32} max_absS=[0.5934, 0.5934] std趋势=随 g 单调升 S_end趋势=随 g 单调降 r全0=True
+[不变性] dad=True cap=True 已清理
+[R1/R2] nonstr=[] 日志=26行 PASS留档=True
+[细核行] sha=7c880c8bf81b95d746a8cccb4fae9ce872c98222a1d8ac7925c8aa9bd91a6c13
+VERIFY: {"lines": 17135, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.63, "case": "survivor_anatomy", "combos_n": 64, "k_trig": 1.2, "per_combo": [{"ds": [400, 4, 4, 4], "g": 1.175, "seed": 1}, {"ds": [400, 4, 4, 4], "g": 1.2, "seed": 1}, {"ds": [400, 4, 4, 4], "g": 1.225, "seed": 1}, {"ds": [400, 4, 4, 4], "g": 1.25, "seed": 1}, {"ds": [400, 4, 4, 4], "g": 1.275, "seed": 1}, {"ds": [400, 4, 4, 4], "g": 1.3, "seed": 1}, {"ds": [400, 4, 4, 4], "g":
+{"body": {"E_D": 0.63, "arena_rows": 256, "by": "本机执行者(v4.33 活法解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 surv_v433(函数体一字未动)；契约行(combos 注入+壳绑定+壳侧轨迹探针+单 Ledger+R1R2)先入册；64 combos ×4 扰动 真跑 + 三轨独立复算 + 轨迹探针 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos_n": 64, "contract_sha": "02c0cbf01e804009b93d987ab977248f1da5a2b327113b0209e339037aaa368e", "da
+{"body": {"A_recheck": {"arena_rows": 256, "book_vs_rows": true, "case_unique": 256, "cross_round_v428": {"n_book63": 588, "s1_all_400": true, "s8_all_4": true}, "pert_groups": 256, "rows_vs_kernel": true}, "B_strat": {"doom_all_distinct": [4], "doom_p0_distinct": [4], "high_g": {"keep400": 0, "perturb_distinct": [4], "range": [1.575, 1.95]}, "keep400": 0, "low_g": {"keep400": 0, "perturb_distinct
