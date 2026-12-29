@@ -1,0 +1,7 @@
+[终核精确化行] sha=9eeee4ed0bb4ab721e7a2a6b8022aaac9f5fa97b812326c3a5d8021db6f41bb3
+VERIFY: {"lines": 40178, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.42 过渡档普查接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是只读清点件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cell": "k1.4@0.72", "change": "接入 transanat_v442(函数体一字未动)；契约行(rows 整理+census+anatomy 双行+壳侧内核探针+R1R2)先入册；只读清点 v4.41 已入册两档 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零新竞技行、不扩代", "contract_sha": "eaf732cd687b7973b50240cfe13e22e0d3801185647e6fb64bcdf9ecbbe3d264", "finding": ["解剖件 trans
+{"body": {"A_recheck": {"all_tracks": true, "cell70_n": 588, "cell72_n": 588, "dead_n": 451, "death_steps_agree": true, "g_profile_agree": true, "kernel_vs_rows": true, "max_hang_agree": true, "rows_n": 1176, "seed_profile_agree": true, "surv_n": 137, "zero_new_arena": true}, "B_geography": {"cartesian": true, "core_dead_per_g": [8], "core_g": 34, "core_n": 136, "core_seeds": [1, 3, 4, 8], "exact_
+{"body": {"by": "本机执行者(v4.42 终核精确化)", "case": "transanat_v442_precision", "change": "行数组成、五问判词钉定、两处措辞精确化收口、壳疏漏收口；只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填", "finding": ["行数组成：40173→40177（本行入册前），新增 4 = 契约 1 + census 1 + 竞技 0 + 变形 1 + 补充 1；加和自洽=True；零新竞技行=True", "(a) 精确化：34 g × 4 幸运 seed = 136 笛卡尔块（成立=True）+ 1 个 g=1.975 越境 = 137；low 端死 144、high 端死 23、核心带每格死 8 活 4 ⇒ 两端先死延续；变
