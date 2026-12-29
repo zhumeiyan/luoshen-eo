@@ -1,0 +1,42 @@
+def kceil3_v440(led, dad, k_trig, E_D, gs=None, seeds=12):
+    """v4.40 地图件：权衡曲线的两头——E_ceiling(2.0) 与 E_ceiling(1.3) 定位（本臂 (k_trig,E_D) 由壳逐格重绑）。
+    v4.39：E_ceiling(1.6)=0.85 实点（(0.80,0.85]）；k2.0 到 0.90 仍开 42 格、下界 >0.90；
+    权衡曲线 2 实点（k1.2=0.605、k1.6=0.85）+ 下界族，线性斜率 0.6125/单位 k、
+    饱和形未排——形状「开始显形、未钉定」。
+    v4.39 地形：k1.6 死是断崖（480→255→0）；k2.0 最大单段 −30；
+    margin 债已清：余量是场压定 |S| 幅度、阈值截断存活的贴边余量，
+    k2.0 的 margin 0.1543→0.0004 被吃光——贴边是世界尽头的活法；
+    折回预算 3 / 破阈 4 跨 E 跨 k 全验、闭窗档 49 格 12/12 均匀合流。
+    本轮补曲线两头，壳逐格重绑六次：
+    k2.0 × E∈{0.95,1.00,1.05}（顶端：线性外推 ≈1.095 对不对）
+    k1.3 × E∈{0.66,0.70,0.74}（低段：低端斜率更陡还是更缓）
+    × 49 格 × 12 seed——
+    (a) 各格窗：活格数、窗区间——两臂各在哪档断崖；
+    (b) E_ceiling(2.0) 与 E_ceiling(1.3) 定位——权衡曲线 4 实点，形状（线性/饱和）裁定；
+    (c) 个体衰减接续：k2.0 588→…→505→?；k1.3 425→376→327→?——断崖段单段降幅；
+    (d) 死者形状抽检（壳侧探针）：闭窗档均匀性、r 与破阈——预算 3 到曲线两头是否仍成立；
+    (e) 贴边终局抽检（壳侧探针）：各臂闭窗前一档幸存者 margin——
+        「世界尽头贴边」在曲线两头是否复现（margin→0）。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    med, all_ds = {}, []
+    for g in gs:
+        ds = []
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s440_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        all_ds.extend(ds)
+        ds.sort()
+        med[g] = ds[len(ds) // 2]
+    alive = [g for g in gs if med[g] == 400]
+    led.append({"task": 440, "case": "e_ceiling_curve_ends", "k_trig": k_trig, "E_D": E_D,
+                "alive_cells": len(alive),
+                "window": [min(alive), max(alive)] if alive else "空（全离决）",
+                "indiv_survivors": sum(1 for d in all_ds if d == 400),
+                "grid_median": {f"{g:.3f}": med[g] for g in gs},
+                "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
