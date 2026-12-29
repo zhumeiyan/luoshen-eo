@@ -1,0 +1,38 @@
+def kceil_v438(led, dad, k_trig, E_D, gs=None, seeds=12):
+    """v4.38 地图件：高 k 世界自己的悬崖——E_ceiling(1.6)/E_ceiling(2.0) 定位（本臂 (k_trig,E_D) 由壳逐格重绑）。
+    v4.34~37：0.61 上 k 响应三段形（下悬崖 k≤1.1 + 单调升 + 上平台 k≥1.6
+    全谱 49/49）；k2.0/2.2 个体零死 588/588——0.61 从墙变前沿变家。
+    但高 k 世界自己的 E 悬崖从未测：E_ceiling 只知 k1.2 的 0.605、
+    k1.3/1.4 >0.63 未定位；权衡曲线 E_ceiling(k) 只有一个点。
+    本轮两臂 × 三档，壳逐格重绑六次：
+    (1.6,0.65)、(1.6,0.70)、(1.6,0.75)、(2.0,0.65)、(2.0,0.70)、(2.0,0.75)
+    × 49 格 × 12 seed——
+    (a) 各格窗：活格数、窗区间——上平台臂在 E↑ 下还平不平；
+    (b) E_ceiling(1.6) 与 E_ceiling(2.0)：首个全闭档或下界——
+        权衡曲线的两个新点，曲线形状（线性/饱和）开始显形；
+    (c) 个体 400 幸存数随 E 的衰减曲线——上平台臂对 E 的钝感有多深；
+    (d) 死者形状抽检（壳侧探针）：新死者的 g 位与 r——
+        死从谱哪端先来、折回预算 3 跨 E 是否仍成立。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    med, all_ds = {}, []
+    for g in gs:
+        ds = []
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s438_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        all_ds.extend(ds)
+        ds.sort()
+        med[g] = ds[len(ds) // 2]
+    alive = [g for g in gs if med[g] == 400]
+    led.append({"task": 438, "case": "e_ceiling_highk", "k_trig": k_trig, "E_D": E_D,
+                "alive_cells": len(alive),
+                "window": [min(alive), max(alive)] if alive else "空（全离决）",
+                "indiv_survivors": sum(1 for d in all_ds if d == 400),
+                "grid_median": {f"{g:.3f}": med[g] for g in gs},
+                "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
