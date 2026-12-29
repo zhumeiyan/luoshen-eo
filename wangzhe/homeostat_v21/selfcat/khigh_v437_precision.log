@@ -1,0 +1,7 @@
+[终核精确化行] sha=d07dc32bf7a7542f560fadb310e82c2a74e39587584678310e645d9a346e9270
+VERIFY: {"lines": 26021, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "arena_rows": 1764, "by": "本机执行者(v4.37 旋钮上悬崖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 khigh_v437(函数体一字未动)；契约行(逐臂重绑+单 Ledger+(d) 壳侧探针+R1R2)先入册；三臂各 588 竞技行真跑 + 三轨独立复算 + 跨轮历史序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "1725e9f1be8bf176f499c5f9b7eea01d3de50c200d34314126c8b516f1cd7314", "dad": {"arena_seed": 42, 
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 1764, "case_unique": 1764, "per_arm": {"k1.8": {"alive": 49, "alive_agree": true, "indiv": 586, "indiv_agree": true, "med_agree": true, "med_distinct": [400], "rows_vs_kernel": true, "window": [0.8, 2.0], "window_agree": true}, "k2.0": {"alive": 49, "alive_agree": true, "indiv": 588, "indiv_agree": true, "med_agree": true, "med_distinct": [
+{"body": {"by": "本机执行者(v4.37 终核精确化)", "c_exact": {"indiv_seq": [0, 0, 0, 167, 425, 503, 536, 578, 586, 588, 588], "wording": "(c) 个体序列 0→0→0→167→425→503→536→578→586→588→588 单调不减到 588 饱和；k2.0/2.2 达 49 格×12 seed 全活、个体零死；饱和点不是上悬崖"}, "case": "khigh_v437_precision", "change": "行数组成、『上平台非上悬崖』措辞、序列项目与饱和点、折回预算空集口径、壳疏漏收口钉准；只读复算，不重跑片段", "d_exact": {"broke_all4": true, "dead_n": {"k1.8": 2, "k2.0": 0, "k2.2"
