@@ -1,0 +1,39 @@
+def transanat_v442(led, rows=None):
+    """v4.42 解剖件：世界尽头的 137 人——k1.4@0.72 过渡档幸存者普查（只读清点，零新竞技行）。
+    v4.40/41：过渡档结构三处复现（k1.3@0.66、k1.4@0.72、k1.5@0.77）——
+    中位断崖比个体断崖早一档，「种群已闭、个体越境」；
+    k1.4@0.72：451 死 / 137 活；其前一档 0.70 开 35 格 [1.1,1.95]；
+    闭窗档 r⊆{3}、破阈⊆{4}、margin 0.0003~0.0036、r>0 幸存者 0。
+    本轮只读清点 v4.41 已入册的 588 行（不重跑、不调 arena、零新竞技行）——
+    (a) 137 幸存者的 g 分布：聚在原窗 [1.1,1.95] 内部还是均匀薄摊？
+        两端先死（快端软肋）在过渡档是否延续；
+    (b) 幸存者的 seed 结构：12 seed 均摊还是幸运 seed 主导——
+        对照 v4.30 k1.2@0.61 的幸存 seed 集 {1,3,4,7,8}；
+    (c) 死者 451 的死步谱与 g 位：过渡档的死亡地理；
+    (d) 死者长尾：吊命（4<d<400）最大步——最大吊命 340（跨 k 不变量）到过渡档是否成立；
+    (e) 与 0.70 档（35 格开窗）幸存者对照：137 是 0.70 档幸存者的子集吗——
+        谁活过了断崖；g 落在 [1.1,1.95] 之外的越境个体有几个。
+    finding 禁预填；只读清点、入册 census+anatomy 行；探针走壳侧（内核重放、不写主链）。"""
+    tag72, tag70 = "s441_k140_E720_", "s441_k140_E700_"
+    cell72 = [r for r in rows if str(r.get("tag", "")).startswith(tag72)]
+    cell70 = [r for r in rows if str(r.get("tag", "")).startswith(tag70)]
+    surv = [r for r in cell72 if r.get("D_steps") == 400]
+    dead = [r for r in cell72 if r.get("D_steps") != 400]
+    g_surv, seed_surv = {}, {}
+    for r in surv:
+        g_surv[r["g"]] = g_surv.get(r["g"], 0) + 1
+        seed_surv[r["arena_seed"]] = seed_surv.get(r["arena_seed"], 0) + 1
+    set70 = {(r["g"], r["arena_seed"]) for r in cell70 if r.get("D_steps") == 400}
+    cross = [r for r in surv if r["g"] < 1.1 or r["g"] > 1.95]
+    hang = sorted(r["D_steps"] for r in dead if 4 < r.get("D_steps", 0) < 400)
+    led.append({"task": 442, "case": "transition_notch_census",
+                "cell": "k1.4@0.72", "alive": len(surv), "dead": len(dead),
+                "g_profile": {f"{g:.3f}": n for g, n in sorted(g_surv.items())},
+                "seed_profile": {str(s): n for s, n in sorted(seed_surv.items())},
+                "death_steps": sorted(r["D_steps"] for r in dead),
+                "max_hang": max(hang) if hang else None,
+                "subset_of_070": sum(1 for r in surv if (r["g"], r["arena_seed"]) in set70),
+                "cross_border": len(cross),
+                "cross_g": sorted({r["g"] for r in cross}),
+                "source": "v4.41 已入册 588 行只读"})
+    return True
