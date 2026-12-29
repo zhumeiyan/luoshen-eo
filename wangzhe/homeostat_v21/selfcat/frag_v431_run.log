@@ -1,0 +1,31 @@
+  File "/data/workspace/homeostat_v21/selfcat/frag_v431_接单件.py", line 58
+    def frag_v431(led, dad, k_trig, E_D=0.61, tails, perturb=(1, 2, 3, 4, 5)):
+                                              ^^^^^
+SyntaxError: parameter without a default follows parameter with a default
+[接单] 主账本起始行数=16475 ; verify={"lines": 16475, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+[壳职责] 从 hang_anatomy 行读入 tails=78
+
+[契约行] sha=50e2588fc1f7894cc59e1ad8393001827bed6f373ac224ae20653f6f2862b5aa
+[单档] k_trig=1.2 E_D=0.61 ; dad={'g': 1.802, 'cap': 2.296, 'arena_seed': 42, 'lineage_seed': 42} ; 无壳补全局 E
+[预计] 竞技行 = 78×5 = 390 ; +1 frag_strat
+[机制件] frag_v431 返回=True
+[主跑完成] 主账本 16476→16867 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch']
+
+[独立复算] 新增 392 行 = 契约 1 + 竞技 390 + frag_strat 1 ; case 唯一 390 / 扰动组 390
+  book.per_indiv vs 入册行=True ; 入册行 vs 内核重放=True ; strat 独立复算=True
+(a) strat_drop_ratio={'11-36': 0.251, '5-10': -0.556, '69+': 0.805} ; strat_n={'11-36': 11, '5-10': 64, '69+': 3} ; 各层 min/max={'5-10': [-12.867, 0.54], '11-36': [-1.427, 0.783], '69+': [0.569, 0.932]}
+(b) 三层降幅序=[-0.556, 0.251, 0.805] ; 梯度成立=True
+(c) 注定者 17 个 / 17 格；是本格 base 最长者=9 ; seed 分布={'8': 15, '7': 2}
+(d) 340 王者=[(1.975, 8, 340, {'base': 340, 'mean': 23.0, 'perturbed': [4, 4, 4, 4, 99]})]
+扰动后 distinct=[4, 5, 6, 7, 9, 10, 11, 14, 16, 17, 24, 30, 36, 42, 69, 99, 340, 400] ; 400=3 4=251 ; 三类计数={'n_any_still': 76, 'n_all_still': 0, 'n_all_vanish': 2}
+
+[变形行] sha=5c3105f9adf8754a9d25665a2c24c64da0ecaee6a66f10e22eceb7c9c27e1697
+FINAL VERIFY: {"lines": 16868, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_s431p5_g2000_s8", "dad": {"B_d": 0.0708, "D_d": 0.9369, "D_steps": 4, "cap": 2.296, "g": 1.802}, "kid": {"B_d": 0.2144, "D_d": 0.8526, "D_steps": 14, "cap": 2.296, "g": 2.0}, "prev_sha": "7481a25e4d3d2599eb2378305728b8fff21eadb0427406bcc3f2900a4a3a8194", "task": 5, "verdict": "子败"}, "sha": "85fe84eebff02028870ed012d14acb566005eb73b14d32fc0b31d26153e5fa2e"}
+{"body": {"E_D": 0.61, "case": "frag_strat", "k_trig": 1.2, "per_indiv": {"g0.800_s1": {"base": 5, "mean": 4.4, "perturbed": [4, 5, 5, 4, 4]}, "g0.800_s3": {"base": 5, "mean": 4.6, "perturbed": [5, 4, 4, 5, 5]}, "g0.800_s4": {"base": 5, "mean": 4.4, "perturbed": [4, 4, 5, 5, 4]}, "g0.800_s7": {"base": 5, "mean": 4.2, "perturbed": [5, 4, 4, 4, 4]}, "g0.800_s8": {"base": 5, "mean": 4.2, "perturbed": [4, 4, 4, 4, 5]}, "g0.825_s1": {"base": 5, "mean": 4.4, "perturbed": [4, 5, 5, 4, 4]}, "g0.825_s3": {"base": 5, "mean":
+{"body": {"E_D": 0.61, "arena_rows": 390, "by": "本机执行者(v4.31 脆性分层接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 frag_v431(函数体一字未动)；契约行(tails 注入+壳绑定+v4.30 补丁被吸收+单 Ledger+R1R2)先入册；78 长尾 ×5 扰动 真跑 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "50e2588fc1f7894cc59e1ad8393001827bed6f373ac224ae20653f6f2862b5aa", "dad": {"arena_seed": 42, "cap": 2.296, "g": 1.802, "lineage_seed": 42}, "finding": ["机制件 frag_v431 真跑(片段函数体一字未动)：契约行(tails 注入/arena_v38 壳绑定/v4.30
+
+FRAG_V431_RUN PASS
