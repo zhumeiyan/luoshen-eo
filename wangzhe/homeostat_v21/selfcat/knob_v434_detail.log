@@ -1,0 +1,20 @@
+[细核] 主账本=20672 ; 本轮新增=3536 ; finding=10 条 ; knob_scan=6
+[A 三轨] True ; 3528 行/3528 唯一串
+[(b)] k1.2 跨轮={'v428_book_n': 588, 'k12_all_equal': True, 'census_167': 167, 'k12_indiv': 167, 'reconcile': True}
+[(c)(d)] k 响应首开窗区间=[1.2, 1.3]
+    k0.9 {'alive': 0, 'bands': [], 'continuous': False, 'window': '空（全离决）', 'indiv_surv': 0, 'med_distinct': [4]}
+    k1.0 {'alive': 0, 'bands': [], 'continuous': False, 'window': '空（全离决）', 'indiv_surv': 0, 'med_distinct': [4]}
+    k1.1 {'alive': 0, 'bands': [], 'continuous': False, 'window': '空（全离决）', 'indiv_surv': 0, 'med_distinct': [4]}
+    k1.2 {'alive': 0, 'bands': [], 'continuous': False, 'window': '空（全离决）', 'indiv_surv': 167, 'med_distinct': [4]}
+    k1.3 {'alive': 39, 'bands': [[1.025, 1.975, 39]], 'continuous': True, 'window': [1.025, 1.975], 'indiv_surv': 425, 'med_distinct': [5, 6, 14, 18, 400]}
+    k1.4 {'alive': 42, 'bands': [[0.95, 1.975, 42]], 'continuous': True, 'window': [0.95, 1.975], 'indiv_surv': 503, 'med_distinct': [5, 6, 8, 14, 44, 400]}
+[seed 结构] {'k1.2': {'n': 167, 'seed_hist': {'1': 34, '3': 34, '4': 33, '7': 32, '8': 34}, 'n_seed': 5, 'g_range': [1.125, 1.95]}, 'k1.3': {'n': 425, 'seed_hist': {'0': 39, '1': 39, '3': 39, '4': 38, '5': 38, '6': 39, '7': 38, '8': 39, '9': 39, '10': 38, '11': 39}, 'n_seed': 11, 'g_range': [1.025, 1.975]}, 'k1.4': {'n': 503, 'seed_hist': {'0': 42, '1': 42, '2': 42, '3': 42, '4': 41, '5': 42, '6': 43, '7': 41, '8': 42, '9': 42, '10': 42, '11': 42}, 'n_seed': 12, 'g_range': [0.95, 2.0]}}
+[不变性] dad=True cap=True 已清理
+[R1/R2] nonstr=[] 日志=34行 PASS=True 壳疏漏=0
+[细核行] sha=38555ba2b95d0c413c73974256c7d25383f5c61f852eaa4a1f99914b4117bbd3
+VERIFY: {"lines": 20673, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "alive_cells": 42, "case": "knob_scan", "grid": "g 0.80~2.00 步 0.025", "grid_median": {"0.800": 5, "0.825": 5, "0.850": 5, "0.875": 6, "0.900": 8, "0.925": 14, "0.950": 400, "0.975": 400, "1.000": 400, "1.025": 400, "1.050": 400, "1.075": 400, "1.100": 400, "1.125": 400, "1.150": 400, "1.175": 400, "1.200": 400, "1.225": 400, "1.250": 400, "1.275": 400, "1.300": 400, "1.325"
+{"body": {"E_D": 0.61, "arena_rows": 3528, "by": "本机执行者(v4.34 旋钮全扫描接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 knob_v434(函数体一字未动)；契约行(逐臂重绑+单 Ledger+六臂合读+R1R2)先入册；六臂各 588 竞技行真跑 + 三轨独立复算 + 跨轮对账 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "5e5bf34ef0c53e0091515ce5e038797127e1dca94834f274ffcef02e41d95040", "dad": {"arena_seed": 42, "cap": 
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 3528, "case_unique": 3528, "per_arm": {"k0.9": {"alive_agree": true, "indiv_agree": true, "med_agree": true, "rows_vs_kernel": true}, "k1.0": {"alive_agree": true, "indiv_agree": true, "med_agree": true, "rows_vs_kernel": true}, "k1.1": {"alive_agree": true, "indiv_agree": true, "med_agree": true, "rows_vs_kernel": true}, "k1.2": {"alive_ag
