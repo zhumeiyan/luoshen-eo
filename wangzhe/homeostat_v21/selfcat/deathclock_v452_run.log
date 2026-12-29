@@ -1,0 +1,25 @@
+[接单] 主账本起始行数=40618 ; verify={"lines": 40618, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[判据归一] expect_err=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[纪律] R1 升级(写入器层强制 S) / R2 tee -a 留档 ; finding 禁预填；单 Ledger + 不并发读；零重放、零竞技行；绝对路径
+[绑定] archived_dsteps=588 行 ; archived_340 坐标=14 个 ; v4.42 定义行=3
+[340 坐标 g 分布] {'1.975': 11, '2.0': 3}
+
+[契约行] sha=15556c0dec48b0e6a7815a1f9045ad1c3c7b463be842ad1944978e083da89c89
+[片段清点] deathclock_v452 返回=True ; led.append 已还原=True
+[清点完成] 主账本 40619→40620 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+
+[三轨] census↔独立重算=True census↔第三路径=True ↔已入册=True 全绿=True
+  (a) 直方图={'4': 392, '5': 41, '6': 4, '10': 5, '11': 2, '21': 1, '14': 1, '36': 1, '400': 137, '18': 1, '32': 1, '16': 1, '99': 1} 双峰=False verdict=单一巨峰 D=4 + 稀疏慢尾（慢尾簇 1.55%<5%），非双峰
+  (b) 各带={'低端 g<1.1': {'n': 144, 'dead': 144, 'surv': 0, 'D4': 96, 'D_le_11': 144, 'D_ge_14': 0, 'slow_tail': [], 'mean_D': 4.5347, 'max_D': 11}, 'g=1.1 过渡': {'n': 12, 'dead': 12, 'surv': 0, 'D4': 8, 'D_le_11': 9, 'D_ge_14': 3, 'slow_tail': [14, 21, 36], 'mean_D': 9.4167, 'max_D': 36}, '核心 1.125~1.95': {'n': 408, 'dead': 272, 'surv': 136, 'D4': 272, 'D_le_11': 272, 'D_ge_14': 0, 'slow_tail': [], 'mean_D': 4.0, 'max_D': 4}, '高端 >1.95': {'n': 24, 'dead': 23, 'surv': 1, 'D4': 16, 'D_le_11': 19, 'D_ge_14': 4, 'slow_tail': [16, 18, 32, 99], 'mean_D': 10.913, 'max_D': 99}}
+  (c) 340 全链=14 g 分布={'1.975': 11, '2.0': 3}
+  (d) 幸存者钟={'surv_n': 137, 'r_zero': '137 条 r=0（v4.42 内核探针 + v4.50 first_footprint）', 'breach_zero': '137 条破阈 0 次（全部 max_absS<0.7）', 'ever_breached_but_alive': 0, 'zero_breach_survivors': 137, 'v450_late_argmax': 5, 'note': 'v4.50 的 5 条 argmax_step!=0 是晚期最大值微超 e1，但未破 0.7 阈 ⇒ 不算『曾破阈未死者』'}
+
+[变形行/anatomy] sha=0565322e5e6fdd72c91538060c09d25e70208595b6713513836b56dc9c7ccc95
+FINAL VERIFY: {"lines": 40621, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "严格递归字符串化所有入册 dict 键", "R1_upgrade": {"note": "v4.48 立的写入器层强制 S 条款继续生效", "restore": "片段返回后立即还原原 bound method", "solution": "led.append 临时包 lambda body: orig_append(S(body))，仅覆盖本次片段调用、之后还原；片段函数体一字未动"}, "R2_logkeep": "壳脚本重定向 tee -a 留档，禁止 > 覆盖日志", "author_debt": {"v425": "v4.25 k1.0@0.60 错记欠账照挂（v4.47 archived 对账抓出）", "v446": "符号取反欠账照挂（archived 对账抓出、不回改）"}, "binding_gap": {"archived_340": "v4.42 已入册『340 局部现象』原始定义 + 全链 D_steps==340 的 14 个坐标（g/seed/(k,E) 档）只读整理；v4.42 的『6 档共 8 次』为主图竞技行口径（排除 s430p/s4
+{"body": {"archived_340": {"coords": [{"case": "arena2_s425_k120_E60_g1975_s8", "g": 1.975, "kE": "k120_E60"}, {"case": "arena2_s428_k120_E61_g1975_s8", "g": 1.975, "kE": "k120_E61"}, {"case": "arena2_s429_k120_E605_g1975_s8", "g": 1.975, "kE": "k120_E605"}, {"case": "arena2_s430_k120_E610_g1975_s8", "g": 1.975, "kE": "k120_E610"}, {"case": "arena2_s430p1_g1975_s8", "g": 1.975, "kE": "扰动探针/无kE"}, {"case": "arena2_s430p2_g1975_s8", "g": 1.975, "kE": "扰动探针/无kE"}, {"case": "arena2_s430p3_g1975_s8", "g": 1.975, "kE": "
+{"body": {"by": "本机执行者(v4.52 死亡时钟接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 deathclock_v452(函数体一字未动)；契约行(archived_dsteps/archived_340 绑定+时钟口径+(a)(b)(c)(d) 纯计算探针+R1 升级/判据归一/三轨)先入册；写入器层强制 S 后调片段并还原；死亡时钟清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零重放、零竞技行、不扩代", "contract_sha": "15556c0dec48b0e6a7815a1f9045ad1c3c7b463be842ad1944978e083da89c89", "finding": ["死亡时钟件 deathclock_v452 纯读数件(片段函数体一字未动)：契约行(archived_dsteps/archived_340 绑定/时钟口径/R1 升级/判据归一/三轨)先入册 sha=15556c0d
+
+DEATHCLOCK_V452_RUN PASS
