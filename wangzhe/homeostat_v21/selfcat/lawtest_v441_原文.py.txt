@@ -1,0 +1,44 @@
+def lawtest_v441(led, dad, k_trig, E_D, gs=None, seeds=12):
+    """v4.41 地图件：权衡曲线的定律检验——E_ceiling(1.4)/E_ceiling(1.5) 补点并验线性律（本臂 (k_trig,E_D) 由壳逐格重绑）。
+    v4.40：曲线 4 实点 {k1.2:0.605, k1.3:0.66, k1.6:0.85, k2.0:1.05}，
+    分段斜率 0.55/0.6333/0.50、整体 0.5563——近似线性 + 高段轻微趋缓；
+    k1.3 中位断崖比个体断崖早一档（0.66 个体仍活 169——「种群已闭、个体越境」过渡档）；
+    天花板单段 −255/−257 与 k 无关——钝感差只在非天花板段成立；
+    贴边终局复现（margin 0.0/0.0037/0.0035、震荡非单调）；r>0 少数活法到两头消失。
+    4 点拟合线性律：E_ceiling(k) ≈ 0.605 + 0.5563×(k−1.2)——
+    但 k1.4/1.5 两点空缺、律未检验：内插预测 E_ceiling(1.4)≈0.716、E_ceiling(1.5)≈0.772。
+    本轮补点检验，壳逐格重绑六次（0.02 步细分定位）：
+    k1.4 × E∈{0.70,0.72,0.74}；k1.5 × E∈{0.75,0.77,0.79}
+    × 49 格 × 12 seed——
+    (a) 各格窗：活格数、窗区间——两臂各在哪档断崖；
+    (b) E_ceiling(1.4)/(1.5) 定位（0.02 宽区间）——与线性律预测对账：
+        残差 ≤0.01 ⇒ 律成立，曲线升格；偏离 ⇒ 记形状只记图；
+    (c) 个体衰减接续：k1.4 503→490→490→?；k1.5 536→?——
+        天花板单段降幅是否 ≥200（与 −255/−257 同量级）；
+    (d) 死者形状抽检（壳侧探针）：闭窗档均匀性、r 与破阈、
+        「种群已闭、个体越境」过渡档是否复现（中位断崖比个体早一档）；
+    (e) 贴边终局与少数活法（壳侧探针）：闭窗前档 margin→0 否、r>0 幸存者数——
+        「世界尽头贴边」与「少数活法消失」在补点是否复现。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    med, all_ds = {}, []
+    for g in gs:
+        ds = []
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s441_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        all_ds.extend(ds)
+        ds.sort()
+        med[g] = ds[len(ds) // 2]
+    alive = [g for g in gs if med[g] == 400]
+    led.append({"task": 441, "case": "e_ceiling_lawtest", "k_trig": k_trig, "E_D": E_D,
+                "alive_cells": len(alive),
+                "window": [min(alive), max(alive)] if alive else "空（全离决）",
+                "indiv_survivors": sum(1 for d in all_ds if d == 400),
+                "grid_median": {f"{g:.3f}": med[g] for g in gs},
+                "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
