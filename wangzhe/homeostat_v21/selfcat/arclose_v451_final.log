@@ -1,0 +1,2 @@
+[最终登记行] sha= e9edc1de7221ef12c7f530a95ca4ec031d7222aa6db9885723e4a39b3566398f
+VERIFY: {"lines": 40618, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
