@@ -1,0 +1,10 @@
+[收口] 主账本=40577 ; 本轮新增=3 ; finding=10 条
+[修正后三轨] 全绿=True
+[诊断行] sha=4e031c0e8595f44219c6e471e9d9a96fe1a89c5f2bc3b4c0626e929b4b2df650
+[细核行] sha=6677ea8fae8264499a3cdd64d078775789257aaecd8b5eae58d86f2b2e414c77
+VERIFY: {"lines": 40579, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.45 前四步开奖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 firstcut_v445(函数体一字未动)；契约行(traj_fn 绑定+(c)(d) 壳侧探针+三轨+严格 R1/R2)先入册；前 30 步轨迹清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "14505ab2cafe9a5e16244ab2f484ec69eb92e9ec293ec2561ce2bc57ab70cc9a", "finding": ["解剖件 firstcut_v445 纯读数件(片段函数体一字未动)：契约行(traj
+{"body": {"by": "本机执行者(v4.45 壳疏漏诊断)", "case": "firstcut_v445_diag", "change": "诊断 FIRSTCUT_V445_RUN FAIL 归因、轨 3 探针 r_t 口径修正、壳疏漏登记；不回改旧行、不重跑片段", "damaged_findings": {"finding1": "三轨全绿=False（修正后应为 True）", "finding1b": "census↔kernel=False、traj2↔kernel=False（修正后全 True）"}, "discipline": "只增不删；诊断行由同一 Ledger 实例 append；严格 R1", "fail_attribution": {"cause": "壳轨 3（HomeostatTrig 内核对象重放）把 r_t 记成了 step 之后的 h.
+{"body": {"A_recheck": {"all_tracks": true, "census_vs_track2": true, "census_vs_track3": true, "per_pair_n": 36, "track2_vs_track3": true, "zero_new_arena": true}, "B_firststep": {"first_step": {"0": {"e1": 0.754442, "e1_minus_thr": 0.054442, "noise1": 0.034442}, "1": {"e1": 0.683436, "e1_minus_thr": -0.016564, "noise1": -0.036564}, "10": {"e1": 0.72714, "e1_minus_thr": 0.02714, "noise1": 0.00714
