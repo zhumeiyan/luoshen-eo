@@ -1,0 +1,15 @@
+[细核] 主账本=40176 ; 本轮新增=3 ; finding=12 条 ; census=k1.4@0.72
+[A 三轨] True ; 零新竞技行=True
+[(a)] 笛卡尔 34×4=136 成立=True low死=144 high死=23
+[(b)] seed 集=[1, 3, 4, 8] 是 v430 子集=True 少=[7]
+[(c)] 死步谱=[4, 5, 6, 10, 11, 14, 16, 18, 21, 32, 36, 99] g位=49 均匀12=False
+[(d)] max_hang=99 340 历史档=6 v441 六档 340 总数=0
+[(e)] 子集=137/137 掉队=111 非幸运seed=105 越境=1
+[R1/R2] nonstr=[] 日志=24行 PASS=True 组成自洽=True
+[细核行] sha=1c84912b5ce261b9a20ab67df140d3afad90feacda9538fdd568d51a6b7d9a92
+VERIFY: {"lines": 40177, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"alive": 137, "case": "transition_notch_census", "cell": "k1.4@0.72", "cross_border": 1, "cross_g": [1.975], "dead": 451, "death_steps": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 
+{"body": {"by": "本机执行者(v4.42 过渡档普查接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是只读清点件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cell": "k1.4@0.72", "change": "接入 transanat_v442(函数体一字未动)；契约行(rows 整理+census+anatomy 双行+壳侧内核探针+R1R2)先入册；只读清点 v4.41 已入册两档 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零新竞技行、不扩代", "contract_sha": "eaf732cd687b7973b50240cfe13e22e0d3801185647e6fb64bcdf9ecbbe3d264", "finding": ["解剖件 trans
+{"body": {"A_recheck": {"all_tracks": true, "cell70_n": 588, "cell72_n": 588, "dead_n": 451, "death_steps_agree": true, "g_profile_agree": true, "kernel_vs_rows": true, "max_hang_agree": true, "rows_n": 1176, "seed_profile_agree": true, "surv_n": 137, "zero_new_arena": true}, "B_geography": {"cartesian": true, "core_dead_per_g": [8], "core_g": 34, "core_n": 136, "core_seeds": [1, 3, 4, 8], "exact_
