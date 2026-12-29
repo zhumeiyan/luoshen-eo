@@ -1,0 +1,7 @@
+[判别探针] 主账本(探针前): 40628 链错: ['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[判别] 好行写入=1 坏行拒写=True msg=R1 拒写：非字符串键 ['.7']
+[不变性探针] {'note': '定点重放只依赖 (g, arena_seed, k, E)，不经 dad/竞技判决列、不写主链；cap 死维 v4.14 已证、v4.43 已证 rng 只消费 arena_seed', 'cap_dead_dim': 'v4.14', 'lineage_noop': 'v4.43'}
+[判据复核] coords=14 seed={'8': 14} ext_all=78 cluster=4 breach=[337, 338, 339, 340] g_after=[0.7251] tracks={'n': 14, 'all_D340': True, 'all_first337': True, 'all_breach_same': True, 'all_death_noise_nonext': True, 'all_r3': True}
+DISCRIMINATOR PASS
+[判别探针] Ledger.append 类属性已还原= True
+[判别探针] 主账本(探针后): 40628 链错: ['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
