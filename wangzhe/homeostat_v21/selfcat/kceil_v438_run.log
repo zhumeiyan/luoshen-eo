@@ -1,0 +1,39 @@
+[接单] 主账本起始行数=26021 ; verify={"lines": 26021, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+[阈值口径] (d) 破阈用 0.5*k = {1.6: 0.8, 2.0: 1.0}；v4.36 的 0.6 基准线不带入本轮
+
+[契约行] sha=47fd70dcb3eb5efc1583dab0035f8d852e1c1639da70e7e3bc335e8d992497ca
+[六格] [(1.6, 0.65), (1.6, 0.7), (1.6, 0.75), (2.0, 0.65), (2.0, 0.7), (2.0, 0.75)] ; dad={'g': 1.802, 'cap': 2.296, 'arena_seed': 42, 'lineage_seed': 42}
+[预计] 竞技行 = 6×49×12 = 3528 ; +6 e_ceiling_highk
+[格 k=1.6 E=0.65] kceil_v438 返回=True
+[格 k=1.6 E=0.7] kceil_v438 返回=True
+[格 k=1.6 E=0.75] kceil_v438 返回=True
+[格 k=2.0 E=0.65] kceil_v438 返回=True
+[格 k=2.0 E=0.7] kceil_v438 返回=True
+[格 k=2.0 E=0.75] kceil_v438 返回=True
+[主跑完成] 主账本 26022→29556 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch']
+
+[独立复算] 新增 3535 行 = 契约 1 + 竞技 3528 + e_ceiling_highk 6 ; case 唯一 3528/3528 ; 三轨全绿=True
+  k1.6_E0.65: alive=45 window=[0.875, 1.975] indiv=548 med_distinct=[6, 10, 14, 165, 400] 三轨=(True,True,True,True)
+    (d) 死者=40 r={'3': 40} broke_thr={'4': 40} g={'0.8': 11, '0.825': 11, '0.85': 10, '2.0': 8} low_g=32 high_g=8
+  k1.6_E0.7: alive=42 window=[0.95, 1.975] indiv=505 med_distinct=[5, 6, 7, 21, 46, 400] 三轨=(True,True,True,True)
+    (d) 死者=83 r={'3': 83} broke_thr={'4': 83} g={'0.8': 12, '0.825': 12, '0.85': 12, '0.875': 12, '0.9': 12, '0.925': 12, '2.0': 11} low_g=72 high_g=11
+  k1.6_E0.75: alive=40 window=[1.0, 1.975] indiv=480 med_distinct=[5, 6, 7, 20, 400] 三轨=(True,True,True,True)
+    (d) 死者=108 r={'3': 108} broke_thr={'4': 108} g={'0.8': 12, '0.825': 12, '0.85': 12, '0.875': 12, '0.9': 12, '0.925': 12, '0.95': 12, '0.975': 12, '2.0': 12} low_g=96 high_g=12
+  k2.0_E0.65: alive=49 window=[0.8, 2.0] indiv=587 med_distinct=[400] 三轨=(True,True,True,True)
+    (d) 死者=1 r={'3': 1} broke_thr={'4': 1} g={'2.0': 1} low_g=0 high_g=1
+  k2.0_E0.7: alive=49 window=[0.8, 2.0] indiv=586 med_distinct=[400] 三轨=(True,True,True,True)
+    (d) 死者=2 r={'3': 2} broke_thr={'4': 2} g={'2.0': 2} low_g=0 high_g=2
+  k2.0_E0.75: alive=49 window=[0.8, 2.0] indiv=584 med_distinct=[400] 三轨=(True,True,True,True)
+    (d) 死者=4 r={'3': 4} broke_thr={'4': 4} g={'2.0': 4} low_g=0 high_g=4
+(跨轮 0.61 全谱): {0.9: {'alive': 0, 'indiv': 0}, 1.0: {'alive': 0, 'indiv': 0}, 1.1: {'alive': 0, 'indiv': 0}, 1.2: {'alive': 0, 'indiv': 167}, 1.3: {'alive': 39, 'indiv': 425}, 1.4: {'alive': 42, 'indiv': 503}, 1.5: {'alive': 44, 'indiv': 536}, 1.6: {'alive': 49, 'indiv': 578}, 1.8: {'alive': 49, 'indiv': 586}, 2.0: {'alive': 49, 'indiv': 588}, 2.2: {'alive': 49, 'indiv': 588}}
+
+[变形行] sha=cea7a9ca8aa9dd17368c73c9d5fbffdce94b30aa0326451b93dc5bf15212fb54
+FINAL VERIFY: {"lines": 29557, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_s438_k200_E750_g2000_s11", "dad": {"B_d": 0.0708, "D_d": 0.4177, "D_steps": 400, "cap": 2.296, "g": 1.802}, "kid": {"B_d": 0.2855, "D_d": 0.2855, "D_steps": 400, "cap": 2.296, "g": 2.0}, "prev_sha": "7063f8b3976b2ba8b31cc062d62ada1d15e9bbe36b55a84b0b7676f7615f584a", "task": 5, "verdict": "子败"}, "sha": "ea88e3ccf97b4a1284fa56adf4f47c475267cd8a67bde433d2a13b15018c02e9"}
+{"body": {"E_D": 0.75, "alive_cells": 49, "case": "e_ceiling_highk", "grid": "g 0.80~2.00 步 0.025", "grid_median": {"0.800": 400, "0.825": 400, "0.850": 400, "0.875": 400, "0.900": 400, "0.925": 400, "0.950": 400, "0.975": 400, "1.000": 400, "1.025": 400, "1.050": 400, "1.075": 400, "1.100": 400, "1.125": 400, "1.150": 400, "1.175": 400, "1.200": 400, "1.225": 400, "1.250": 400, "1.275": 400, "1.300": 400, "1.325": 400, "1.350": 400, "1.375": 400, "1.400": 400, "1.425": 400, "1.450": 400, "1.475": 400, "1.500": 400
+{"body": {"arena_rows": 3528, "by": "本机执行者(v4.38 高 k E 悬崖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 kceil_v438(函数体一字未动)；契约行(逐格重绑+单 Ledger+(d) 壳侧探针+R1R2)先入册；六格各 588 竞技行真跑 + 三轨独立复算 + 跨轮历史序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos": [[1.6, 0.65], [1.6, 0.7], [1.6, 0.75], [2.0, 0.65], [2.0, 0.7], [2.0, 0.75]], "contract_sha": "47fd70dcb3eb5efc1583dab0035f8d852e1c1639da70e7e3bc335e8d992497ca", "dad": {"arena_seed": 42, "cap": 2.296, "g": 1.802, "lineage_seed": 
+
+KCEIL_V438_RUN PASS
