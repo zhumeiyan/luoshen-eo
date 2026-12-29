@@ -1,0 +1,36 @@
+def frag_v431(led, dad, k_trig, E_D=0.61, tails, perturb=(1, 2, 3, 4, 5)):
+    """v4.31 机制件：吊命脆性分层——越长越脆吗（本臂 k_trig 由壳绑定）。
+    v4.30：耦合——g 带给吊命倾向、seed 定个体命运；61/78 至少一次仍吊命、
+    17/78 全消失、0/78 全三次仍吊命；每个长尾 g 格恰 1 个个体彻底失吊命。
+    壳探针未按步长分层——「越长越脆」欠着。本轮补：
+    v4.30 已入册 78 长尾清单（壳从 hang_anatomy 行读入传入），每个个体
+    换 arena_seed 5 次（s+1..s+5）重放——
+    (a) 脆性 vs 吊命长度：按 base 分层（5~10、11~36、69+），各层平均降幅
+        (base − 扰动后均值)/base——越长降幅越大？
+    (b) 判定：梯度成立 ⇒「越长越脆」入册；不成立 ⇒ 改口入册；
+    (c) 每格「注定者」：17 格各自那 1 个全消失个体，是不是本格 base 最长者；
+    (d) 340 王者：base=340 的个体扰动后步谱——王者最脆还是最韧。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    out = {}
+    for g, s, d0 in tails:
+        ds = []
+        for p in perturb:
+            kid = {"g": g, "cap": 2.296, "arena_seed": s + p, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s431p{p}_g{int(g*1000)}_s{s}", E_D=E_D)
+            ds.append(r[1][1])
+        out[f"g{g:.3f}_s{s}"] = {"base": d0, "perturbed": ds,
+                                 "mean": round(sum(ds) / len(ds), 2)}
+    def band(d):
+        return "5-10" if d <= 10 else ("11-36" if d <= 36 else "69+")
+    strat = {}
+    for k, v in out.items():
+        strat.setdefault(band(v["base"]), []).append(
+            round((v["base"] - v["mean"]) / v["base"], 3))
+    led.append({"task": 431, "case": "frag_strat", "k_trig": k_trig, "E_D": E_D,
+                "per_indiv": out,
+                "strat_drop_ratio": {b: round(sum(v) / len(v), 3)
+                                     for b, v in strat.items()},
+                "strat_n": {b: len(v) for b, v in strat.items()},
+                "tails_n": len(tails), "perturb": list(perturb)})
+    return True
