@@ -1,0 +1,36 @@
+def knob_v435(led, dad, k_trig, E_D, gs=None, seeds=12):
+    """v4.35 地图件：新世界的边缘——k↑ 开窗极限与 E↑ 种群天花板（本臂 (k_trig,E_D) 由壳逐格重绑）。
+    v4.34：悬崖不是绝对的——0.61 上 k1.3 开 39 格 [1.025,1.975]、k1.4 开 42 格
+    [0.95,1.975]，个体 0→167→425→503、seed 覆盖至全 12——
+    v4.29 的「可居世界 [0.40,0.605)」只是 k1.2 变体的边界，世界是族。
+    本轮补两向，钉「世界族」的形：
+    (i) k↑：k1.5/1.6 × E_D=0.61——开窗继续变宽到全谱 49/49，还是封顶？
+    (ii) E↑：k1.3/1.4 × E_D∈{0.62,0.63}——新形态自己的悬崖在哪，
+        种群天花板 E_ceiling(k) 开始成形；
+    壳逐格重绑六次：(1.5,0.61)、(1.6,0.61)、(1.3,0.62)、(1.3,0.63)、(1.4,0.62)、(1.4,0.63)——
+    每格读数照 v4.34：活格数、窗、个体 400 幸存数、中位谱；
+    合读：(iii) E_ceiling(k) 曲线——k1.2:0.605 已有，k1.3/1.4 的天花板本轮定位；
+    (iv) k↔E_D 权衡——同开窗能力下 k 与 E 的兑换率。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    med, all_ds = {}, []
+    for g in gs:
+        ds = []
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s435_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        all_ds.extend(ds)
+        ds.sort()
+        med[g] = ds[len(ds) // 2]
+    alive = [g for g in gs if med[g] == 400]
+    led.append({"task": 435, "case": "knob_ceiling", "k_trig": k_trig, "E_D": E_D,
+                "alive_cells": len(alive),
+                "window": [min(alive), max(alive)] if alive else "空（全离决）",
+                "indiv_survivors": sum(1 for d in all_ds if d == 400),
+                "grid_median": {f"{g:.3f}": med[g] for g in gs},
+                "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
