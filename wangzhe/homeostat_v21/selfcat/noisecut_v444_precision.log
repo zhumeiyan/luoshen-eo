@@ -1,0 +1,7 @@
+[终核精确化行] sha=c52760b37e156f2a753ddee711d6cd9f0584e4b2df3824d824494ad479017180
+VERIFY: {"lines": 40574, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.44 幸运签解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cell": "k1.4@0.72", "change": "接入 noisecut_v444(函数体一字未动)；契约行(noise_fn 绑定+(b)(c)(d) 壳侧探针+三轨+严格 R1/R2)先入册；纯噪声清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "f31ad6db435b6aa65f01ff080cf1bf8cbc37d1ae791318a12af9bb442d5dcdb2", "finding": ["解剖件 noisecut_v444 纯读数件
+{"body": {"A_recheck": {"all_tracks": true, "census_agree": true, "per_seed_n": 12, "track3_agree": true, "zero_new_arena": true}, "B_separability": {"any_strictly_separable": false, "dead_early": [0.048279, 0.049482, 0.049823, 0.049955, 0.047626, 0.049356, 0.049656, 0.0485], "dead_std": [0.028918, 0.028881, 0.029135, 0.029556, 0.029494, 0.029757, 0.028353, 0.029137], "lucky_early": [0.049789, 0.0
+{"body": {"by": "本机执行者(v4.44 终核精确化)", "case": "noisecut_v444_precision", "change": "行数组成、四问判词钉定、契约差与口径边界、壳疏漏收口、链错 9 处确认；只读复算，不重跑片段", "contract_boundary": {"noise_fn": "片段 noise_fn=None 默认由壳绑定内核同款 rng（random.Random(s) 连续 uniform(-0.05,0.05)），不绑定则 TypeError", "probe": "(b)(c)(d) 探针走壳侧内核重放 / v4.41/42/43 已入册行只读，不写主链、不重跑竞技、零竞技行", "reselect": "真实内核 reselect 插入 uniform(0.4,0.9) 消耗 rng ⇒ 纯签仅对 r=0 幸存者全 400
