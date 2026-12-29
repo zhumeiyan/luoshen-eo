@@ -1,0 +1,7 @@
+[终核精确化行] sha=f9364a50f6502e442c51df2417655fd467e4944b17587e9ce380f767f0ecfc3a
+VERIFY: {"lines": 40580, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.45 壳疏漏诊断)", "case": "firstcut_v445_diag", "change": "诊断 FIRSTCUT_V445_RUN FAIL 归因、轨 3 探针 r_t 口径修正、壳疏漏登记；不回改旧行、不重跑片段", "damaged_findings": {"finding1": "三轨全绿=False（修正后应为 True）", "finding1b": "census↔kernel=False、traj2↔kernel=False（修正后全 True）"}, "discipline": "只增不删；诊断行由同一 Ledger 实例 append；严格 R1", "fail_attribution": {"cause": "壳轨 3（HomeostatTrig 内核对象重放）把 r_t 记成了 step 之后的 h.
+{"body": {"A_recheck": {"all_tracks": true, "census_vs_track2": true, "census_vs_track3": true, "per_pair_n": 36, "track2_vs_track3": true, "zero_new_arena": true}, "B_firststep": {"first_step": {"0": {"e1": 0.754442, "e1_minus_thr": 0.054442, "noise1": 0.034442}, "1": {"e1": 0.683436, "e1_minus_thr": -0.016564, "noise1": -0.036564}, "10": {"e1": 0.72714, "e1_minus_thr": 0.02714, "noise1": 0.00714
+{"body": {"by": "本机执行者(v4.45 终核精确化)", "case": "firstcut_v445_precision", "change": "行数组成、四问判词钉定、受损读数更正收口、壳疏漏收口、链错 9 处确认；只读复算，不重跑片段", "corrections": {"damaged": {"finding1": "三轨全绿=False（修正后应为 True）", "finding1b": "census↔kernel=False、traj2↔kernel=False（修正后全 True）"}, "fail": "FIRSTCUT_V445_RUN FAIL 是轨 3 探针 r_t 记成 step 后 r 所致，不是地图数据失败、不是链错；日志 tee -a 留档", "handling": "诊断行登记 FAIL 归因（轨 3 r_t 口径）与壳疏漏，细核行
