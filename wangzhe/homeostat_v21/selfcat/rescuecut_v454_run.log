@@ -1,0 +1,25 @@
+[接单] 主账本起始行数=40632 ; verify={"lines": 40632, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[判据归一] expect_err=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[纪律] R1 升级(写入器层强制 S) / R2 tee -a 留档 ; finding 禁预填；单 Ledger + 不并发读；零重放、零竞技行；绝对路径
+[绑定] gmin_table=20 档 ; archived_rpos 非零档=['k1.6_E0.61', 'k2.0_E0.8']
+[g_min<0.9] ['k1.6_E0.61', 'k2.0_E0.8']
+
+[契约行] sha=149621e5401ca83bf93a44ab8aa8a3f015e0259df69056446b0fde17a0470615
+[片段清点] rescuecut_v454 返回=True ; led.append 已还原=True
+[清点完成] 主账本 40633→40634 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+
+[三轨] census↔独立重算=True census↔第三路径=True ↔已入册=True 全绿=True
+  (a) 可活档=['k1.6_E0.61', 'k2.0_E0.8'] k1.4@0.72 g_min=1.121791
+  (b) seed 集={'k1.6_E0.61': [0, 1, 2, 3, 4, 5, 7, 10, 11], 'k2.0_E0.8': [2, 5, 7, 8, 9, 10]} g_new 实测=False
+  (c) E_res(1.6)=0.6678 E_res(2.0)=0.8478
+  (d) q=0.133633 差=0.00278
+
+[变形行/anatomy] sha=ba4e66be382424e1d95fbea93430010aaa5fa41b32df74299b08676b027ee4bc
+FINAL VERIFY: {"lines": 40635, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "严格递归字符串化所有入册 dict 键", "R1_upgrade": {"note": "v4.48 立的写入器层强制 S 条款继续生效", "restore": "片段返回后立即还原原 bound method", "solution": "led.append 临时包 lambda body: orig_append(S(body))，仅覆盖本次片段调用、之后还原；片段函数体一字未动"}, "R2_logkeep": "壳脚本重定向 tee -a 留档，禁止 > 覆盖日志", "author_debt": {"v425": "v4.25 k1.0@0.60 错记欠账照挂（v4.47 archived 对账抓出）", "v446": "符号取反欠账照挂（archived 对账抓出、不回改）"}, "binding_gap": {"archived_rpos": "从 v4.46 已入册 gatelaw_v446_detail 的 E_r0_probe.rpos_by_cell 读出 9 档 r>0 计数与 rpos_seeds；从 v4.39/4.40 已入册行读出 rp_
+{"body": {"archived_rpos": {"g_new_archived": false, "g_new_note": "竞技行不存 r / g_new 字段；v4.46 kernel_run 只返回 (D_steps, r)，故逐条 g_new 分布**不在任何已入册行**，纯读数件不得内核重放 ⇒ 只给闭形式必要条件，不冒充逐条实测", "k16_061": {"n400": 578, "r0": 566, "rpos": 12, "rpos_seeds": [0, 1, 2, 3, 4, 5, 7, 10, 11]}, "k20_080": {"n400": 563, "r0": 555, "rpos": 8, "rpos_seeds": [2, 5, 7, 8, 9, 10]}, "nonzero_cells": ["k1.6_E0.61", "k2.0_E0.8"], "rpos_by_cell": {"k1.4_E0.7": {"n400": 248, "r0": 248, "rpos": 0, "rpos_seeds": []}, "k1.4_E0.72": {"n400": 137, "r0":
+{"body": {"by": "本机执行者(v4.54 重选世界接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 rescuecut_v454(函数体一字未动)；契约行(gmin_table/archived_rpos 绑定+g_new 口径差+(a)(b)(c)(d) 纯计算探针/R1 升级/判据归一/三轨)先入册；写入器层强制 S 后调片段并还原；闭形式清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零重放、零竞技行、不扩代", "contract_sha": "149621e5401ca83bf93a44ab8aa8a3f015e0259df69056446b0fde17a0470615", "finding": ["重选世界件 rescuecut_v454 纯读数件(片段函数体一字未动)：契约行(gmin_table/archived_rpos 绑定+g_new 口径差+R1 升级/判据归一/三轨)先入册 sha=149621e54
+
+RESCUECUT_V454_RUN PASS
