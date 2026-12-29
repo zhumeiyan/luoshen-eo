@@ -1,0 +1,13 @@
+[收口] 主账本=40621 ; 本轮新增=3 ; 变形 finding=12 条, 类型=['str']
+[三轨] census=True 轨3=True 已入册=True 全绿=True
+[壳疏漏] 2 笔（含 v4.48 同族第三次重演）
+[诊断行] sha=d98c72443655e17f083f7bf01207bcc1a809f93ea4c50fa7091a98269c6c167e
+[细核行] sha=950dc08be9fba9d6e5141d6096dedd193f5bc30acfe85d200bae4670e9fa88f4
+[终核精确化行] sha=2e9cae83c8dc672410b1f302ba6f16b040d2c657dc03a36ceaa1633f24186db8
+VERIFY: {"lines": 40624, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[报告] deathclock_v452_report.jsonl 写入 11 行
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.52 诊断)", "case": "deathclock_v452_diagnosis", "change": "本轮两笔壳疏漏 + 一处判据修正诊断 + 正确三轨复算；不重跑片段、零重放、零竞技行、不回改旧行", "discipline": "只增不删；严格 R1；R2 tee -a 留档", "finding": ["本轮两笔壳疏漏如实登记：① finding 定义多余右方括号致 SyntaxError（v4.48 首次、v4.51 第二次、本轮**第三次同族重演**，编译期修、未写主链）；② 变形行 finding[3] 措辞『≥5% 阈的局部峰』是判据改簇口径后的残留，应为『两簇』", "另一处**预演期判据修正**（非链上疏漏）：原 peaks 逻辑把相邻整数 D=4(392) 与 D=5(41) 当成两个独立局部峰、误判 bi
+{"body": {"A_recheck": {"all_tracks": true, "census_vs_track2": true, "census_vs_track3": true, "ds_n": 588, "nonstr_keys": [], "vs_archived": true, "zero_new_arena": true, "zero_replay": true}, "B_hist": {"bimodal": false, "bins": {"D12-99_middle": 7, "D<=11": 444, "D=4": 392, "D=400_surv": 137}, "cluster_share": {"fast": 0.984479, "slow": 0.015521}, "d4_share": 0.86918, "dead": 451, "distinct_de
+{"body": {"by": "本机执行者(v4.52 终核精确化)", "case": "deathclock_v452_precision", "change": "行数组成、四问判词钉定、两笔壳疏漏与一处判据修正收口、作者欠账收口、链错 9 处确认；只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填；严格 R1", "finding": ["行数组成：40618→40623（本行入册前），新增 5 = 契约 1 + census 1 + 竞技 0 + 变形 1 + 补充 2；自洽=True；零重放=True、零竞技行=True", "(a) 判词钉定：**『两端死法不同⇒应双峰』不成立**。D=4 占 86.92%（392/451），快簇 D<=11 占 98.45%、慢尾簇 D>=14 占 1.5
