@@ -1,0 +1,42 @@
+def kceil2_v439(led, dad, k_trig, E_D, gs=None, seeds=12):
+    """v4.39 地图件：把天花板钉出来——E∈{0.80,0.85,0.90} × k∈{1.6,2.0}（本臂 (k_trig,E_D) 由壳逐格重绑）。
+    v4.38：六格无一全闭——E_ceiling(1.6)>0.75、(2.0)>0.75，权衡曲线只有下界族
+    {1.3/1.4>0.63, 1.6>0.75, 2.0>0.75}，形状未显；
+    k1.6 左缘被啃（45→42→40、左缘 0.875→0.95→1.0 右移、右岸恒 1.975）、
+    k2.0 三档全谱、死者全在 g=2.0——快端是高 k 的软肋；
+    个体衰减 k1.6 −98 vs k2.0 −4（24.5 倍钝感差）；
+    折回预算 3 / 破阈 4 跨 E 跨 k 十臂全验。
+    本轮两臂 × 三档，壳逐格重绑六次：
+    (1.6,0.80)、(1.6,0.85)、(1.6,0.90)、(2.0,0.80)、(2.0,0.85)、(2.0,0.90)
+    × 49 格 × 12 seed——
+    (a) 各格窗：活格数、窗区间——k1.6 从左收拢到空？k2.0 的全谱先从哪端破？
+    (b) E_ceiling(1.6) 与 E_ceiling(2.0)：首个全闭档定位——
+        权衡曲线从下界族变实点，形状（线性/饱和）显形；
+    (c) 个体衰减接续：k1.6 578→548→505→480→?；k2.0 588→587→586→584→?；
+    (d) 死者形状抽检（壳侧探针）：闭窗档死者的 g 位与 r——
+        死亡地理（k1.6 低 g 扩散、k2.0 快端）到闭窗档是否延续；
+    (e) margin 债清偿（壳侧探针）：k2.0 幸存者 max_absS 距 0.5*k 阈的余量——
+        余量是动力学定（~0.1-0.15 不随 k 涨）还是随阈涨——v4.37 预测二未测，本轮补。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    med, all_ds = {}, []
+    for g in gs:
+        ds = []
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s439_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        all_ds.extend(ds)
+        ds.sort()
+        med[g] = ds[len(ds) // 2]
+    alive = [g for g in gs if med[g] == 400]
+    led.append({"task": 439, "case": "e_ceiling_locate", "k_trig": k_trig, "E_D": E_D,
+                "alive_cells": len(alive),
+                "window": [min(alive), max(alive)] if alive else "空（全离决）",
+                "indiv_survivors": sum(1 for d in all_ds if d == 400),
+                "grid_median": {f"{g:.3f}": med[g] for g in gs},
+                "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
