@@ -1,0 +1,7 @@
+[终核精确化行] sha=d0fe3eb02b1e47d07eb195a3b8a1d12fc6bb5685eb63ed7cc76e06e15b8b26b4
+VERIFY: {"lines": 40173, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"arena_rows": 3528, "by": "本机执行者(v4.41 定律检验接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 lawtest_v441(函数体一字未动)；契约行(逐格重绑+单 Ledger+(d)(e) 壳侧探针+R1R2)先入册；六格各 588 竞技行真跑 + 三轨独立复算 + 跨轮全序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos": [[1.4, 0.7], [1.4, 0.72], [1.4, 0.74], [1.5, 0.75], [1.5, 0.77], [1.5, 0.79]], "contract_sha": "d55e6d59820113
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 3528, "case_unique": 3528, "per_cell": {"k1.4_E0.7": {"alive": 35, "alive_agree": true, "indiv": 248, "indiv_agree": true, "med_agree": true, "med_distinct": [5, 6, 14, 400], "rows_vs_kernel": true, "window": [1.1, 1.95], "window_agree": true}, "k1.4_E0.72": {"alive": 0, "alive_agree": true, "indiv": 137, "indiv_agree": true, "med_agree": t
+{"body": {"by": "本机执行者(v4.41 终核精确化)", "c_exact": {"fine14": [111, 137], "fine15": [113, 139], "ge200_fine": false, "ge200_merge": true, "k14_drops": [13, 0, 242, 111, 137], "k14_seq": [503, 490, 490, 248, 137, 0], "k15_drops": [284, 113, 139], "k15_seq": [536, 252, 139, 0], "merge14": 248, "merge15": 252, "wording": "(c) 0.02 细步单段最大 139 <200 ⇒ 片段设问在该口径下未复现；把 0.04 步合并后 248/252 与 −255/−257 同量级 ⇒ 断崖被
