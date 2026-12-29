@@ -1,0 +1,33 @@
+def surv_v433(led, dad, k_trig, E_D=0.63, combos=None):
+    """v4.33 机制件：越境者活法解剖——个体天花板上的幸存者怎么活满（本臂 k_trig 由壳绑定）。
+    v4.32 普查：个体天花板 E=0.63、32 幸存者全 seed=1、g 1.175~1.95；
+    幸存带 [1.125,1.9] 与吊命带互补——g 带定上限、seed 定拿到没有。
+    本轮解剖活法：combos 由壳从普查行传入——0.63 的 32 幸存者 (g, seed=1)
+    + 同 g 的 s=8 对照（牺牲位）——
+    (a) 复现：幸存者 D_steps 全 400、对照全 4——跨轮复现纪律；
+    (b) 活法分层：高 g 端 vs 低 g 端——每个体换 arena_seed 3 次
+        （p=1,2,3），看活法保不保——高 g 靠强修正、低 g 靠慢漂移？
+    (c) 同 g 异 seed 命运差：s=1 vs s=8 的 D_steps 对照——
+        rng 位置定命运的幅度；
+    (d) 壳侧轨迹探针（内核重放、不写主链）：幸存者全程破不破 0.6 阈值、
+        稳守还是震荡——轨迹摘要进变形行。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    combos = combos or []
+    rows = []
+    for g, s in combos:
+        ds = []
+        for p in (0, 1, 2, 3):
+            kid = {"g": g, "cap": 2.296, "arena_seed": s + p, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s433p{p}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        rows.append({"g": round(g, 3), "seed": s, "ds": ds})
+    surv = [r for r in rows if r["seed"] == 1]
+    doomed = [r for r in rows if r["seed"] == 8]
+    led.append({"task": 433, "case": "survivor_anatomy", "k_trig": k_trig,
+                "E_D": E_D, "repro_surv400": sum(1 for r in surv if r["ds"][0] == 400),
+                "repro_doom4": sum(1 for r in doomed if r["ds"][0] == 4),
+                "surv_perturb_keep400": sum(1 for r in surv if 400 in r["ds"][1:]),
+                "per_combo": rows, "combos_n": len(combos)})
+    return True
