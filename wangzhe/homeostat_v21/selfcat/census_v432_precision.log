@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/census_v432_precision.py", line 34, in <module>
+    beyond=E_["beyond"]
+           ^^
+NameError: name 'E_' is not defined. Did you mean: 'E'?
+[终核精确化行] sha=b72a4d2f880e42aca8e1e261a6a3f0557eb64f861d4eeaafae992e90981d1953
+VERIFY: {"lines": 16875, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_set": [0.61, 0.62, 0.63, 0.64, 0.65], "by": "本机执行者(v4.32 越境者普查接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是清点件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 census_v432(函数体一字未动)；契约行(rows 注入+只读纪律+单 Ledger+R1R2)先入册；只读清点 + 独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "cb18bb0a6fb5c623b34d92f8a24221b2fd9504446065d321ffbc5dc15d811af7", "finding": ["清点件 census_v432 真跑(片段函数体一
+{"body": {"A_recheck": {"census_rows": 1, "inject_ok": true, "per_E_n": {"E0.61": 588, "E0.62": 588, "E0.63": 588, "E0.64": 588, "E0.65": 588}, "rebuilt_n": 2940, "rows_n": 2940, "shell_gap": "接单件首跑 independent_readings 把 load_rows_from_book(rows) 传入『本轮新增行』而非全账本 ⇒ rebuilt=[]、inject_ok=False 是壳读数口径错位，不是 rows 注入错或片段错；修后由全账本重建", "zero_new_arena": true}, "B_a": {"E0.61": {"agree": true, "n": 588, "rat
+{"body": {"beyond_dial_exact": {"E_span": 0.025, "beyond": [0.61, 0.62, 0.63], "dials": 3, "group_world": "[0.40, 0.605)", "wording": "『宽 3 档』按离散 E_D 档（0.61/0.62/0.63，步长 0.01）数；按连续 E 跨度是 0.605→0.63=0.025；两种口径并列，不混用；0.64 起与中位口径合流"}, "by": "本机执行者(v4.32 终核精确化)", "case": "census_v432_precision", "change": "把互补/越境档/FAIL 归因/行数组成四处措辞钉准；只据已入册行只读复算，不重跑片段", "complement_exact": {"surv_cap_tail": [1.925, 1.95
