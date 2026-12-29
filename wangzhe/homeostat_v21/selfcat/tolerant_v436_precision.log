@@ -1,0 +1,7 @@
+[终核精确化行] sha=a4e8c9e0ff406bf42f6555c50e49eb116eda5cd65a64bc6d6878a8757ac2dfe2
+VERIFY: {"lines": 24250, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "arena_rows": 33, "baseline_cross_round": 0.6, "by": "本机执行者(v4.36 宽容型活法解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 tolerant_v436(函数体一字未动)；契约行(壳绑定+阈值口径+壳侧轨迹探针+单 Ledger+R1R2)先入册；33 竞技行真跑 + 三轨独立复算 + 跨轮 v4.35 对账 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "dcb2d33eddcfef8b693f9ef15811c60ffc9113d5e2949904f5b8d1fef25
+{"body": {"A_recheck_and_self_correction": {"all_tracks": true, "arena_rows": 33, "case_unique": 33, "counts_ok": true, "dead_book_vs_rows_normalized": true, "pa_n": 24, "pb_n": 9, "rows_vs_kernel": true, "self_correction": {"handling": "两侧统一 list-of-list 后 True；片段主跑/入册行/内核重放均无误，不重跑片段、不回改旧行", "issue": "接单件 independent_readings 的 book_vs_rows=False 是壳比较口径错：dead_book 做了 list() 归一，dead_from_rows 仍是 l
+{"body": {"by": "本机执行者(v4.36 终核精确化)", "c_exact": {"wording": "(c) 二择一被 g 分层第三种混合取代：g=1.0 越 0.6 不折回（broke_base 232/238/240、broke_thr=0、r=0），g=1.5/1.9 贴边稳守（broke_base=0、max_absS 0.5734~0.5836）；本臂阈值下余量 0.1401 vs v4.33 k1.2 的 0.0066 ⇒ 『宽容』体现在阈值抬高留出的余量，不是『触发多、折回成功』的震荡型"}, "case": "tolerant_v436_precision", "change": "行数组成、FAIL 归因、(c)(d) 阈值计数口径、壳疏漏收口钉准；只据已入册行只读复算，不重跑片段", "d_exact": {"wording": "(d)『慢端漂死
