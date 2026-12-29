@@ -1,0 +1,69 @@
+[接单] 主账本起始行数=40610 ; verify={"lines": 40610, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[判据归一] expect_err=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[纪律] R1 升级(写入器层强制 S) / 发散点保护(math.sqrt 临时包裹) / R2 tee -a 留档 ; finding 禁预填；单 Ledger + 不并发读；零重放、零竞技行；绝对路径
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 499, in <module>
+    main()
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 265, in main
+    ARCH = read_archived()
+           ^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 149, in read_archived
+    "high_death_D": sorted({P[f"s{s}"]["g{g}"]["D_steps"]
+                            ~~~~~~~~~~^^^^^^^^
+KeyError: 'g{g}'
+[接单] 主账本起始行数=40610 ; verify={"lines": 40610, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[判据归一] expect_err=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[纪律] R1 升级(写入器层强制 S) / 发散点保护(math.sqrt 临时包裹) / R2 tee -a 留档 ; finding 禁预填；单 Ledger + 不并发读；零重放、零竞技行；绝对路径
+[archived 绑定] e1/noise1 表=True v4.49=True v4.50=True
+[v4.50 已入册] n=137 std 0.029381→0.109506
+
+[契约行] sha=9ae2df40885f624e0115465b6dc49a4c4c262369d68c35f90f8dab7bd3823dcf
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 499, in <module>
+    main()
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 324, in main
+    ok = arclose_v451(led, archived=ARCH)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 84, in arclose_v451
+    pred = {str(g): {"mean": round(mean(g), 4), "sigma": round(sig(g), 4),
+                                                               ^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 82, in sig
+    def sig(g): return sig_e / math.sqrt(1 - (1 - g) ** 2)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 114, in safe_sqrt
+    return math.sqrt(x) if x > 0 else EPS
+           ^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 114, in safe_sqrt
+    return math.sqrt(x) if x > 0 else EPS
+           ^^^^^^^^^^^^
+  File "/data/workspace/homeostat_v21/selfcat/arclose_v451_接单件.py", line 114, in safe_sqrt
+    return math.sqrt(x) if x > 0 else EPS
+           ^^^^^^^^^^^^
+  [Previous line repeated 993 more times]
+RecursionError: maximum recursion depth exceeded
+[接单] 主账本起始行数=40611 ; verify={"lines": 40611, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[判据归一] expect_err=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[纪律] R1 升级(写入器层强制 S) / 发散点保护(math.sqrt 临时包裹) / R2 tee -a 留档 ; finding 禁预填；单 Ledger + 不并发读；零重放、零竞技行；绝对路径
+[archived 绑定] e1/noise1 表=True v4.49=True v4.50=True
+[v4.50 已入册] n=137 std 0.029381→0.109506
+
+[契约行] sha=6d6cddeca173ad85e8b68148db71cb0c86378772864be689a5938accc2fa105d
+[片段清点] arclose_v451 返回=True ; led.append 已还原=True ; math.sqrt 已还原=True
+[清点完成] 主账本 40612→40613 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[g=2.0 截断] closed_form['2.0']={'mean': 0.36, 'mean_plus_2sigma': 57736000000.36, 'sigma': 28868000000.0}
+
+[三轨] census↔独立重算=True census↔第三路径=True ↔已入册=True 全绿=True
+  (a) z 交叉={'z2': {'first_g_below_thr': 1.125, 'at_1.1': 0.712572, 'at_1.125': 0.698192}, 'z2.5': {'first_g_below_thr': 1.15, 'at_1.1': 0.727079, 'at_1.125': 0.712741}, 'z3': {'first_g_below_thr': 1.18, 'at_1.1': 0.741586, 'at_1.125': 0.727289}} 已入册 lo=1.125
+  (b) 单位根={'g1.9': {'one_minus_g': -0.9, 'sigma': 0.066228, 'mean_plus_2sigma': 0.511403}, 'g1.95': {'one_minus_g': -0.95, 'sigma': 0.092452, 'mean_plus_2sigma': 0.554134}, 'g1.975': {'one_minus_g': -0.975, 'sigma': 0.129916, 'mean_plus_2sigma': 0.624389}, 'g1.99': {'one_minus_g': -0.99, 'sigma': 0.20464, 'mean_plus_2sigma': 0.771089}, 'g1.999': {'one_minus_g': -0.999, 'sigma': 0.64567, 'mean_plus_2sigma': 1.651519}, 'g2.0': {'one_minus_g': -1.0, 'sigma': 28868000000.0, 'mean_plus_2sigma': 57736000000.36}}
+  (c) σ 误差 0.97%~15.57% 越境 18.88%
+  (d) 单 z 带={'z2': {'lo': 1.125, 'hi': 1.985}, 'z2.5': {'lo': 1.15, 'hi': 1.975}, 'z3': {'lo': 1.18, 'hi': 1.965}, 'z3.5': {'lo': None, 'hi': 1.95}} 精确=False
+
+[变形行/anatomy] sha=b77cb0b690e55e5953c894a3d7f919057d10cdc92778878a5db2d05d8881315f
+FINAL VERIFY: {"lines": 40614, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "严格递归字符串化所有入册 dict 键", "R1_upgrade": {"note": "v4.48 立的写入器层强制 S 条款继续生效", "restore": "片段返回后立即还原原 bound method", "solution": "led.append 临时包 lambda body: orig_append(S(body))，仅覆盖本次片段调用、之后还原；片段函数体一字未动"}, "R2_logkeep": "壳脚本重定向 tee -a 留档，禁止 > 覆盖日志", "archived": {"E": 0.72, "e1_noise1_table": {"0": 0.034442, "1": -0.036564, "10": 0.00714, "11": -0.004762, "2": 0.045603, "3": -0.026204, "4": -0.026395, "5": 0.01229, "6": 0.029334, "7": -0.017617, "8": -0.027329, "9": -0.003699}, "sigma_e": 0.028868,
+{"body": {"archived": {"E": 0.72, "e1_noise1_table": {"0": 0.034442, "1": -0.036564, "10": 0.00714, "11": -0.004762, "2": 0.045603, "3": -0.026204, "4": -0.026395, "5": 0.01229, "6": 0.029334, "7": -0.017617, "8": -0.027329, "9": -0.003699}, "sigma_e": 0.028868, "source": "主账本已入册行只读（v4.45/46/49/50），零重放", "thr": 0.7, "v445_e1_note": "v4.45 首步 e1 表已入册", "v449_g_response": {"alive_band": {"1": {"hi": 1.95, "lo": 1.125, "n": 34}, "3": {"hi": 1.95, "lo": 1.125, "n": 34}, "4": {"hi": 1.95, "lo": 1.125, "n": 34}, "8": {"h
+{"body": {"by": "本机执行者(v4.51 AR(1) 闭形式收口接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 arclose_v451(函数体一字未动)；契约行(archived 绑定+发散点保护+(a)(b)(c)(d) 纯计算探针+R1 升级+判据归一+三轨)先入册；写入器层强制 S 与 math.sqrt 临时包裹后调片段并还原；闭形式清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零重放、零竞技行、不扩代", "contract_sha": "6d6cddeca173ad85e8b68148db71cb0c86378772864be689a5938accc2fa105d", "finding": ["AR(1) 闭形式收口件 arclose_v451 纯读数件(片段函数体一字未动)：契约行(archived 绑定/发散点保护/(a)(b)(c)(d) 纯计算探针/R1 升级/判据归一/三轨)先入册 sha=6d6c
+
+ARCLOSE_V451_RUN PASS
