@@ -1,0 +1,12 @@
+[收口] 主账本=40600 ; 本轮新增=3 ; 变形 finding=11 条, 类型=['str']
+[判据] 旧判据(34)=False 正确三轨=True (census=True,轨3=True,archived=True)
+[诊断行] sha=0f3f88a4141e717fbff5d6c1f7f277730c543c63672ffb75f5b06668fac83665
+[细核行] sha=5a224fca799cf318bdb21ad4125d09d6ee1a063b63714c2e0903a8967bfebfe3
+[终核精确化行] sha=d261c841cb1f85437b0dc0642365ea43510494f4fcaf5cb9f68d8971179a208c
+VERIFY: {"lines": 40603, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[报告] gcut_v449_report.jsonl 写入 11 行
+
+=== 主账本末三行 ===
+{"body": {"bad_judge_repro": {"actual_g_profile_n": 35, "bad_judge_fires": false, "expected_g_profile_n": 34}, "by": "本机执行者(v4.49 诊断)", "case": "gcut_v449_diagnosis", "change": "GCUT_V449_RUN FAIL 根因诊断：壳判据口径错位（g_profile_n 34 vs 35）；正确判据复算三轨；不重跑片段、不回改旧行", "correct_judge": {"alive": 137, "cross_border": 1, "cross_g": [1.975], "dead": 451, "g_profile_n": 35, "max_hang": 99, "seed_profile": {"1": 34, 
+{"body": {"A_recheck": {"all_tracks": true, "census_vs_track2": true, "census_vs_track3": true, "nonstr_keys": [], "replay_instances": 196, "vs_archived_v442": true, "zero_new_arena": true}, "B_curve": {"s1": {"D_distinct": [5, 10, 18, 21, 400], "continuous": true, "hi": 1.95, "lo": 1.125, "n": 34}, "s3": {"D_distinct": [5, 11, 14, 16, 32, 400], "continuous": true, "hi": 1.95, "lo": 1.125, "n": 34
+{"body": {"by": "本机执行者(v4.49 终核精确化)", "case": "gcut_v449_precision", "change": "行数组成、四问判词钉定、壳判据疏漏收口、作者欠账收口、链错 9 处确认；只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填；严格 R1", "finding": ["行数组成：40597→40602（本行入册前），新增 5 = 契约 1 + census 1 + 竞技 0 + 变形 1 + 补充 2；自洽=True；零竞技行=True", "(a) 判词钉定：**34 格 = 单连通带 [1.125, 1.95]，四 seed 逐格一致**，仅 s8 多活 g=1.975；块边一步锐切（1.1 全死 → 1.125 全活；1.95 全活 → 1.97
