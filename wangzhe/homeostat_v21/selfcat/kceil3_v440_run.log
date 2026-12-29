@@ -1,0 +1,45 @@
+[接单] 主账本起始行数=33097 ; verify={"lines": 33097, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+[口径] H=0.0 ⇒ max_absS(|S|) 与触发量 |S-H| 同口径；本轮阈值 {1.3: 0.65, 2.0: 1.0}；E 组 int(E_D*1000)=950/1000/1050/660/700/740 解析 /1000
+
+[契约行] sha=fc25903966c7bee7eea326ff77338440daa275990d43252f581e11cfc3701934
+[六格] [(2.0, 0.95), (2.0, 1.0), (2.0, 1.05), (1.3, 0.66), (1.3, 0.7), (1.3, 0.74)] ; dad={'g': 1.802, 'cap': 2.296, 'arena_seed': 42, 'lineage_seed': 42}
+[预计] 竞技行 = 6×49×12 = 3528 ; +6 e_ceiling_curve_ends
+[格 k=2.0 E=0.95] kceil3_v440 返回=True
+[格 k=2.0 E=1.0] kceil3_v440 返回=True
+[格 k=2.0 E=1.05] kceil3_v440 返回=True
+[格 k=1.3 E=0.66] kceil3_v440 返回=True
+[格 k=1.3 E=0.7] kceil3_v440 返回=True
+[格 k=1.3 E=0.74] kceil3_v440 返回=True
+[主跑完成] 主账本 33098→36632 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch']
+
+[独立复算] 新增 3535 行 = 契约 1 + 竞技 3528 + e_ceiling_curve_ends 6 ; case 唯一 3528/3528 ; 三轨全绿=True
+  k2.0_E0.95: alive=40 window=[1.0, 1.975] indiv=480 med_distinct=[5, 6, 20, 400] 三轨=(True,True,True,True)
+    (d) 死者=108 r={'3': 108} broke={'4': 108} low_g=96 high_g=12 均匀闭=False
+    (e) thr=1.0 surv=480 r0={'n': 480, 'max_absS_min': 0.9134, 'max_absS_max': 1.0, 'margin_at_max': 0.0, 'r_dist': {'0': 480}, 'broke_dist': {'0': 480}} rp=None
+  k2.0_E1.0: alive=36 window=[1.075, 1.95] indiv=257 med_distinct=[5, 6, 14, 400] 三轨=(True,True,True,True)
+    (d) 死者=331 r={'3': 331} broke={'4': 331} low_g=96 high_g=34 均匀闭=False
+    (e) thr=1.0 surv=257 r0={'n': 257, 'max_absS_min': 0.9634, 'max_absS_max': 0.9963, 'margin_at_max': 0.0037, 'r_dist': {'0': 257}, 'broke_dist': {'0': 257}} rp=None
+  k2.0_E1.05: alive=0 window=空（全离决） indiv=0 med_distinct=[4] 三轨=(True,True,True,True)
+    (d) 死者=588 r={'3': 588} broke={'4': 588} low_g=96 high_g=60 均匀闭=True
+    (e) thr=1.0 surv=0 r0=None rp=None
+  k1.3_E0.66: alive=0 window=空（全离决） indiv=169 med_distinct=[4] 三轨=(True,True,True,True)
+    (d) 死者=419 r={'3': 419} broke={'4': 419} low_g=96 high_g=46 均匀闭=False
+    (e) thr=0.65 surv=169 r0={'n': 169, 'max_absS_min': 0.6234, 'max_absS_max': 0.6465, 'margin_at_max': 0.0035, 'r_dist': {'0': 169}, 'broke_dist': {'0': 169}} rp=None
+  k1.3_E0.7: alive=0 window=空（全离决） indiv=0 med_distinct=[4] 三轨=(True,True,True,True)
+    (d) 死者=588 r={'3': 588} broke={'4': 588} low_g=96 high_g=60 均匀闭=True
+    (e) thr=0.65 surv=0 r0=None rp=None
+  k1.3_E0.74: alive=0 window=空（全离决） indiv=0 med_distinct=[4] 三轨=(True,True,True,True)
+    (d) 死者=588 r={'3': 588} broke={'4': 588} low_g=96 high_g=60 均匀闭=True
+    (e) thr=0.65 surv=0 r0=None rp=None
+(跨轮全序列): {1.2: {0.61: {'alive': 0, 'indiv': 167, 'window': '空（全离决）'}}, 1.3: {0.61: {'alive': 39, 'indiv': 425, 'window': [1.025, 1.975]}, 0.62: {'alive': 38, 'indiv': 376, 'window': [1.05, 1.975]}, 0.63: {'alive': 36, 'indiv': 327, 'window': [1.075, 1.95]}, 0.66: {'alive': 0, 'indiv': 169, 'window': '空（全离决）'}, 0.7: {'alive': 0, 'indiv': 0, 'window': '空（全离决）'}, 0.74: {'alive': 0, 'indiv': 0, 'window': '空（全离决）'}}, 1.6: {0.61: {'alive': 49, 'indiv': 578, 'window': [0.8, 2.0]}, 0.65: {'alive': 45, 'indiv': 548, 'window': [0.875, 1.975]}, 0.7: {'alive': 42, 'indiv': 505, 'window': [0.95, 1.975]}, 0.75: {'alive': 40, 'indiv': 480, 'window': [1.0, 1.975]}, 0.8: {'alive': 36, 'indiv': 255, 'window': [1.075, 1.95]}, 0.85: {'alive': 0, 'indiv': 0, 'window': '空（全离决）'}, 0.9: {'alive': 0, 'indiv': 0, 'window': '空（全离决）'}}, 2.0: {0.61: {'alive': 49, 'indiv': 588, 'window': [0.8, 2.0]}, 0.65: {'alive': 49, 'indiv': 587, 'window': [0.8, 2.0]}, 0.7: {'alive': 49, 'indiv': 586, 'window': [0.8, 2.0]}, 0.75: {'alive': 49, 'indiv': 584, 'window': [0.8, 2.0]}, 0.8: {'alive': 46, 'indiv': 563, 'window': [0.85, 1.975]}, 0.85: {'alive': 44, 'indiv': 533, 'window': [0.9, 1.975]}, 0.9: {'alive': 42, 'indiv': 505, 'window': [0.95, 1.975]}, 0.95: {'alive': 40, 'indiv': 480, 'window': [1.0, 1.975]}, 1.0: {'alive': 36, 'indiv': 257, 'window': [1.075, 1.95]}, 1.05: {'alive': 0, 'indiv': 0, 'window': '空（全离决）'}}}
+
+[变形行] sha=bee9e186e1c9fd8d7c87bd020f9653a2711b4897015d8b96c635d197279a79b6
+FINAL VERIFY: {"lines": 36633, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_s440_k130_E740_g2000_s11", "dad": {"B_d": 0.0708, "D_d": 1.1273, "D_steps": 4, "cap": 2.296, "g": 1.802}, "kid": {"B_d": 0.3046, "D_d": 1.0498, "D_steps": 4, "cap": 2.296, "g": 2.0}, "prev_sha": "9848fc219f0a5becbedc8ea6d1fd0c5da33b106c50ac3988e8bfc7eafb66f2ff", "task": 5, "verdict": "子败"}, "sha": "258420e15373a467c5393cf0d6bf0de82554280d9fdfeedc05cccf480c221620"}
+{"body": {"E_D": 0.74, "alive_cells": 0, "case": "e_ceiling_curve_ends", "grid": "g 0.80~2.00 步 0.025", "grid_median": {"0.800": 4, "0.825": 4, "0.850": 4, "0.875": 4, "0.900": 4, "0.925": 4, "0.950": 4, "0.975": 4, "1.000": 4, "1.025": 4, "1.050": 4, "1.075": 4, "1.100": 4, "1.125": 4, "1.150": 4, "1.175": 4, "1.200": 4, "1.225": 4, "1.250": 4, "1.275": 4, "1.300": 4, "1.325": 4, "1.350": 4, "1.375": 4, "1.400": 4, "1.425": 4, "1.450": 4, "1.475": 4, "1.500": 4, "1.525": 4, "1.550": 4, "1.575": 4, "1.600": 4, "1.6
+{"body": {"arena_rows": 3528, "by": "本机执行者(v4.40 权衡曲线两头接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 kceil3_v440(函数体一字未动)；契约行(逐格重绑+单 Ledger+(d)(e) 壳侧探针+R1R2)先入册；六格各 588 竞技行真跑 + 三轨独立复算 + 跨轮全序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos": [[2.0, 0.95], [2.0, 1.0], [2.0, 1.05], [1.3, 0.66], [1.3, 0.7], [1.3, 0.74]], "contract_sha": "fc25903966c7bee7eea326ff77338440daa275990d43252f581e11cfc3701934", "dad": {"arena_seed": 42, "cap": 2.296, "g": 1.802, "lineage_seed":
+
+KCEIL3_V440_RUN PASS
