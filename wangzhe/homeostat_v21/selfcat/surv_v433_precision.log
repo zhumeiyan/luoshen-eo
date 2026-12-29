@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/surv_v433_precision.py", line 66, in <module>
+    f"余量 {REC['near_edge_exact']['margin']}、broke={D['broke_hist']} ⇒ "
+            ^^^
+NameError: name 'REC' is not defined
+[终核精确化行] sha=156e44668b64d46ced9f05b4446fbe92c8f555dcab37f77b0c75cb3b32781124
+VERIFY: {"lines": 17136, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.63, "arena_rows": 256, "by": "本机执行者(v4.33 活法解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 surv_v433(函数体一字未动)；契约行(combos 注入+壳绑定+壳侧轨迹探针+单 Ledger+R1R2)先入册；64 combos ×4 扰动 真跑 + 三轨独立复算 + 轨迹探针 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos_n": 64, "contract_sha": "02c0cbf01e804009b93d987ab977248f1da5a2b327113b0209e339037aaa368e", "da
+{"body": {"A_recheck": {"arena_rows": 256, "book_vs_rows": true, "case_unique": 256, "cross_round_v428": {"n_book63": 588, "s1_all_400": true, "s8_all_4": true}, "pert_groups": 256, "rows_vs_kernel": true}, "B_strat": {"doom_all_distinct": [4], "doom_p0_distinct": [4], "high_g": {"keep400": 0, "perturb_distinct": [4], "range": [1.575, 1.95]}, "keep400": 0, "low_g": {"keep400": 0, "perturb_distinct
+{"body": {"by": "本机执行者(v4.33 终核精确化)", "case": "surv_v433_precision", "change": "verdict 分布措辞自纠、贴边稳守边界、轨迹趋势口径、行数组成钉准；只据已入册行只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填", "finding": ["行数组成：16875→17135（本行入册前），新增 260 = 契约 1 + 竞技 256 + survivor_anatomy 1 + 变形 1 + 补充 1；加和自洽=True", "verdict 措辞自纠：s=8 对照 128 行 verdict={'子胜': 61, '子败': 67}（子败 67 / 子胜 61，dad 与 kid 同 4 步、残差定 Pareto）；片段只
