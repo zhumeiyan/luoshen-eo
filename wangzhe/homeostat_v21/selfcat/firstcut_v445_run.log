@@ -1,0 +1,23 @@
+[接单] 主账本起始行数=40574 ; verify={"lines": 40574, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[纪律] R1 严格字符串化键(v4.43 line40566 事故后) / R2 tee -a 留档 ; finding 禁预填
+[口径] k=1.4/E_D=0.72/阈=0.7/cap=2.296/临界噪声=-0.020000000000000018；traj_fn 与 HomeostatTrig.step 逐字对齐、含重选 rng 消耗；纯读数件、零竞技行
+
+[契约行] sha=14505ab2cafe9a5e16244ab2f484ec69eb92e9ec293ec2561ce2bc57ab70cc9a
+[片段清点] firstcut_v445 返回=True
+[清点完成] 主账本 40575→40576 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+
+[独立复算] census↔traj2=True census↔kernel=False traj2↔kernel=False
+  (a) 首步可分性: {'lucky_e1_range': [0.683436, 0.693796], 'dead_e1_range': [0.702383, 0.765603], 'strictly_separable_by_thr': True, 'crit_noise': -0.020000000000000018, 'lucky_noise1': [-0.036564, -0.026204, -0.026395, -0.027329], 'dead_noise1': [0.034442, 0.045603, 0.01229, 0.029334, -0.017617, -0.003699, 0.00714, -0.004762], 'lucky_all_below_crit': True, 'dead_all_above_crit': True}
+  (b) breach: 幸运全None=True 死签全step0=True r4死=[(0, 1, 2, 3)] r4幸=[(0, 0, 0, 0)]
+  (c) 零噪声: {'1.125': [0.72, 0.848008, 0.907429, 1.073638], '1.475': [0.72, 0.848008, 0.907429, 1.073638], '1.95': [0.72, 0.848008, 0.907429, 1.073638]}
+  (d) 跨g: 首步g无关=True S4末随g变=True
+
+[变形行/anatomy] sha=c4bb05e55e7baadd7d56e334804a0b6ed53df92dd745a29db6fedb4342b57c90
+FINAL VERIFY: {"lines": 40577, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "严格递归字符串化所有入册 dict 键（v4.43 line40566 后）", "R2_logkeep": "壳脚本重定向必须 append 或 tee 留档，禁止 > 覆盖日志", "binding_gap": {"probe": "(c)(d) 壳侧探针走零噪声漂移重放 / 内核对象重放，不写主链、不重跑竞技、零竞技行", "problem": "片段签名 traj_fn=None，函数体直接 traj_fn(s, round(g,3)) ⇒ 不绑定则 TypeError；docstring 明写『壳侧内核重放 12 签 × 3 代表 g 的前 30 步轨迹（e_t/S_t/r_t/重选事件，traj_fn 与内核逐字对齐、含重选 rng 消耗口径，契约行钉明）』", "r_t_gauge": "r_t 记『该步判断用的 r』（重选前），与内核 step 的 self.r 在判断前一致；重选后 r+=1 影响下一步", "s0_note": "S0=0.0 ⇒ 首步 u=0 ⇒ S1=e_t 与 g 无关；阈 0.5*k=0.7；临界噪声 = 0.7−0.72 = −0.
+{"body": {"case": "first4_lottery", "lucky_set": [1, 3, 4, 8], "per_pair": {"s0_g1.125": {"S4": [0.754442, 0.878806, 1.134642, 1.199438], "breach_step": 0, "e4": [0.754442, 0.712057, 0.721127, 0.74838], "r4": [0, 1, 2, 3]}, "s0_g1.475": {"S4": [0.754442, 0.878806, 1.134642, 1.199438], "breach_step": 0, "e4": [0.754442, 0.712057, 0.721127, 0.74838], "r4": [0, 1, 2, 3]}, "s0_g1.95": {"S4": [0.754442, 0.878806, 1.134642, 1.199438], "breach_step": 0, "e4": [0.754442, 0.712057, 0.721127, 0.74838], "r4": [0, 1, 2, 3]}, "
+{"body": {"by": "本机执行者(v4.45 前四步开奖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 firstcut_v445(函数体一字未动)；契约行(traj_fn 绑定+(c)(d) 壳侧探针+三轨+严格 R1/R2)先入册；前 30 步轨迹清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "14505ab2cafe9a5e16244ab2f484ec69eb92e9ec293ec2561ce2bc57ab70cc9a", "finding": ["解剖件 firstcut_v445 纯读数件(片段函数体一字未动)：契约行(traj_fn 绑定/(c)(d) 壳侧探针/三轨/严格 R1/R2)先入册 sha=14505ab2cafe9a5e…；主账本 40575→40576 行；traj_fn 与 HomeostatTrig.step 逐字对齐（含 reselect 
+
+FIRSTCUT_V445_RUN FAIL
