@@ -1,0 +1,36 @@
+def tolerant_v436(led, dad, k_trig, E_D=0.61):
+    """v4.36 机制件：宽容型活法解剖——k1.6 全谱开窗靠什么活（本臂 k_trig=1.6 由壳绑定）。
+    v4.35：0.61 上 k1.6 中位 49/49 全谱开窗、个体 578/588——但非零死：
+    g=0.8 死 6、g=2.0 死 4，步谱 [10,14,22,24,26,74,165,340]，死全在谱两端。
+    v4.33：k1.2 幸存者是贴边稳守型（max_absS 0.5934、broke=0、距阈 0.0066）。
+    本轮解剖 k1.6 的活法，与贴边型对照：
+    (a) 复现：g∈{0.8,2.0} × 12 seed 重放——死 6/死 4 的 seed 位定位；
+    (b) 幸存样本：g∈{1.0,1.5,1.9} × seed∈{1,4,8} 确认全 400——
+        s=8 在 k1.6 还是不是牺牲位；
+    (c) 壳侧轨迹探针（内核重放、不写主链）：幸存者 max_absS、触发次数、
+        破 0.6 基准线否、S_end、std——宽容震荡型（max_absS 高、触发多、
+        折回成功）还是仍是贴边型？
+    (d) 死者轨迹：0.8 端 vs 2.0 端的死法——慢端漂死、快端震死？
+    只测只入册；读数进变形行；finding 禁预填。"""
+    cap = 2.296
+    dead_pos, surv_rows = {}, {}
+    for g in (0.8, 2.0):
+        dead_pos[f"g{g}"] = []
+        for s in range(12):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s436_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            if r[1][1] != 400:
+                dead_pos[f"g{g}"].append((s, r[1][1]))
+    for g in (1.0, 1.5, 1.9):
+        for s in (1, 4, 8):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s436s_g{int(g*1000)}_s{s}", E_D=E_D)
+            surv_rows[f"g{g}_s{s}"] = r[1][1]
+    led.append({"task": 436, "case": "tolerant_anatomy", "k_trig": k_trig, "E_D": E_D,
+                "dead_seed_positions": dead_pos, "survivor_repro": surv_rows,
+                "survivor_all400": all(v == 400 for v in surv_rows.values()),
+                "dead_n": {k: len(v) for k, v in dead_pos.items()}})
+    return True
