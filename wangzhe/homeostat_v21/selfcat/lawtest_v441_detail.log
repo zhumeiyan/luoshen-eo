@@ -1,0 +1,29 @@
+[细核] 主账本=40171 ; 本轮新增=3536 ; finding=11 条 ; e_ceiling_lawtest=6
+[自纠预告] finding[5] 含未插值字面量 '{UNIFORM}' = True ; finding[3] 含『全局最小二乘斜率低于首尾斜率』 = True
+[A 三轨] True ; 3528 行/3528 唯一串
+[(a)(b)] 6 实点={1.2: 0.605, 1.3: 0.66, 1.4: 0.72, 1.5: 0.77, 1.6: 0.85, 2.0: 1.05} 残差=0.004/-0.002 律成立=True OLS6=0.5613 首尾=0.5563
+[(c)] k14=[503, 490, 490, 248, 137, 0] 逐段=[13, 0, 242, 111, 137] ; k15=[536, 252, 139, 0] 逐段=[284, 113, 139]
+[(c)] 细步 [111, 137]/[113, 139] ≥200=False ; 合并 248/252 ≥200=True
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/lawtest_v441_detail.py", line 148, in <module>
+    D["transition"] = [(k, dprobes[k]["dead_n"], CELL[k]["indiv_survivors"])
+                                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'indiv_survivors'
+[细核] 主账本=40171 ; 本轮新增=3536 ; finding=11 条 ; e_ceiling_lawtest=6
+[自纠预告] finding[5] 含未插值字面量 '{UNIFORM}' = True ; finding[3] 含『全局最小二乘斜率低于首尾斜率』 = True
+[A 三轨] True ; 3528 行/3528 唯一串
+[(a)(b)] 6 实点={1.2: 0.605, 1.3: 0.66, 1.4: 0.72, 1.5: 0.77, 1.6: 0.85, 2.0: 1.05} 残差=0.004/-0.002 律成立=True OLS6=0.5613 首尾=0.5563
+[(c)] k14=[503, 490, 490, 248, 137, 0] 逐段=[13, 0, 242, 111, 137] ; k15=[536, 252, 139, 0] 逐段=[284, 113, 139]
+[(c)] 细步 [111, 137]/[113, 139] ≥200=False ; 合并 248/252 ≥200=True
+[(d)] all_r3=True all_b4=True 对账=True 均匀性={'k1.4_E0.72': False, 'k1.4_E0.74': True, 'k1.5_E0.77': False, 'k1.5_E0.79': True}
+[(d)] 过渡档=[('k1.4_E0.72', 451, 137), ('k1.5_E0.77', 449, 139)]
+[(e)] 贴边={'k1.4_E0.7': {'surv': 248, 'r0_max': 0.6992, 'margin': 0.0008, 'rp_n': 0}, 'k1.4_E0.72': {'surv': 137, 'r0_max': 0.6964, 'margin': 0.0036, 'rp_n': 0}, 'k1.5_E0.75': {'surv': 252, 'r0_max': 0.7497, 'margin': 0.0003, 'rp_n': 0}, 'k1.5_E0.77': {'surv': 139, 'r0_max': 0.747, 'margin': 0.003, 'rp_n': 0}} margin集=[0.0003, 0.0008, 0.003, 0.0036] rp总数=0
+[不变性] dad=True cap=True 已清理
+[R1/R2] nonstr=[] 日志=46行 PASS=True 组成自洽=True
+[细核行] sha=d18eac8d4f5d56096beaf97e5bea4276175ca2fbb4198216be88736462a1799d
+VERIFY: {"lines": 40172, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.79, "alive_cells": 0, "case": "e_ceiling_lawtest", "grid": "g 0.80~2.00 步 0.025", "grid_median": {"0.800": 4, "0.825": 4, "0.850": 4, "0.875": 4, "0.900": 4, "0.925": 4, "0.950": 4, "0.975": 4, "1.000": 4, "1.025": 4, "1.050": 4, "1.075": 4, "1.100": 4, "1.125": 4, "1.150": 4, "1.175": 4, "1.200": 4, "1.225": 4, "1.250": 4, "1.275": 4, "1.300": 4, "1.325": 4, "1.350": 4, "1.375"
+{"body": {"arena_rows": 3528, "by": "本机执行者(v4.41 定律检验接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 lawtest_v441(函数体一字未动)；契约行(逐格重绑+单 Ledger+(d)(e) 壳侧探针+R1R2)先入册；六格各 588 竞技行真跑 + 三轨独立复算 + 跨轮全序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos": [[1.4, 0.7], [1.4, 0.72], [1.4, 0.74], [1.5, 0.75], [1.5, 0.77], [1.5, 0.79]], "contract_sha": "d55e6d59820113
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 3528, "case_unique": 3528, "per_cell": {"k1.4_E0.7": {"alive": 35, "alive_agree": true, "indiv": 248, "indiv_agree": true, "med_agree": true, "med_distinct": [5, 6, 14, 400], "rows_vs_kernel": true, "window": [1.1, 1.95], "window_agree": true}, "k1.4_E0.72": {"alive": 0, "alive_agree": true, "indiv": 137, "indiv_agree": true, "med_agree": t
