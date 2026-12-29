@@ -1,0 +1,24 @@
+[接单] 主账本起始行数=40580 ; verify={"lines": 40580, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[纪律] R1 严格字符串化键(v4.43 line40566 事故后) / R2 tee -a 留档 ; finding 禁预填
+[口径] 首步门律：noise1 < 0.5k−E；k1.4 阈 0.7；crit{0.70:0.0,0.72:-0.02,0.74:-0.04} 为片段函数体写死值
+[两源对账] 12 签 noise1 全一致=True ; min=-0.036564(s=1)
+
+[契约行] sha=0ea9eb49638f2e00efeb8928555d2c1ebd555e1594b7c6e1187f5f10236323e8
+[片段清点] gatelaw_v446 返回=True
+[清点完成] 主账本 40581→40582 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+
+[独立复算] noise=True pred=True indiv=True 两源=True pred↔archived=True
+  (a) pred={'0.70': [1, 3, 4, 7, 8, 9, 11], '0.72': [1, 3, 4, 8], '0.74': []}  archived={'0.70': [1, 3, 4, 7, 8, 9, 11], '0.72': [1, 3, 4, 8], '0.74': []}
+  (b) 函数体 indiv={'1.2': 0.5634, '1.4': 0.6634, '1.6': 0.7634, '2.0': 0.9634}  律正确形式={'1.2': 0.6366, '1.4': 0.7366, '1.6': 0.8366, '2.0': 1.0366}
+  (c) k1.4 双律差: 律=0.0204 函数体=-0.0528
+  (d) r0=[1, 3, 4, 8] 门通过=[1, 3, 4, 8] 相等=True r>0非零档=['k1.6_E0.61', 'k2.0_E0.8']
+
+[变形行/anatomy] sha=42dbf4098eb380513d2a197b2b0601b36c7ab799b06f7727aeaa5a894e1402f0
+FINAL VERIFY: {"lines": 40583, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "严格递归字符串化所有入册 dict 键（v4.43 line40566 后）", "R2_logkeep": "壳脚本重定向必须 append 或 tee 留档，禁止 > 覆盖日志", "binding_gap": {"crit": "片段函数体写死 crit={0.70:0.0,0.72:-0.02,0.74:-0.04}，对应 0.5k−E with k=1.4(阈0.7)；不改函数体", "problem": "片段 noise1=None/archived=None 默认空 dict，不绑定则 min(空) ValueError；docstring 明写 noise1 由壳两源对账、archived 由壳从主账本已入册行读出", "solution": "noise1：源1 从 first4_lottery.per_pair 读 e4[0] 换算(e1−0.72)，源2 random.Random(s).uniform(-0.05,0.05) 再生成，12 签对账一致=True，以 int 键 dict 传入；archived：从 v4.29/39/40/41/42/4
+{"body": {"archived": {"eceiling_fit": {"form": "E_ceiling(k)=0.605+0.556*(k-1.2)", "source": "v4.41 定律检验（4 实点→6 实点近似线性内插律）"}, "eceiling_real": {"1.2": "0.605", "1.3": "0.66", "1.4": "0.72", "1.5": "0.77", "1.6": "0.85", "2.0": "1.05"}, "indiv_ceiling_archived": {"1.2": "0.63", "1.4": "(0.72,0.74]", "1.6": "(0.80,0.85]", "2.0": "(1.00,1.05]"}, "indiv_survivors_k14": {"0.70": 248, "0.72": 137, "0.74": 0}, "lucky_k14_by_E": {"0.70": [1, 3, 4, 7, 8, 9, 11], "0.72": [1, 3, 4, 8], "0.74": []}, "r0_survivors_k14_072": [1
+{"body": {"by": "本机执行者(v4.46 首步门律接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 gatelaw_v446(函数体一字未动)；契约行(noise1 两源对账+archived 只读+(c)(d) 壳侧探针+三轨+严格 R1/R2)先入册；门律清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "0ea9eb49638f2e00efeb8928555d2c1ebd555e1594b7c6e1187f5f10236323e8", "finding": ["定律件 gatelaw_v446 纯读数件(片段函数体一字未动)：契约行(noise1 两源对账/archived 只读/(c)(d) 壳侧探针/三轨/严格 R1/R2)先入册 sha=0ea9eb49638f2e00…；主账本 40581→40582 行；noise1 源1(v4.45 e1 表换算)+源2(内
+
+GATELAW_V446_RUN PASS
