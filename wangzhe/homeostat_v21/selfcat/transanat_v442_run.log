@@ -1,0 +1,24 @@
+[接单] 主账本起始行数=40173 ; verify={"lines": 40173, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+[口径] H=0.0 ⇒ max_absS(|S|) 与触发量 |S-H| 同口径；k1.4 阈 0.7；只读清点、零新竞技行
+
+[契约行] sha=eaf732cd687b7973b50240cfe13e22e0d3801185647e6fb64bcdf9ecbbe3d264
+[rows 整理] 1176 行 = E720(588)+E700(588) 两档，零新竞技行、只读
+[片段清点] transanat_v442 返回=True
+[清点完成] 主账本 40174→40175 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch']
+
+[独立复算] rows=1176 cell72=588 surv=137 dead=451
+  g_profile_agree=True seed_profile_agree=True death_steps_agree=True max_hang_agree=True kernel_vs_rows=True
+  (d) 内核探针: 吊命 59 个、谱 [5, 6, 10, 11, 14, 16, 18, 21, 32, 36, 99]、max_hang=99、死者r={'3': 451}、破阈={'4': 451}
+  (e) 内核探针: 137 幸存 r={'0': 137}、max_absS=[0.6834, 0.6964]、margin_min=0.0036
+  (d) 340 跨档核对: {'s441_k140_E700': {'n': 588, 'max': 400, 'n340': 0, 'hang_max': 99}, 's441_k140_E720': {'n': 588, 'max': 400, 'n340': 0, 'hang_max': 99}, 's441_k140_E740': {'n': 588, 'max': 4, 'n340': 0, 'hang_max': None}, 's441_k150_E750': {'n': 588, 'max': 400, 'n340': 0, 'hang_max': 363}, 's441_k150_E770': {'n': 588, 'max': 400, 'n340': 0, 'hang_max': 308}, 's441_k150_E790': {'n': 588, 'max': 4, 'n340': 0, 'hang_max': None}}
+
+[变形行/anatomy] sha=e2ef25925c2df6172862e07f0dbaffcd95b89ff63abcf4bd6f0e501c18cb6e80
+FINAL VERIFY: {"lines": 40176, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "入册 dict 键一律字符串化；Counter 先转 items 再入册", "R2_logkeep": "壳脚本重定向必须 append 或 tee 留档，禁止 > 覆盖日志", "binding_gap": {"double_row": "docstring『入册 census+anatomy 行』：片段只 append 1 条 transition_notch_census 行，anatomy 变形行由壳补（四组读数+finding 禁预填）", "kernel_probe": "探针走壳侧：HomeostatTrig 内核重放（不写主链）核 (d) 长尾/死步、(e) 137 幸存者 margin；不实例化新内核", "rows_scope": "docstring 说『清点已入册 588 行』，但 (e) 用 tag70 前缀需 0.70 档对照 ⇒ 片段实际消费 E720(588)+E700(588)=1176 行；壳传两档 1176 行，不冒充只数 588；不重跑、不调 arena、零新竞技行", "rows_shape": "片段 rows 要扁平 dict{t
+{"body": {"alive": 137, "case": "transition_notch_census", "cell": "k1.4@0.72", "cross_border": 1, "cross_g": [1.975], "dead": 451, "death_steps": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 
+{"body": {"by": "本机执行者(v4.42 过渡档普查接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是只读清点件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cell": "k1.4@0.72", "change": "接入 transanat_v442(函数体一字未动)；契约行(rows 整理+census+anatomy 双行+壳侧内核探针+R1R2)先入册；只读清点 v4.41 已入册两档 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零新竞技行、不扩代", "contract_sha": "eaf732cd687b7973b50240cfe13e22e0d3801185647e6fb64bcdf9ecbbe3d264", "finding": ["解剖件 transanat_v442 只读清点(片段函数体一字未动)：契约行(rows 整理/census+anatomy 双行/壳侧内核探针/三轨/R1R2)先入册 sha=eaf732cd687b7973…；主账本 40174→40175 行；壳从 v4
+
+TRANSANAT_V442_RUN PASS
