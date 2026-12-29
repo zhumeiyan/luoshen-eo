@@ -1,0 +1,15 @@
+[细核] 主账本=29557 ; 本轮新增=3536 ; finding=10 条 ; e_ceiling_highk=6
+[A 三轨] True ; 3528 行/3528 唯一串
+[(a)(b)] k16_alive={0.65: 45, 0.7: 42, 0.75: 40} 左缘=[0.875, 0.95, 1.0] 右岸=[1.975, 1.975, 1.975] ; 全闭格=[]
+[(c)] k1.6 序列=[578, 548, 505, 480] 逐段=[30, 43, 25] 累计=98
+[(c)] k2.0 序列=[588, 587, 586, 584] 逐段=[1, 1, 2] 累计=4
+[(d)] all_r3=True all_b4=True 探针对账=True ; low_g={'k1.6_E0.65': 32, 'k1.6_E0.7': 72, 'k1.6_E0.75': 96, 'k2.0_E0.65': 0, 'k2.0_E0.7': 0, 'k2.0_E0.75': 0}
+[不变性] dad=True cap=True 已清理
+[R1/R2] nonstr=[] 日志=39行 PASS=True 组成自洽=True
+[细核行] sha=6227fbf5f94191cad83d457a2842effb33128b60f81dd09397273aed7b007f16
+VERIFY: {"lines": 29558, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.75, "alive_cells": 49, "case": "e_ceiling_highk", "grid": "g 0.80~2.00 步 0.025", "grid_median": {"0.800": 400, "0.825": 400, "0.850": 400, "0.875": 400, "0.900": 400, "0.925": 400, "0.950": 400, "0.975": 400, "1.000": 400, "1.025": 400, "1.050": 400, "1.075": 400, "1.100": 400, "1.125": 400, "1.150": 400, "1.175": 400, "1.200": 400, "1.225": 400, "1.250": 400, "1.275": 400, "1.3
+{"body": {"arena_rows": 3528, "by": "本机执行者(v4.38 高 k E 悬崖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 kceil_v438(函数体一字未动)；契约行(逐格重绑+单 Ledger+(d) 壳侧探针+R1R2)先入册；六格各 588 竞技行真跑 + 三轨独立复算 + 跨轮历史序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos": [[1.6, 0.65], [1.6, 0.7], [1.6, 0.75], [2.0, 0.65], [2.0, 0.7], [2.0, 0.75]], "contract_sha": "47fd70dcb3eb5ef
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 3528, "case_unique": 3528, "per_cell": {"k1.6_E0.65": {"alive": 45, "alive_agree": true, "indiv": 548, "indiv_agree": true, "med_agree": true, "med_distinct": [6, 10, 14, 165, 400], "rows_vs_kernel": true, "window": [0.875, 1.975], "window_agree": true}, "k1.6_E0.7": {"alive": 42, "alive_agree": true, "indiv": 505, "indiv_agree": true, "med
