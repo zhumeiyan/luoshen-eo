@@ -1,0 +1,7 @@
+[终核精确化行] sha=829ba31cbab3d4f050eaf987ce9ce219cb137010250d010922e4fb671ee117fd
+VERIFY: {"lines": 33097, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"arena_rows": 3528, "by": "本机执行者(v4.39 天花板钉定接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 kceil2_v439(函数体一字未动)；契约行(逐格重绑+单 Ledger+(d)(e) 壳侧探针+R1R2)先入册；六格各 588 竞技行真跑 + 三轨独立复算 + 跨轮历史序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos": [[1.6, 0.8], [1.6, 0.85], [1.6, 0.9], [2.0, 0.8], [2.0, 0.85], [2.0, 0.9]], "contract_sha": "965f828f0c3cafe1
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 3528, "case_unique": 3528, "per_cell": {"k1.6_E0.8": {"alive": 36, "alive_agree": true, "indiv": 255, "indiv_agree": true, "med_agree": true, "med_distinct": [5, 6, 400], "rows_vs_kernel": true, "window": [1.075, 1.95], "window_agree": true}, "k1.6_E0.85": {"alive": 0, "alive_agree": true, "indiv": 0, "indiv_agree": true, "med_agree": true,
+{"body": {"a_exact": {"k16_alive": {"0.8": 36, "0.85": 0, "0.9": 0}, "k20_alive": {"0.8": 46, "0.85": 44, "0.9": 42}, "self_correction": {"handling": "精确化：v4.38 阶段是『左缘被啃、右岸恒 1.975』，本轮 0.80 档右岸首次收至 1.95（两端同收）后 0.85 断崖全闭；设问『从左收拢到空』答为『先左缘后两端同收、最终断崖』，不回改旧行、不冒充渐近收拢", "issue": "变形行 finding[2] 写『从左收拢到空成立（左缘 1.0→1.075、右岸 1.975→1.95 同收）』口径自相矛盾：既说『从左』又承认右岸同收；且 0.80→0.85 是 36 格直接归零的断崖，不是渐近收拢"}, "wording": "(
