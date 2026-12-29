@@ -1,0 +1,34 @@
+[接单] 主账本起始行数=17136 ; verify={"lines": 17136, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+
+[契约行] sha=5e5bf34ef0c53e0091515ce5e038797127e1dca94834f274ffcef02e41d95040
+[六臂] k_trig=[0.9, 1.0, 1.1, 1.2, 1.3, 1.4] E_D=0.61 ; dad={'g': 1.802, 'cap': 2.296, 'arena_seed': 42, 'lineage_seed': 42}
+[预计] 竞技行 = 6×49×12 = 3528 ; +6 knob_scan
+[臂 k_trig=0.9] knob_v434 返回=True
+[臂 k_trig=1.0] knob_v434 返回=True
+[臂 k_trig=1.1] knob_v434 返回=True
+[臂 k_trig=1.2] knob_v434 返回=True
+[臂 k_trig=1.3] knob_v434 返回=True
+[臂 k_trig=1.4] knob_v434 返回=True
+[主跑完成] 主账本 17137→20671 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch']
+
+[独立复算] 新增 3535 行 = 契约 1 + 竞技 3528 + knob_scan 6 ; case 唯一 3528/3528 ; 三轨全绿=True
+  k=0.9: alive_cells=0 window=空（全离决） indiv_surv=0 med_distinct=[4] 三轨=(True,True,True,True)
+  k=1.0: alive_cells=0 window=空（全离决） indiv_surv=0 med_distinct=[4] 三轨=(True,True,True,True)
+  k=1.1: alive_cells=0 window=空（全离决） indiv_surv=0 med_distinct=[4] 三轨=(True,True,True,True)
+  k=1.2: alive_cells=0 window=空（全离决） indiv_surv=167 med_distinct=[4] 三轨=(True,True,True,True)
+  k=1.3: alive_cells=39 window=[1.025, 1.975] indiv_surv=425 med_distinct=[5, 6, 14, 18, 400] 三轨=(True,True,True,True)
+  k=1.4: alive_cells=42 window=[0.95, 1.975] indiv_surv=503 med_distinct=[5, 6, 8, 14, 44, 400] 三轨=(True,True,True,True)
+(b) k1.2 跨轮 v4.28 主图逐项一致=True ; v4.32 普查 0.61 幸存=167 ; 本轮 k1.2 indiv_surv=167
+(c) 全闭=False ; 开窗臂=[1.3, 1.4]
+(d) v4.25 k1.2 E0.60 窗=[1.1, 1.925] ; 本轮 k1.2 E0.61 窗=空（全离决）
+
+[变形行] sha=f47b8b04758e1a50171652becfe5f4e9f3ae7bfcdf4277a23f667519c0f8c482
+FINAL VERIFY: {"lines": 20672, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_s434_k140_E610_g2000_s11", "dad": {"B_d": 0.0708, "D_d": 0.34, "D_steps": 400, "cap": 2.296, "g": 1.802}, "kid": {"B_d": 0.2083, "D_d": 0.714, "D_steps": 56, "cap": 2.296, "g": 2.0}, "prev_sha": "f91e3c098bddbc0553eaa2088cbbddf3cd283eb36584bfb7a04afaaa075642d8", "task": 5, "verdict": "子败"}, "sha": "1da65d84e3644798ab13de951d474d9104fc5e6d3f1c38809eb64fabfca0182f"}
+{"body": {"E_D": 0.61, "alive_cells": 42, "case": "knob_scan", "grid": "g 0.80~2.00 步 0.025", "grid_median": {"0.800": 5, "0.825": 5, "0.850": 5, "0.875": 6, "0.900": 8, "0.925": 14, "0.950": 400, "0.975": 400, "1.000": 400, "1.025": 400, "1.050": 400, "1.075": 400, "1.100": 400, "1.125": 400, "1.150": 400, "1.175": 400, "1.200": 400, "1.225": 400, "1.250": 400, "1.275": 400, "1.300": 400, "1.325": 400, "1.350": 400, "1.375": 400, "1.400": 400, "1.425": 400, "1.450": 400, "1.475": 400, "1.500": 400, "1.525": 400, "
+{"body": {"E_D": 0.61, "arena_rows": 3528, "by": "本机执行者(v4.34 旋钮全扫描接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 knob_v434(函数体一字未动)；契约行(逐臂重绑+单 Ledger+六臂合读+R1R2)先入册；六臂各 588 竞技行真跑 + 三轨独立复算 + 跨轮对账 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "5e5bf34ef0c53e0091515ce5e038797127e1dca94834f274ffcef02e41d95040", "dad": {"arena_seed": 42, "cap": 2.296, "g": 1.802, "lineage_seed": 42}, "finding": ["地图件 knob_v434 真跑六臂(片段函数体一字未动)：契约行(逐臂重绑/单 Ledger/六臂合读/三轨/R1R2)先入册 sh
+
+KNOB_V434_RUN PASS
