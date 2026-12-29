@@ -1,0 +1,34 @@
+def knob_v434(led, dad, k_trig, E_D=0.61, gs=None, seeds=12):
+    """v4.34 地图件：旋钮全扫描——种群的悬崖能不能被旋钮搬动（本臂 k_trig 由壳绑定，壳逐臂重绑六次）。
+    v4.25：k1.2 在 0.55/0.60 开锁区宽窗；v4.27/v4.29：k1.2 在 0.605+ 全闭——
+    种群悬崖 0.605 对 k1.2 成立，但旋钮全谱未扫。
+    本轮：E_D=0.61（越境带首档）× k_trig ∈ {0.9,1.0,1.1,1.2,1.3,1.4}（壳逐臂跑本片段六次）
+    × g 细格 0.80~2.00 步 0.025 × 12 seed——
+    (a) 本臂窗：活格数（中位口径）、窗区间；
+    (b) 本臂个体 400 幸存数——k1.2 臂与 v4.32 普查 167 对账；
+    (c) 六臂合读（壳侧汇总）：全闭 ⇒ 悬崖对旋钮绝对、归场压；
+        任一臂开窗 ⇒ 新形态——旋钮能把种群搬进越境带；
+    (d) 与 v4.25 对齐：0.61 的 k 响应 vs 0.55/0.60——锁区开窗机制在悬崖边剩多少效力。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    med, all_ds = {}, []
+    for g in gs:
+        ds = []
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s434_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        all_ds.extend(ds)
+        ds.sort()
+        med[g] = ds[len(ds) // 2]
+    alive = [g for g in gs if med[g] == 400]
+    led.append({"task": 434, "case": "knob_scan", "k_trig": k_trig, "E_D": E_D,
+                "alive_cells": len(alive),
+                "window": [min(alive), max(alive)] if alive else "空（全离决）",
+                "indiv_survivors": sum(1 for d in all_ds if d == 400),
+                "grid_median": {f"{g:.3f}": med[g] for g in gs},
+                "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
