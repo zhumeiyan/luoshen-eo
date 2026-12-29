@@ -1,0 +1,28 @@
+def gatelaw_v446(led, noise1=None, archived=None):
+    """v4.46 定律件：首步门律——幸运集与个体天花板的统一律检验（纯读数件，零竞技行）。
+    v4.45：分岔在第 1 步——S0=0 ⇒ S1=e1=E_D+noise1，阈 0.5k；
+    幸运签 noise1 < 0.5k−E（k1.4@0.72 临界 −0.02：幸运 [−0.037,−0.026]、死签 (−0.018,+0.046) 严格可分）；
+    死签第 1 步触发重选、第 4 步 r=3 离场；幸运 r4=[0,0,0,0]——
+    幸运=躲过重选、保住原 g 的回拉；g 只决定分岔后的回拉深度、不决定分岔。
+    由此两条可检验推论，本轮纯读数验证（不重跑、零竞技行）：
+    (a) 幸运集律：lucky(k,E) = {s: noise1(s) < 0.5k − E}——
+        用 12 签 noise1 表预测 k1.4@{0.70,0.72,0.74} 幸运集，对账 v4.41/42/44 已入册；
+    (b) 个体天花板律：E_indiv(k) = 0.5k + min(noise1) ≈ 0.5k + 0.0366——
+        对账已入册个体天花板：k1.2→0.63、k1.4∈(0.72,0.74]、k1.6∈(0.80,0.85]、k2.0∈(1.00,1.05]；
+    (c) 中位-个体双律：E_ceiling(k)=0.605+0.556(k−1.2)（中位，v4.41）与
+        E_indiv(k)=0.5k+0.0366（个体）之差 = 过渡档宽——k1.4 处 ≈0.02 与 0.02 细步同构；
+    (d) r=0 精确性：已入册各档 r=0 幸存者集 = 门通过集（重选幸存者只在地图中部）。
+    noise1(s) 由壳两源对账：v4.45 e1 表换算（e1−0.72）+ 内核同款 rng 再生成；
+    archived 幸运集由壳从主账本已入册行读出（v4.29/39/40/41/42/44）。
+    只算只入册；读数进变形行；finding 禁预填。"""
+    noise1 = noise1 or {}
+    archived = archived or {}
+    crit = {"0.70": 0.0, "0.72": -0.02, "0.74": -0.04}
+    pred = {e: sorted(s for s, n in noise1.items() if n < c) for e, c in crit.items()}
+    indiv = {f"{k:.1f}": round(0.5 * k + min(noise1.values()), 4) for k in (1.2, 1.4, 1.6, 2.0)}
+    led.append({"task": 446, "case": "gate_law",
+                "noise1": {str(s): round(n, 6) for s, n in sorted(noise1.items())},
+                "pred_lucky_k14": pred, "archived": archived,
+                "pred_indiv_ceiling": indiv,
+                "source": "v4.45 e1 表换算 + 内核同款 rng 再生成两源对账 + 主账本只读，零竞技行"})
+    return True
