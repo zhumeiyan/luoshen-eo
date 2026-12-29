@@ -1,0 +1,42 @@
+def seedcut_v443(led, dad, k_trig, E_D, arm="A", gs=None):
+    """v4.43 解剖件：幸运 seed 的解剖——解缠 arena 与 lineage（k1.4@0.72 过渡档，探针件写竞技行）。
+    v4.42：过渡档幸存者是笛卡尔块——34 g × 幸运 seed {1,3,4,8} + 1 个 g 越境者；
+    过崖是 seed 筛选不是 g 再收缩（137 ⊂ 0.70 档 248 人、111 掉队者 105 非幸运 seed）；
+    幸运 seed 集随场压收窄（{1,3,4,7,8}→{1,3,4,8}）；340 降格为局部现象、预算 3/破阈 4 仍是真不变量。
+    但现行设计里 arena_seed 与 lineage_seed 绑死（lineage = s*7+3）——
+    「幸运」在场的噪声里还是在血统里，从没分开测过。
+    本轮在过渡档解缠，壳逐臂重绑两次（arm A / arm B）：
+    A 臂：arena_seed 固定 ∈ {1,8}，lineage_seed 遍历 12 值（s*7+3, s=0..11）
+    B 臂：lineage_seed 固定 ∈ {10,59}，arena_seed 遍历 0..11
+    × 核心 g 带 8 个代表格 × 24 组合 = 192 + 192 竞技行——
+    (a) 幸存跟哪个维度走：A 臂（arena 固定幸运值）存活率 vs B 臂——
+        跟 arena 走 ⇒ 幸运在场的噪声里；跟 lineage 走 ⇒ 在血统里；
+    (b) 幸运集复现：B 臂存活的 arena_seed 集是否仍是 {1,3,4,8}；
+    (c) 矩形结构保持：两臂幸存者仍成 g 块 × seed 子集的矩形——
+        积结构是过渡档不变量、不是绑死 seed 的伪影；
+    (d) seed 7 判决：固定血统换 arena 后 seed 7 活不活——
+        它的降级是场噪声抽签定还是压强定。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [1.125, 1.3, 1.475, 1.65, 1.8, 1.875, 1.925, 1.95]
+    cap = 2.296
+    if arm == "A":
+        combos = [(a, l * 7 + 3) for a in (1, 8) for l in range(12)]
+    else:
+        combos = [(a, l) for l in (10, 59) for a in range(12)]
+    surv = {}
+    for g in gs:
+        for a, l in combos:
+            kid = {"g": g, "cap": cap, "arena_seed": a, "lineage_seed": l}
+            r = arena_v38(led, kid, dad,
+                          f"s443_{arm}_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_a{a}_l{l}",
+                          E_D=E_D)
+            surv[(g, a, l)] = r[1][1]
+    alive = [k for k, d in surv.items() if d == 400]
+    led.append({"task": 443, "case": "seed_deconfound", "arm": arm, "k_trig": k_trig, "E_D": E_D,
+                "indiv_survivors": len(alive),
+                "by_arena": {str(a): sum(1 for (gg, aa, ll), d in surv.items() if aa == a and d == 400)
+                             for a in sorted({k[1] for k in surv})},
+                "by_lineage": {str(l): sum(1 for (gg, aa, ll), d in surv.items() if ll == l and d == 400)
+                               for l in sorted({k[2] for k in surv})},
+                "grid": "核心带 8 g", "combos": len(combos)})
+    return True
