@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/frag_v431_precision.py", line 70, in <module>
+    f"{rec['line_composition']['sum_check']}",
+       ^^^
+NameError: name 'rec' is not defined
+[终核精确化行] sha=d6ecd90294177ba76cc088ae690bf6ed51bd5a148acf34198e05d48773bd34f7
+VERIFY: {"lines": 16870, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "arena_rows": 390, "by": "本机执行者(v4.31 脆性分层接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 frag_v431(函数体一字未动)；契约行(tails 注入+壳绑定+v4.30 补丁被吸收+单 Ledger+R1R2)先入册；78 长尾 ×5 扰动 真跑 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "50e2588fc1f7894cc59e1ad8393001827bed6f373ac224ae20653f6f2862b5aa", "dad": {"arena_seed": 42, 
+{"body": {"A_recheck": {"arena_rows": 390, "book_vs_rows": true, "case_unique": 390, "pert_groups": 390, "rows_vs_kernel": true, "strat_ok": true, "strat_recheck": {"11-36": 0.251, "5-10": -0.556, "69+": 0.805}}, "B_strat": {"base_distinct": [5, 6, 7, 8, 9, 10, 11, 14, 16, 17, 18, 21, 24, 30, 36, 69, 194, 340], "gradient_nondec": true, "gradient_strict": true, "individual_monotone": false, "order"
+{"body": {"by": "本机执行者(v4.31 终核精确化)", "case": "frag_v431_precision", "change": "把梯度/注定者/王者三处措辞钉准，刻首跑签名 SyntaxError 自纠；只据已入册行只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填", "doomed_exact": {"is_longest": 9, "seed_hist": {"7": 2, "8": 15}, "van_n": 17, "wording": "设问『是不是本格 base 最长者』只 9/17 成立；15/17 注定者同为 s=8 ⇒ seed 位比 base 长度更解释注定"}, "finding": ["行数组成：16475→16869（本行入册前），新增 394 =
