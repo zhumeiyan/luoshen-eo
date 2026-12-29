@@ -1,0 +1,47 @@
+[接单] 主账本起始行数=24212 ; verify={"lines": 24212, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+[阈值口径] 本臂触发阈值=0.5*1.6=0.8 ; 『破 0.6 基准线』是 v4.33 k1.2 阈值跨轮对照，二者不混用
+
+[契约行] sha=dcb2d33eddcfef8b693f9ef15811c60ffc9113d5e2949904f5b8d1fef2592b9a
+[单臂] k_trig=1.6 E_D=0.61 cap=2.296 ; dad={'g': 1.802, 'cap': 2.296, 'arena_seed': 42, 'lineage_seed': 42}
+[预计] 竞技行 24+9=33 ; +1 tolerant_anatomy
+[机制件] tolerant_v436 返回=True
+[主跑完成] 主账本 24213→24247 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch']
+
+[独立复算] 新增 35 行 = 契约 1 + 竞技 33 + tolerant_anatomy 1 ; case 唯一 33/33
+  book vs 入册行=False ; 入册行 vs 内核重放=True ; 计数独立复算=True
+(a) 死位={'g0.8': [(0, 14), (3, 14), (4, 24), (6, 26), (8, 10), (9, 10)], 'g2.0': [(2, 74), (5, 165), (8, 340), (10, 22)]} ; 步谱=[10, 14, 22, 24, 26, 74, 165, 340] ; v4.35 对账={'n': 588, 'all_equal': True}
+(b) survivor_all400=True ; 样本={'g1.0_s1': 400, 'g1.0_s4': 400, 'g1.0_s8': 400, 'g1.5_s1': 400, 'g1.5_s4': 400, 'g1.5_s8': 400, 'g1.9_s1': 400, 'g1.9_s4': 400, 'g1.9_s8': 400}
+(c) 幸存轨迹:
+    {'g': 1.0, 'seed': 1, 'd': 400, 'broke_base': 232, 'broke_thr': 0, 'max_absS': 0.6593, 'S_end': 0.616, 'std': 0.0293, 'r': 0, 'alive': True}
+    {'g': 1.0, 'seed': 4, 'd': 400, 'broke_base': 240, 'broke_thr': 0, 'max_absS': 0.6598, 'S_end': 0.6425, 'std': 0.0304, 'r': 0, 'alive': True}
+    {'g': 1.0, 'seed': 8, 'd': 400, 'broke_base': 238, 'broke_thr': 0, 'max_absS': 0.6599, 'S_end': 0.6338, 'std': 0.0286, 'r': 0, 'alive': True}
+    {'g': 1.5, 'seed': 1, 'd': 400, 'broke_base': 0, 'broke_thr': 0, 'max_absS': 0.5734, 'S_end': 0.4114, 'std': 0.0337, 'r': 0, 'alive': True}
+    {'g': 1.5, 'seed': 4, 'd': 400, 'broke_base': 0, 'broke_thr': 0, 'max_absS': 0.5836, 'S_end': 0.4621, 'std': 0.0367, 'r': 0, 'alive': True}
+    {'g': 1.5, 'seed': 8, 'd': 400, 'broke_base': 0, 'broke_thr': 0, 'max_absS': 0.5827, 'S_end': 0.4297, 'std': 0.0345, 'r': 0, 'alive': True}
+    {'g': 1.9, 'seed': 1, 'd': 400, 'broke_base': 0, 'broke_thr': 0, 'max_absS': 0.5734, 'S_end': 0.2996, 'std': 0.0704, 'r': 0, 'alive': True}
+    {'g': 1.9, 'seed': 4, 'd': 400, 'broke_base': 0, 'broke_thr': 0, 'max_absS': 0.5836, 'S_end': 0.4601, 'std': 0.0818, 'r': 0, 'alive': True}
+    {'g': 1.9, 'seed': 8, 'd': 400, 'broke_base': 0, 'broke_thr': 0, 'max_absS': 0.5827, 'S_end': 0.3004, 'std': 0.0739, 'r': 0, 'alive': True}
+(d) 死者轨迹:
+   g0.8:
+       {'g': 0.8, 'seed': 0, 'd': 14, 'broke_base': 14, 'broke_thr': 4, 'max_absS': 1.0377, 'S_end': 1.0377, 'std': 0.0843, 'r': 3, 'alive': False}
+       {'g': 0.8, 'seed': 3, 'd': 14, 'broke_base': 13, 'broke_thr': 4, 'max_absS': 1.1289, 'S_end': 1.1289, 'std': 0.1289, 'r': 3, 'alive': False}
+       {'g': 0.8, 'seed': 4, 'd': 24, 'broke_base': 23, 'broke_thr': 4, 'max_absS': 1.0688, 'S_end': 1.0688, 'std': 0.0802, 'r': 3, 'alive': False}
+       {'g': 0.8, 'seed': 6, 'd': 26, 'broke_base': 26, 'broke_thr': 4, 'max_absS': 0.9158, 'S_end': 0.8802, 'std': 0.0498, 'r': 3, 'alive': False}
+       {'g': 0.8, 'seed': 8, 'd': 10, 'broke_base': 9, 'broke_thr': 4, 'max_absS': 1.0233, 'S_end': 0.9262, 'std': 0.1281, 'r': 3, 'alive': False}
+       {'g': 0.8, 'seed': 9, 'd': 10, 'broke_base': 10, 'broke_thr': 4, 'max_absS': 1.0635, 'S_end': 0.9892, 'std': 0.1305, 'r': 3, 'alive': False}
+   g2.0:
+       {'g': 2.0, 'seed': 2, 'd': 74, 'broke_base': 38, 'broke_thr': 4, 'max_absS': 0.9052, 'S_end': 0.8682, 'std': 0.4002, 'r': 3, 'alive': False}
+       {'g': 2.0, 'seed': 5, 'd': 165, 'broke_base': 38, 'broke_thr': 4, 'max_absS': 1.0184, 'S_end': 0.9207, 'std': 0.2898, 'r': 3, 'alive': False}
+       {'g': 2.0, 'seed': 8, 'd': 340, 'broke_base': 36, 'broke_thr': 4, 'max_absS': 1.0182, 'S_end': 1.0182, 'std': 0.2013, 'r': 3, 'alive': False}
+       {'g': 2.0, 'seed': 10, 'd': 22, 'broke_base': 13, 'broke_thr': 4, 'max_absS': 0.9284, 'S_end': 0.8361, 'std': 0.4213, 'r': 3, 'alive': False}
+
+[变形行] sha=8be62fafbf0683a5a55a0c905747b1062b0edd3a61fbb4adfa9b352e42ecdafa
+FINAL VERIFY: {"lines": 24248, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"case": "arena2_s436s_g1900_s8", "dad": {"B_d": 0.0708, "D_d": 0.34, "D_steps": 400, "cap": 2.296, "g": 1.802}, "kid": {"B_d": 0.0452, "D_d": 0.3004, "D_steps": 400, "cap": 2.296, "g": 1.9}, "prev_sha": "2f94919ae1dd5b6e8b592c838add3af673cdd17276efef39ba8a96397f88a2f2", "task": 5, "verdict": "子胜"}, "sha": "ce2ef7f6c9e8120c35a71201a753f2af4dc179de301749c3b69fe686ae26772a"}
+{"body": {"E_D": 0.61, "case": "tolerant_anatomy", "dead_n": {"g0.8": 6, "g2.0": 4}, "dead_seed_positions": {"g0.8": [[0, 14], [3, 14], [4, 24], [6, 26], [8, 10], [9, 10]], "g2.0": [[2, 74], [5, 165], [8, 340], [10, 22]]}, "k_trig": 1.6, "prev_sha": "ce2ef7f6c9e8120c35a71201a753f2af4dc179de301749c3b69fe686ae26772a", "survivor_all400": true, "survivor_repro": {"g1.0_s1": 400, "g1.0_s4": 400, "g1.0_s8": 400, "g1.5_s1": 400, "g1.5_s4": 400, "g1.5_s8": 400, "g1.9_s1": 400, "g1.9_s4": 400, "g1.9_s8": 400}, "task": 436},
+{"body": {"E_D": 0.61, "arena_rows": 33, "baseline_cross_round": 0.6, "by": "本机执行者(v4.36 宽容型活法解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 tolerant_v436(函数体一字未动)；契约行(壳绑定+阈值口径+壳侧轨迹探针+单 Ledger+R1R2)先入册；33 竞技行真跑 + 三轨独立复算 + 跨轮 v4.35 对账 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "dcb2d33eddcfef8b693f9ef15811c60ffc9113d5e2949904f5b8d1fef2592b9a", "dad": {"arena_seed": 42, "cap": 2.296, "g": 1.802, "lineage_seed": 42}, "finding": ["机制件 tolerant_v436 真跑(片段函数体
+
+TOLERANT_V436_RUN FAIL
