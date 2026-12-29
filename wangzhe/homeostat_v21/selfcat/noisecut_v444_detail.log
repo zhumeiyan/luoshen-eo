@@ -1,0 +1,14 @@
+[细核] 主账本=40572 ; 本轮新增=3 ; finding=11 条
+[A 三轨] True 零竞技行=True
+[(a)] 严格可分=False
+[(b)] 死步集=[4.0] 仅死签 Pearson=None 零噪声全4=True
+[(c)] 嵌套收窄=True 全等 seed=[1, 3, 4, 8] 首个偏移步集=[1]
+[(d)] 签幅重叠=True margin_min=0.0036
+[R1/R2] nonstr=[] 日志=24行 PASS=True 组成自洽=True
+[细核行] sha=8e085dd211193a4c6a8d7f4820b7ffb3522131df367bacd5ec7422c067c860bb
+VERIFY: {"lines": 40573, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"case": "noise_lottery", "cell": "k1.4@0.72", "lucky_set": [1, 3, 4, 8], "per_seed": {"0": {"early30_abs_max": 0.048279, "flips": 206, "max_abs": 0.049942, "mean": 0.001397, "std": 0.028918}, "1": {"early30_abs_max": 0.049789, "flips": 191, "max_abs": 0.049789, "mean": -0.001077, "std": 0.029347}, "10": {"early30_abs_max": 0.049656, "flips": 197, "max_abs": 0.049984, "mean": -0.000685, "
+{"body": {"by": "本机执行者(v4.44 幸运签解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "cell": "k1.4@0.72", "change": "接入 noisecut_v444(函数体一字未动)；契约行(noise_fn 绑定+(b)(c)(d) 壳侧探针+三轨+严格 R1/R2)先入册；纯噪声清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "f31ad6db435b6aa65f01ff080cf1bf8cbc37d1ae791318a12af9bb442d5dcdb2", "finding": ["解剖件 noisecut_v444 纯读数件
+{"body": {"A_recheck": {"all_tracks": true, "census_agree": true, "per_seed_n": 12, "track3_agree": true, "zero_new_arena": true}, "B_separability": {"any_strictly_separable": false, "dead_early": [0.048279, 0.049482, 0.049823, 0.049955, 0.047626, 0.049356, 0.049656, 0.0485], "dead_std": [0.028918, 0.028881, 0.029135, 0.029556, 0.029494, 0.029757, 0.028353, 0.029137], "lucky_early": [0.049789, 0.0
