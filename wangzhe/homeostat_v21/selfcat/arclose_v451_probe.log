@@ -1,0 +1,8 @@
+[判别探针] 主账本(探针前): 40614 链错: ['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[判别] 好行写入=1 坏行拒写=True msg=R1 拒写：非字符串键 ['.7']
+[不变性探针] {'note': '纯读数件：闭形式只依赖 (g, E, σ_e, 阈)，不经 dad/cap 重跑、零重放；cap 死维 v4.14 已证、v4.43 已证rng 只消费 arena_seed', 'cap_dead_dim': 'v4.14', 'lineage_noop': 'v4.43'}
+[发散保护复核] g=2.0 截断=28868000000.0 math.sqrt 还原=True
+[判据复核] (a) z2 首满足=1.125 (c) 误差 0.97%~15.57% (d) 单z精确=False
+DISCRIMINATOR PASS
+[判别探针] Ledger.append 类属性已还原= True
+[判别探针] 主账本(探针后): 40614 链错: ['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
