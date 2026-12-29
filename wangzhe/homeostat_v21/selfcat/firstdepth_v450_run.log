@@ -1,0 +1,26 @@
+[接单] 主账本起始行数=40604 ; verify={"lines": 40604, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[判据归一] expect_err=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[纪律] R1 升级(写入器层强制 S) / R2 tee -a 留档 ; finding 禁预填；单 Ledger + 不并发读；零竞技行；绝对路径
+[口径] k_trig=1.4 阈=0.7 E_D=0.72 cap=2.296 S0=0.0；首步门临界 noise1 < -0.02；4×34+1 = 137 条轨迹 × 400 步内核重放
+[已入册对账] {'v442': {'found': True, 'alive': 137, 'dead': 451, 'g_profile_n': 35, 'seed_profile': {'1': 34, '3': 34, '4': 34, '8': 35}, 'cross_border': 1, 'cross_g': [1.975], 'subset_of_070': 137, 'max_hang': 99}, 'v449': {'found': True, 'per_seed_n': {'s1': 49, 's3': 49, 's4': 49, 's8': 49}, 'notch': 'k1.4@E0.72'}}
+
+[契约行] sha=99d62028435bedb83a95eb3e48f00388d3287bafa5c2977fcde3bacad92d5354
+[片段清点] firstdepth_v450 返回=True ; led.append 已还原=True
+[清点完成] 主账本 40605→40606 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+
+[三轨] census↔独立重算=True census↔第三路径=True ↔已入册=True 全绿=True
+  (a) 足印律: exact=132/137 over=5 under=0 max|Δ|=0.010182
+      argmax 步号分布={'0': 132, '282': 1, '330': 1, '359': 1, '372': 1, '383': 1}
+  (d) 破例=[{'s': 1, 'g': 1.125, 'e1': 0.683436, 'max_absS': 0.693618, 'delta': 0.010182, 'argmax_step': 282, 'thr_margin': 0.006382}, {'s': 3, 'g': 1.125, 'e1': 0.693796, 'max_absS': 0.694037, 'delta': 0.000241, 'argmax_step': 383, 'thr_margin': 0.005963}, {'s': 4, 'g': 1.125, 'e1': 0.693605, 'max_absS': 0.694173, 'delta': 0.000568, 'argmax_step': 359, 'thr_margin': 0.005827}, {'s': 8, 'g': 1.125, 'e1': 0.692671, 'max_absS': 0.695505, 'delta': 0.002834, 'argmax_step': 330, 'thr_margin': 0.004495}, {'s': 8, 'g': 1.975, 'e1': 0.692671, 'max_absS': 0.696399, 'delta': 0.003728, 'argmax_step': 372, 'thr_margin': 0.003601}]
+  (b) std 单调={'s1': {'monotone': True, 'first': 0.029334, 'last': 0.108505, 'ratio': 3.6989}, 's3': {'monotone': True, 'first': 0.028534, 'last': 0.101917, 'ratio': 3.5718}, 's4': {'monotone': True, 'first': 0.030611, 'last': 0.125315, 'ratio': 4.0937}, 's8': {'monotone': True, 'first': 0.028899, 'last': 0.109725, 'ratio': 3.7969}}
+  (c) 护栏={'g1.125': {'abs_u_at_0.7': 0.7875, 'vs_noise_half': 15.75, 'E_over_g': 0.64, 'sigma_over_g': 0.02566}, 'g1.5': {'abs_u_at_0.7': 1.05, 'vs_noise_half': 21.0, 'E_over_g': 0.48, 'sigma_over_g': 0.019245}, 'g1.95': {'abs_u_at_0.7': 1.365, 'vs_noise_half': 27.3, 'E_over_g': 0.3692, 'sigma_over_g': 0.014804}, 'g1.975': {'abs_u_at_0.7': 1.3825, 'vs_noise_half': 27.65, 'E_over_g': 0.3646, 'sigma_over_g': 0.014616}, 'g2.0': {'abs_u_at_0.7': 1.4, 'vs_noise_half': 28.0, 'E_over_g': 0.36, 'sigma_over_g': 0.014434}}
+
+[变形行/anatomy] sha=4042cd2a0b821e659ab04188fe30d25f51f94e24196a90760414a9e5308a3078
+FINAL VERIFY: {"lines": 40607, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "严格递归字符串化所有入册 dict 键", "R1_upgrade": {"note": "v4.48 立的写入器层强制 S 条款继续生效", "restore": "片段返回后立即还原原 bound method", "solution": "led.append 临时包 lambda body: orig_append(S(body))，仅覆盖本次片段调用、之后还原；片段函数体一字未动"}, "R2_logkeep": "壳脚本重定向 tee -a 留档，禁止 > 覆盖日志", "archived": {"v442": {"alive": 137, "cross_border": 1, "cross_g": [1.975], "dead": 451, "found": true, "g_profile_n": 35, "max_hang": 99, "seed_profile": {"1": 34, "3": 34, "4": 34, "8": 35}, "subset_of_070": 137}, "v449": {"found": true, "notch": "k1.
+{"body": {"case": "first_footprint", "notch": "k1.4@E0.72", "per_pair": {"s1_g1.125": {"argmax_step": 282, "e1": 0.683436, "max_absS": 0.693618, "std_t": 0.029381}, "s1_g1.15": {"argmax_step": 0, "e1": 0.683436, "max_absS": 0.683436, "std_t": 0.029487}, "s1_g1.175": {"argmax_step": 0, "e1": 0.683436, "max_absS": 0.683436, "std_t": 0.029622}, "s1_g1.2": {"argmax_step": 0, "e1": 0.683436, "max_absS": 0.683436, "std_t": 0.029786}, "s1_g1.225": {"argmax_step": 0, "e1": 0.683436, "max_absS": 0.683436, "std_t": 0.029979}
+{"body": {"by": "本机执行者(v4.50 足印律接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 firstdepth_v450(函数体一字未动)；契约行(replay_traj 内核重放绑定+r 口径+(b)(c)(d) 壳侧探针+R1 升级+判据归一+三轨)先入册；写入器层强制 S 后调片段并还原；足印清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "99d62028435bedb83a95eb3e48f00388d3287bafa5c2977fcde3bacad92d5354", "finding": ["足印律件 firstdepth_v450 探针读数件(片段函数体一字未动)：契约行(replay_traj 绑定/r 口径/(b)(c)(d) 壳侧探针/R1 升级/判据归一/三轨)先入册 sha=99d62028435bedb8…；主账本 40605→40606 
+
+FIRSTDEPTH_V450_RUN PASS
