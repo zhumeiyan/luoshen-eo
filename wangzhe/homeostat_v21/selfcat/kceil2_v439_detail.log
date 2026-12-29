@@ -1,0 +1,15 @@
+[细核] 主账本=33095 ; 本轮新增=3536 ; finding=12 条 ; e_ceiling_locate=6
+[A 三轨] True ; 3528 行/3528 唯一串
+[(a)(b)] k16={0.8: 36, 0.85: 0, 0.9: 0} k20={0.8: 46, 0.85: 44, 0.9: 42} 闭格=['k1.6_E0.85', 'k1.6_E0.9'] ceiling16=0.85 ceiling20=None 斜率=0.6125 外推=1.095
+[(c)] k1.6=[578, 548, 505, 480, 255, 0, 0] 断崖=255 ; k2.0=[588, 587, 586, 584, 563, 533, 505] 最大单段=30
+[(d)] all_r3=True all_b4=True 对账=True 闭窗形状={'k1.6_E0.85': {'g_distinct': 49, 'all_12': True}, 'k1.6_E0.9': {'g_distinct': 49, 'all_12': True}}
+[(e)] k20 单调=True k16 单调=False margin_seq=[0.1543, 0.0024, 0.0015, 0.0008, 0.0004] rp_max=12
+[不变性] dad=True cap=True 已清理
+[R1/R2] nonstr=[] 日志=45行 PASS=True 组成自洽=True
+[细核行] sha=f4c6f2ddd25ec4ab6c6e934b47934915bc45864d53286047371767898de35f8b
+VERIFY: {"lines": 33096, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.9, "alive_cells": 42, "case": "e_ceiling_locate", "grid": "g 0.80~2.00 步 0.025", "grid_median": {"0.800": 5, "0.825": 5, "0.850": 5, "0.875": 5, "0.900": 6, "0.925": 7, "0.950": 400, "0.975": 400, "1.000": 400, "1.025": 400, "1.050": 400, "1.075": 400, "1.100": 400, "1.125": 400, "1.150": 400, "1.175": 400, "1.200": 400, "1.225": 400, "1.250": 400, "1.275": 400, "1.300": 400, "1
+{"body": {"arena_rows": 3528, "by": "本机执行者(v4.39 天花板钉定接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 kceil2_v439(函数体一字未动)；契约行(逐格重绑+单 Ledger+(d)(e) 壳侧探针+R1R2)先入册；六格各 588 竞技行真跑 + 三轨独立复算 + 跨轮历史序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "combos": [[1.6, 0.8], [1.6, 0.85], [1.6, 0.9], [2.0, 0.8], [2.0, 0.85], [2.0, 0.9]], "contract_sha": "965f828f0c3cafe1
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 3528, "case_unique": 3528, "per_cell": {"k1.6_E0.8": {"alive": 36, "alive_agree": true, "indiv": 255, "indiv_agree": true, "med_agree": true, "med_distinct": [5, 6, 400], "rows_vs_kernel": true, "window": [1.075, 1.95], "window_agree": true}, "k1.6_E0.85": {"alive": 0, "alive_agree": true, "indiv": 0, "indiv_agree": true, "med_agree": true,
