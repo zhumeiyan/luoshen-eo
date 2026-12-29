@@ -1,0 +1,7 @@
+[终核精确化行] sha=095f939d1c751dcd18bceaf96d244a196f10b0253a3cf84995b29db1fcb037e3
+VERIFY: {"lines": 40569, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.43 链事故诊断)", "case": "seedcut_v443_diag", "chain_error": {"index": 9, "kind": "R1 写时序列化事故（非落盘丢行）", "new": "line40566: sha mismatch", "no_new_empty_line": true, "prev_continuous": true, "r1_note": "R1 正是 v4.19 为 v4.18 line2200 立的规矩；v4.21/4.22 硬化写入器后细核读数仍走旧 Ledger.append、未过写时验键 ⇒ 入册后首次再犯（v4.30 之后第二次）", "readback_nonstr": 0, "readback_note": "读回变形行 four_readings 递归非字符串键路径=0 ⇒
+{"body": {"A_recheck": {"A": {"by_arena_agree": true, "by_arena_book": {"1": 96, "8": 96}, "by_arena_kernel": {"1": 96, "8": 96}, "by_lineage_agree": true, "by_lineage_book": {"10": 16, "17": 16, "24": 16, "3": 16, "31": 16, "38": 16, "45": 16, "52": 16, "59": 16, "66": 16, "73": 16, "80": 16}, "by_lineage_kernel": {"10": 16, "17": 16, "24": 16, "3": 16, "31": 16, "38": 16, "45": 16, "52": 16, "59
+{"body": {"by": "本机执行者(v4.43 终核精确化)", "case": "seedcut_v443_precision", "change": "行数组成、五问判词钉定、受损读数更正收口、壳疏漏收口、链错 9 处确认；只读复算，不重跑片段", "corrections": {"damaged": {"finding1": "三轨全绿=False（应为 True）", "finding3": "B 臂存活 arena_seed 集=[]、与 [1,3,4,8] 不一致（应为 [1,3,4,8] 完全一致）", "finding4": "arena∈[]、8g×0 arena×2 lineage 矩形（应为 8g×4 arena×2 lineage 满格矩形）", "finding7": "只列链既有 8 处错误（未及本行写入后新增的第 9 处）"}, "fail": "S
