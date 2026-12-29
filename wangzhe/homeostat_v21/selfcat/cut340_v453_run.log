@@ -1,0 +1,25 @@
+[接单] 主账本起始行数=40625 ; verify={"lines": 40625, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[判据归一] expect_err=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[纪律] R1 升级(写入器层强制 S) / R2 tee -a 留档 ; finding 禁预填；单 Ledger + 不并发读；定点重放探针不写主链、零竞技行；绝对路径
+[绑定] coords=14 ; noise_at 窗口 11 步 ; traj_at=14 条定点重放
+[340 坐标] arena_seed 分布={8: 14}
+
+[契约行] sha=7abb26e71b5f69a3ee567df537d29d3c759a44fe24b0933699a571b1332820e1
+[片段清点] cut340_v453 返回=True ; led.append 已还原=True
+[清点完成] 主账本 40626→40627 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+
+[三轨] census↔独立重算=True census↔第三路径=True ↔已入册=True 全绿=True
+  (a) seed 分布={'8': 14} g={'1.975': 11, '2.0': 3}
+  (b) 窗口极端=[[335, 0.048585], [337, 0.044676]] 全流极端=78/400 P340=-0.033026 簇331-337=[[331, 0.049908], [332, -0.04604], [335, 0.048585], [337, 0.044676]]
+  (c) 破阈=[337, 338, 339, 340] 阈={'0.6': 11, '0.8': 2, '1.0': 1} g_after=[0.7251] 死步噪声=[-0.015372]
+  (d) (b) 字面落空 ⇒ **越程假说落空**（第 ~340 步无罕见极端越程）；但『340 是噪声的性质』强成立（14/14 同 arena_seed=8、同破阈序列），改由『331~337 极端噪声簇启动 + 折回预算 3 步耗尽』给出精确机制
+
+[变形行/anatomy] sha=25d5620a087f76594ba8ef999735e7603356dd4f8f0927880632040efbde9ddb
+FINAL VERIFY: {"lines": 40628, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "严格递归字符串化所有入册 dict 键", "R1_upgrade": {"note": "v4.48 立的写入器层强制 S 条款继续生效", "restore": "片段返回后立即还原原 bound method", "solution": "led.append 临时包 lambda body: orig_append(S(body))，仅覆盖本次片段调用、之后还原；片段函数体一字未动"}, "R2_logkeep": "壳脚本重定向 tee -a 留档，禁止 > 覆盖日志", "author_debt": {"v425": "v4.25 k1.0@0.60 错记欠账照挂（v4.47 archived 对账抓出）", "v446": "符号取反欠账照挂（archived 对账抓出、不回改）"}, "binding_gap": {"coords": "片段 coords=None 默认；壳从主账本已入册 D_steps==340 的 14 条竞技行只读整理 (档位,k,E,g,s,实际 arena_seed)。**arena_seed 折算**：v4.30 的 s430p{p
+{"body": {"case": "cut_340", "coords": [{"E": 0.6, "arena_seed": 8, "case": "arena2_s425_k120_E60_g1975_s8", "g": 1.975, "k": 1.2, "kE": "k120_E600", "p": "", "s": 8, "ver": 425}, {"E": 0.61, "arena_seed": 8, "case": "arena2_s428_k120_E61_g1975_s8", "g": 1.975, "k": 1.2, "kE": "k120_E610", "p": "", "s": 8, "ver": 428}, {"E": 0.605, "arena_seed": 8, "case": "arena2_s429_k120_E605_g1975_s8", "g": 1.975, "k": 1.2, "kE": "k120_E605", "p": "", "s": 8, "ver": 429}, {"E": 0.61, "arena_seed": 8, "case": "arena2_s430_k120_E
+{"body": {"by": "本机执行者(v4.53 340 越程解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是定点重放读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 cut340_v453(函数体一字未动)；契约行(coords/noise_at/traj_at 绑定+arena_seed 折算+流错位口径+(a)(b)(c)(d) 探针/R1 升级/判据归一/三轨)先入册；写入器层强制 S 后调片段并还原；定点重放清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "7abb26e71b5f69a3ee567df537d29d3c759a44fe24b0933699a571b1332820e1", "finding": ["340 越程解剖件 cut340_v453 定点重放读数件(片段函数体一字未动)：契约行(coords/noise_at/traj_at 绑定+arena_seed 折算+流错位口径+R1 升级/判据归一/
+
+CUT340_V453_RUN PASS
