@@ -1,0 +1,13 @@
+[收口] 主账本=40635 ; 本轮新增=3 ; 变形 finding=12 条, 类型=['str']
+[三轨] census=True 轨3=True 已入册=True 全绿=True
+[壳疏漏] 1 笔（落盘后预演键路径）
+[诊断行] sha=c764a7c41779d18df04a98ae9f6811ae8abbef15dd1408fd86850289fcbf93d2
+[细核行] sha=b6d0ead9131bcf2f899763a0b4cd1c12ffbabdae01083d6e0a3a2ed4ee1033fb
+[终核精确化行] sha=f5c3c2aaa2cd24f82cbc9deddec6b6b918d431f1ee1402999531de28c72d2178
+VERIFY: {"lines": 40638, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[报告] rescuecut_v454_report.jsonl 写入 11 行
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.54 诊断)", "case": "rescuecut_v454_diagnosis", "change": "本轮壳键路径疏漏诊断 + 口径差钉明 + 正确三轨复算；不重跑片段、零重放、零竞技行、不回改旧行", "discipline": "只增不删；严格 R1；R2 tee -a 留档", "finding": ["本轮壳疏漏如实登记：read_archived_rpos 把 v4.39 的 rp_max/share_max 读成 E_margin 顶层键，实际在 E_margin.third_way 下 ⇒ KeyError: 'rp_max'（v4.40/4.41/4.51 键路径同族）。落盘后预演独立调用时失败，**发生在契约行 append 之前、未写主链、未新增链错**，改路径后复跑 PASS", "口径差三处钉明：① 竞技
+{"body": {"A_recheck": {"all_tracks": true, "census_vs_track2": true, "census_vs_track3": true, "gmin_n": 20, "nonstr_keys": [], "vs_archived": true, "zero_new_arena": true, "zero_replay": true}, "B_gmin": {"block_gap": 0.003209, "dead": ["k0.9_E0.475", "k0.9_E0.61", "k1.0_E0.525", "k1.0_E0.61", "k1.1_E0.575", "k1.1_E0.61", "k1.2_E0.61", "k1.3_E0.66", "k1.4_E0.7", "k1.4_E0.72", "k1.4_E0.74", "k1.6
+{"body": {"by": "本机执行者(v4.54 终核精确化)", "case": "rescuecut_v454_precision", "change": "行数组成、四问判词钉定、壳键路径疏漏与三处口径差收口、作者欠账收口、链错 9 处确认；只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填；严格 R1", "finding": ["行数组成：40632→40637（本行入册前），新增 5 = 契约 1 + census 1 + 竞技 0 + 变形 1 + 补充 2；自洽=True；零重放=True、零竞技行=True", "(a) 判词钉定：**闭形式设问全 20 档命中**。g_min=E/(0.5k−2σ) 自洽迭代、支撑 [0.4,0.9]；g_min<0.9 仅 ['k1.6_E0.
