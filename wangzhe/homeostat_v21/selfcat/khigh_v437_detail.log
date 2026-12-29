@@ -1,0 +1,13 @@
+[细核] 主账本=26019 ; 本轮新增=1769 ; finding=10 条 ; k_upper_cliff=3
+[A 三轨] True ; 1764 行/1764 唯一串
+[(b)(c)] alive_seq=[0, 0, 0, 0, 39, 42, 44, 49, 49, 49, 49] ; 单调不减=True 转降=False ; 平台=[1.6, 1.8, 2.0, 2.2]
+[(d)] {'thr_by_k': {'k1.8': 0.9, 'k2.0': 1.0, 'k2.2': 1.1}, 'dead_n': {'k1.8': 2, 'k2.0': 0, 'k2.2': 0}, 'r_dist': {'k1.8': {'3': 2}, 'k2.0': {}, 'k2.2': {}}, 'broke_dist': {'k1.8': {'4': 2}, 'k2.0': {}, 'k2.2': {}}, 'g_dist': {'k1.8': {'2.0': 2}, 'k2.0': {}, 'k2.2': {}}, 'nonempty_arms': [1.8], 'r_all3_on_nonempty': True, 'broke_all4_on_nonempty': True, 'low_g_dead': 0, 'probe_vs_book_dead': True}
+[不变性] dad=True cap=True 已清理
+[R1/R2] nonstr=[] 日志=30行 PASS=True 组成自洽=True
+[细核行] sha=63ac99666b4939166e5a7773be57f234289bc260de2e7a68ac0ea3e051492f08
+VERIFY: {"lines": 26020, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "alive_cells": 49, "case": "k_upper_cliff", "grid": "g 0.80~2.00 步 0.025", "grid_median": {"0.800": 400, "0.825": 400, "0.850": 400, "0.875": 400, "0.900": 400, "0.925": 400, "0.950": 400, "0.975": 400, "1.000": 400, "1.025": 400, "1.050": 400, "1.075": 400, "1.100": 400, "1.125": 400, "1.150": 400, "1.175": 400, "1.200": 400, "1.225": 400, "1.250": 400, "1.275": 400, "1.300
+{"body": {"E_D": 0.61, "arena_rows": 1764, "by": "本机执行者(v4.37 旋钮上悬崖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 khigh_v437(函数体一字未动)；契约行(逐臂重绑+单 Ledger+(d) 壳侧探针+R1R2)先入册；三臂各 588 竞技行真跑 + 三轨独立复算 + 跨轮历史序列 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "1725e9f1be8bf176f499c5f9b7eea01d3de50c200d34314126c8b516f1cd7314", "dad": {"arena_seed": 42, 
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 1764, "case_unique": 1764, "per_arm": {"k1.8": {"alive": 49, "alive_agree": true, "indiv": 586, "indiv_agree": true, "med_agree": true, "med_distinct": [400], "rows_vs_kernel": true, "window": [0.8, 2.0], "window_agree": true}, "k2.0": {"alive": 49, "alive_agree": true, "indiv": 588, "indiv_agree": true, "med_agree": true, "med_distinct": [
