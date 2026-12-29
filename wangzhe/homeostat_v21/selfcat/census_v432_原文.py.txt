@@ -1,0 +1,36 @@
+def census_v432(led, rows=None):
+    """v4.32 清点件：越境者普查——个体层面的世界比群体宽多少（只读、不新跑）。
+    v4.30：0.61 中位口径全闭（0/49 活格），但个体层面 167/588 活满 400 步；
+    v4.28/v4.29：0.61~0.64 中间态递减；v4.27：0.65 全 4 步——
+    「可居世界 [0.40,0.605)」是中位口径，个体的世界宽到哪未清点。
+    rows 由壳从入册竞技行整理传入（k1.2，E_D∈{0.61,0.62,0.63,0.64,0.65}）：
+    [{"E":…, "g":…, "seed":…, "d":…}, …]——
+    (a) 各 E_D 的 400 步幸存数（0.61 应复现 167，与 v4.30 对账）；
+    (b) 幸存者 g 分布——集中于两条吊命带 [0.8,1.1]+[1.925,2.0] 否；
+    (c) 幸存者 seed 分布——幸存 seed 集是否有结构（集中还是全 12）；
+    (d) 个体天花板：最后一个 400 步幸存者的 (E_D, g, seed)——
+        个体世界比群体世界的边界宽几档。
+    只读只入册（追加 1 条 census 行，不新跑竞技行）；finding 禁预填。"""
+    rows = rows or []
+    by_E = {}
+    for r in rows:
+        by_E.setdefault(r["E"], []).append(r)
+    census = {}
+    for E, rs in sorted(by_E.items()):
+        surv = [r for r in rs if r["d"] == 400]
+        census[f"E{E}"] = {
+            "n": len(rs), "survivors": len(surv),
+            "surv_g": sorted({round(r["g"], 3) for r in surv}),
+            "surv_seed": sorted({r["seed"] for r in surv}),
+            "surv_rate": round(len(surv) / len(rs), 3) if rs else 0.0,
+        }
+    last = None
+    for E, rs in sorted(by_E.items()):
+        surv = [r for r in rs if r["d"] == 400]
+        if surv:
+            last = (E, surv)
+    led.append({"task": 432, "case": "pioneer_census", "census": census,
+                "individual_ceiling": {"E": last[0], "n": len(last[1])}
+                                     if last else "无",
+                "rows_n": len(rows)})
+    return True
