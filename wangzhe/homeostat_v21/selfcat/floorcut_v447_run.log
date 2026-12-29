@@ -1,0 +1,23 @@
+[接单] 主账本起始行数=40585 ; verify={"lines": 40585, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[纪律] R1 严格字符串化键(v4.43 line40566 事故后) / R2 tee -a 留档 ; finding 禁预填
+[口径] 内核重放与 _arena_v38_trig.run 同式；g 网格 41 格(1.00~2.00 步 0.025, v4.25 竞技路径) × 12 seed；k=(0.9, 1.0, 1.1) × E=[0.45, 0.475, 0.5, 0.525, 0.55, 0.575, 0.6]；零竞技行
+[archived_r] v4.25 k1.0@0.60: 行=492 幸存=0 r分布={} D_steps=[4]
+
+[契约行] sha=3402b8bfc7b8c66e59a80e20d89386d5e8882402b9c69dbaa4e6f27319a2301d
+[片段清点] floorcut_v447 返回=True
+[清点完成] 主账本 40586→40587 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+
+[三轨] census↔独立重算=True census↔第三路径(med/tot)=True 门闭线之上无违例=True
+  (a) archived_r={'n_rows': 492, 'n_surv': 0, 'D_steps_distinct': [4], 'r_dist': {}, 'r0': 0, 'rpos': 0, 'source': 'v4.25 已入册行只读 + 壳侧内核重放 r（竞技行不存 r 字段）'}
+  (c) 三线={'0.9': {'last_r0_E': 0.475, 'last_tot_E': 0.475, 'last_med_E': 0.45, 'gate_line': 0.4866, 'med_extrap': 0.4381, 'gate_in_notch': True, 'rpos_all_zero': True, 'med_indiv_gap': 0.025}, '1.0': {'last_r0_E': 0.525, 'last_tot_E': 0.525, 'last_med_E': 0.5, 'gate_line': 0.5366, 'med_extrap': 0.4937, 'gate_in_notch': True, 'rpos_all_zero': True, 'med_indiv_gap': 0.025}, '1.1': {'last_r0_E': 0.575, 'last_tot_E': 0.575, 'last_med_E': 0.55, 'gate_line': 0.5866, 'med_extrap': 0.5494, 'gate_in_notch': True, 'rpos_all_zero': True, 'med_indiv_gap': 0.025}}
+  (d) 弯曲={'0.9': {'med_ceiling_interval': [0.45, 0.475], 'extrap': 0.4381, 'extrap_below_lower': 0.0119, 'within_grid_step': True}, '1.0': {'med_ceiling_interval': [0.5, 0.525], 'extrap': 0.4937, 'extrap_below_lower': 0.0063, 'within_grid_step': True}, '1.1': {'med_ceiling_interval': [0.55, 0.575], 'extrap': 0.5494, 'extrap_below_lower': 0.0006, 'within_grid_step': True}} ; v4.34 对账={'0.9': {'n': 588, 'n400': 0, 'distinct': [4]}, '1.0': {'n': 588, 'n400': 0, 'distinct': [4]}, '1.1': {'n': 588, 'n400': 0, 'distinct': [4]}}
+
+[变形行/anatomy] sha=593a9a1a9ebdb6829cf107ec81292c0263f33943123951289b7adfbdaa21f940
+FINAL VERIFY: {"lines": 40588, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "严格递归字符串化所有入册 dict 键（v4.43 line40566 后）", "R2_logkeep": "壳脚本重定向必须 append 或 tee 留档，禁止 > 覆盖日志", "binding_gap": {"archived_r": "从 v4.25 已入册 k100_E60 行读幸存行并重放 r 分布，全字符串键、值只用 list/dict/str/number（严格 R1）", "probe": "(b)(d) 壳侧探针走内核重放 / v4.34 已入册行对账，不写主链、不重跑竞技、零竞技行", "problem": "片段 replay=None 默认，函数体直接 replay(k,E) ⇒ 不绑定则 TypeError；docstring 明写『壳侧内核重放、与竞技路径逐字对齐、r 口径契约行钉判断前 r』", "r_gauge": "h.r 是 HomeostatTrig 的重选计数（step 内判断用 r<3、重选后 r+=1），与 v4.45 逐步 r_t『判断前 r』同源；对活满 400 的个体取终态 h.r 无歧义（末步未重选）。竞技行不存 r 字
+{"body": {"archived_k10_E060_r": {"D_steps_distinct": [4], "n_rows": 492, "n_surv": 0, "r0": 0, "r_dist": {}, "rpos": 0, "source": "v4.25 已入册行只读 + 壳侧内核重放 r（竞技行不存 r 字段）"}, "case": "floor_map", "gate_close_line": {"0.9": 0.4866, "1.0": 0.5366, "1.1": 0.5866}, "grid": {"k0.9_E0.45": {"r0": 220, "rpos": 0}, "k0.9_E0.475": {"r0": 111, "rpos": 0}, "k0.9_E0.5": {"r0": 0, "rpos": 0}, "k0.9_E0.525": {"r0": 0, "rpos": 0}, "k0.9_E0.55": {"r0": 0, "rpos": 0}, "k0.9_E0.575": {"r0": 0, "rpos": 0}, "k0.9_E0.6": {"r0": 0, "rpos": 
+{"body": {"by": "本机执行者(v4.47 地板件接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 floorcut_v447(函数体一字未动)；契约行(replay 内核重放绑定+archived_r 只读+(b)(d) 壳侧探针+三轨+严格 R1/R2)先入册；地板探针清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "3402b8bfc7b8c66e59a80e20d89386d5e8882402b9c69dbaa4e6f27319a2301d", "finding": ["地板件 floorcut_v447 探针读数件(片段函数体一字未动)：契约行(replay 绑定/archived_r 只读/(b)(d) 壳侧探针/三轨/严格 R1/R2)先入册 sha=3402b8bfc7b8c66e…；主账本 40586→40587 行；replay 与 _arena_v38_
+
+FLOORCUT_V447_RUN PASS
