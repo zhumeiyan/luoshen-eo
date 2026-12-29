@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/data/workspace/homeostat_v21/selfcat/knob_v434_precision.py", line 83, in <module>
+    f"两开窗臂均为单一连续 g 带={REC['continuous_exact']['both_single_band']}",
+                                 ^^^
+NameError: name 'REC' is not defined
+[终核精确化行] sha=2cea82188ebd4f51f4d7358a586fe8503faab0af04181f4ecf9e41b6f34bcbb2
+VERIFY: {"lines": 20674, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "arena_rows": 3528, "by": "本机执行者(v4.34 旋钮全扫描接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是地图件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 knob_v434(函数体一字未动)；契约行(逐臂重绑+单 Ledger+六臂合读+R1R2)先入册；六臂各 588 竞技行真跑 + 三轨独立复算 + 跨轮对账 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "5e5bf34ef0c53e0091515ce5e038797127e1dca94834f274ffcef02e41d95040", "dad": {"arena_seed": 42, "cap": 
+{"body": {"A_recheck": {"all_tracks": true, "arena_rows": 3528, "case_unique": 3528, "per_arm": {"k0.9": {"alive_agree": true, "indiv_agree": true, "med_agree": true, "rows_vs_kernel": true}, "k1.0": {"alive_agree": true, "indiv_agree": true, "med_agree": true, "rows_vs_kernel": true}, "k1.1": {"alive_agree": true, "indiv_agree": true, "med_agree": true, "rows_vs_kernel": true}, "k1.2": {"alive_ag
+{"body": {"by": "本机执行者(v4.34 终核精确化)", "case": "knob_v434_precision", "change": "空带 continuous 口径、seed 覆盖、(d) 机制措辞、行数组成钉准；只据已入册行只读复算，不重跑片段", "continuous_exact": {"both_single_band": true, "k13": [[1.025, 1.975, 39]], "k14": [[0.95, 1.975, 42]], "note": "细核 C_bands 中 k0.9~k1.2 的 continuous=False 是空带平凡结论，不是『窗不连续』；只有 k1.3/k1.4 的非空带 continuous=True 才含地形信息"}, "d_exact": {"indiv_surv": {"k0.9": 0, "k1.0"
