@@ -1,0 +1,15 @@
+[细核] 主账本=24248 ; 本轮新增=36 ; finding=10 条
+[A 三轨+自纠] 全绿=True ; {'arena_rows': 33, 'case_unique': 33, 'pa_n': 24, 'pb_n': 9, 'dead_book_vs_rows_normalized': True, 'surv_book_vs_rows': True, 'rows_vs_kernel': True, 'counts_ok': True, 'self_correction': {'issue': '接单件 independent_readings 的 book_vs_rows=False 是壳比较口径错：dead_book 做了 list() 归一，dead_from_rows 仍是 list-of-tuple；两侧结构不对称，不是数据不符', 'handling': '两侧统一 list-of-list 后 True；片段主跑/入册行/内核重放均无误，不重跑片段、不回改旧行', 'run_fail_attribution': 'TOLERANT_V436_RUN FAIL 由该 False 触发，是壳判据误报，不是地图/机制数据失败；由本行与精确化行钉准'}, 'all_tracks': True}
+[B 跨轮] {'v435_k16_061_rows': 588, 'all_equal': True, 'dead_steps': [10, 14, 22, 24, 26, 74, 165, 340]}
+[(a)(b)] s8 中间全活=True 两端仍死=[0.8, 2.0]
+[(c)] base={'232': 1, '240': 1, '238': 1, '0': 6} thr={'0': 9} r={'0': 9} max_absS=[0.5734, 0.6599] 余量=0.1401
+[(d)] r={'g0.8': {'3': 6}, 'g2.0': {'3': 4}} broke_thr={'g0.8': {'4': 6}, 'g2.0': {'4': 4}} std={'g0.8': [0.0498, 0.1305], 'g2.0': [0.2013, 0.4213]} d={'g0.8': [10, 10, 14, 14, 24, 26], 'g2.0': [22, 74, 165, 340]}
+[不变性] dad=True cap=True 已清理
+[R1/R2] nonstr=[] 日志=47行 FAIL留档=True
+[细核行] sha=be54cd2eb2132bd6b22bd2ccc966188f8f53fc90c1aa28c53a951f966fe4d5e4
+VERIFY: {"lines": 24249, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "case": "tolerant_anatomy", "dead_n": {"g0.8": 6, "g2.0": 4}, "dead_seed_positions": {"g0.8": [[0, 14], [3, 14], [4, 24], [6, 26], [8, 10], [9, 10]], "g2.0": [[2, 74], [5, 165], [8, 340], [10, 22]]}, "k_trig": 1.6, "prev_sha": "ce2ef7f6c9e8120c35a71201a753f2af4dc179de301749c3b69fe686ae26772a", "survivor_all400": true, "survivor_repro": {"g1.0_s1": 400, "g1.0_s4": 400, "g1.0_
+{"body": {"E_D": 0.61, "arena_rows": 33, "baseline_cross_round": 0.6, "by": "本机执行者(v4.36 宽容型活法解剖接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 tolerant_v436(函数体一字未动)；契约行(壳绑定+阈值口径+壳侧轨迹探针+单 Ledger+R1R2)先入册；33 竞技行真跑 + 三轨独立复算 + 跨轮 v4.35 对账 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "dcb2d33eddcfef8b693f9ef15811c60ffc9113d5e2949904f5b8d1fef25
+{"body": {"A_recheck_and_self_correction": {"all_tracks": true, "arena_rows": 33, "case_unique": 33, "counts_ok": true, "dead_book_vs_rows_normalized": true, "pa_n": 24, "pb_n": 9, "rows_vs_kernel": true, "self_correction": {"handling": "两侧统一 list-of-list 后 True；片段主跑/入册行/内核重放均无误，不重跑片段、不回改旧行", "issue": "接单件 independent_readings 的 book_vs_rows=False 是壳比较口径错：dead_book 做了 list() 归一，dead_from_rows 仍是 l
