@@ -1,0 +1,7 @@
+[终核精确化行] sha=319ba403e327970ba7f59c2883f81121d82681c31ee52db89cb1bcc1bdc538d6
+VERIFY: {"lines": 40590, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.47 地板件接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是纯读数件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 floorcut_v447(函数体一字未动)；契约行(replay 内核重放绑定+archived_r 只读+(b)(d) 壳侧探针+三轨+严格 R1/R2)先入册；地板探针清点 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；零竞技行、不扩代", "contract_sha": "3402b8bfc7b8c66e59a80e20d89386d5e8882402b9c69dbaa4e6f27319a2301d", "finding": ["地板件 floorcut_v447 探针读数件(片段函数体一字
+{"body": {"A_recheck": {"above_line_ok": true, "all_tracks": true, "census_vs_track2": true, "census_vs_track3_tot": true, "grid_cells": 21, "replay_instances": 10332, "zero_new_arena": true}, "B_archived": {"archived_r": {"D_steps_distinct": [4], "n_rows": 492, "n_surv": 0, "r0": 0, "r_dist": {}, "rpos": 0, "source": "v4.25 已入册行只读 + 壳侧内核重放 r（竞技行不存 r 字段）"}, "claim_false": true, "docstring_claim": 
+{"body": {"by": "本机执行者(v4.47 终核精确化)", "case": "floorcut_v447_precision", "change": "行数组成、四问判词钉定、docstring 冲突收口、壳疏漏收口、链错 9 处确认；只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填；严格 R1", "finding": ["行数组成：40585→40589（本行入册前），新增 4 = 契约 1 + census 1 + 竞技 0 + 变形 1 + 补充 1；加和自洽=True；零竞技行=True", "(a) 判词钉定：**两支预判落空、docstring 记忆与已入册事实冲突**。v4.25 k1.0@0.60 已入册 492 行全 D_steps=4、0 幸存、重放 r 分布空集；l
