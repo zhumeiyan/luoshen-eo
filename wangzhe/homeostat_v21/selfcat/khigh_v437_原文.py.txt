@@ -1,0 +1,37 @@
+def khigh_v437(led, dad, k_trig, E_D=0.61, gs=None, seeds=12):
+    """v4.37 地图件：旋钮的上悬崖——k 响应是带不是单调（本臂 k_trig 由壳逐臂重绑三次）。
+    v4.34/35：0.61 上 k1.3→1.6 活格 39→42→44→49 单调升、全谱开窗；
+    v4.36：k1.6 的活法是余量（margin 0.1401）不是震荡；死亡形状统一：
+    两端 r 全 3、破阈 4 次后离决——折回预算 3。
+    但 k↑ 未测到头：低 k 有下悬崖（k≤1.1 在 0.61 连个体都活不了），
+    高 k 有没有上悬崖？——高 k = 阈值高 = 折回晚——低 g 端欠修正漂死会扩散吗？
+    本轮：E_D=0.61 × k_trig ∈ {1.8, 2.0, 2.2}（壳逐臂跑本片段三次）× 49 格 × 12 seed——
+    (a) 各臂窗：活格数、窗区间——窗从哪端开始收？
+    (b) 上悬崖存在否：k↑ 活格转降即「k 响应是带」入册，
+        窗带 [k_lo, k_hi] 在 0.61 开始成形；
+    (c) 个体 400 幸存数——接续 v4.34/35 的 0→167→425→503→536→578；
+    (d) 死亡形状抽检（壳侧探针）：新臂死者的 r 与破阈次数——
+        折回预算 3 是旋钮不变量吗。
+    只测只入册；读数进变形行；finding 禁预填。"""
+    gs = gs or [round(0.80 + 0.025 * i, 3) for i in range(49)]
+    cap = 2.296
+    med, all_ds = {}, []
+    for g in gs:
+        ds = []
+        for s in range(seeds):
+            kid = {"g": g, "cap": cap, "arena_seed": s, "lineage_seed": s * 7 + 3}
+            r = arena_v38(led, kid, dad,
+                          f"s437_k{int(k_trig*100)}_E{int(E_D*1000)}_g{int(g*1000)}_s{s}",
+                          E_D=E_D)
+            ds.append(r[1][1])
+        all_ds.extend(ds)
+        ds.sort()
+        med[g] = ds[len(ds) // 2]
+    alive = [g for g in gs if med[g] == 400]
+    led.append({"task": 437, "case": "k_upper_cliff", "k_trig": k_trig, "E_D": E_D,
+                "alive_cells": len(alive),
+                "window": [min(alive), max(alive)] if alive else "空（全离决）",
+                "indiv_survivors": sum(1 for d in all_ds if d == 400),
+                "grid_median": {f"{g:.3f}": med[g] for g in gs},
+                "grid": "g 0.80~2.00 步 0.025", "seeds": seeds})
+    return True
