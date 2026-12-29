@@ -1,0 +1,6 @@
+[判别探针] 主账本(探针前): 40594 链错: ['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
+[判别] 好行写入=1 坏行拒写=True msg=R1 拒写：非字符串键 ['.7']
+[不变性探针] {'note': '纯读数件：中位天花板表来自已入册行，不经 dad/cap 重跑', 'cap_dead_dim': 'v4.14 已证 cap 死维；各轮不变性探针换 dad、cap 2.296→2.0 的 kid.D_steps 全等', 'lineage_noop': 'v4.43 已证内核 rng 只消费 arena_seed、lineage_seed 不被消费', 'table_immutable': True}
+DISCRIMINATOR PASS
+[判别探针] Ledger.append 类属性已还原= True
+[判别探针] 主账本(探针后): 40594 链错: ['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch', 'line40566: sha mismatch']
