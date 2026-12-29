@@ -1,0 +1,24 @@
+[接单] 主账本起始行数=16870 ; verify={"lines": 16870, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+[纪律] R1 入册键字符串化 / R2 tee -a 留档(禁止 > 覆盖) ; finding 禁预填
+[壳职责] 从已入册竞技行整理 rows=2940
+
+[契约行] sha=cb18bb0a6fb5c623b34d92f8a24221b2fd9504446065d321ffbc5dc15d811af7
+[清点件] census_v432 返回=True
+[主跑完成] 主账本 16871→16872 行 ; 链错=['line2200: sha mismatch', 'line7194: prev_sha断', 'line7207: prev_sha断', 'line9733: prev_sha断', 'line10016: prev_sha断', 'line15271: prev_sha断', 'line16469: sha mismatch', 'line16470: sha mismatch']
+
+[独立复算] 新增 2 行 ; rows 注入逐条核=False ; 零新竞技行=True ; census keys=['E0.61', 'E0.62', 'E0.63', 'E0.64', 'E0.65']
+(a) 各档 census 独立复算一致=True ; 幸存数={'E0.61': 167, 'E0.62': 131, 'E0.63': 32, 'E0.64': 0, 'E0.65': 0}
+(b) 吊命带判定={'E0.61': {'surv_g_n': 34, 'in_low': 0, 'in_high': 2, 'outside': 32, 'outside_range': [1.125, 1.9], 'predominantly_hang_bands': False}, 'E0.62': {'surv_g_n': 33, 'in_low': 0, 'in_high': 2, 'outside': 31, 'outside_range': [1.15, 1.9], 'predominantly_hang_bands': False}, 'E0.63': {'surv_g_n': 32, 'in_low': 0, 'in_high': 2, 'outside': 30, 'outside_range': [1.175, 1.9], 'predominantly_hang_bands': False}, 'E0.64': {'surv_g_n': 0, 'in_low': 0, 'in_high': 0, 'outside': 0, 'outside_range': None, 'predominantly_hang_bands': False}, 'E0.65': {'surv_g_n': 0, 'in_low': 0, 'in_high': 0, 'outside': 0, 'outside_range': None, 'predominantly_hang_bands': False}}
+(c) seed 结构={'E0.61': {'seed_set': [1, 3, 4, 7, 8], 'n_seed': 5, 'seed_hist': {'1': 34, '3': 34, '4': 33, '7': 32, '8': 34}, 'n_surv_g': 34, 'all_12': False}, 'E0.62': {'seed_set': [1, 3, 4, 8], 'n_seed': 4, 'seed_hist': {'1': 33, '3': 33, '4': 32, '8': 33}, 'n_surv_g': 33, 'all_12': False}, 'E0.63': {'seed_set': [1], 'n_seed': 1, 'seed_hist': {'1': 32}, 'n_surv_g': 32, 'all_12': False}, 'E0.64': {'seed_set': [], 'n_seed': 0, 'seed_hist': {}, 'n_surv_g': 0, 'all_12': False}, 'E0.65': {'seed_set': [], 'n_seed': 0, 'seed_hist': {}, 'n_surv_g': 0, 'all_12': False}}
+(d) 个体天花板={'E': 0.63, 'n': 32, 'seed': [1]} ; 越境档=[0.61, 0.62, 0.63]
+v4.30 长尾 g 带(互补对照)=[0.8, 0.825, 0.85, 0.875, 0.9, 0.925, 0.95, 0.975, 1.0, 1.025, 1.05, 1.075, 1.1, 1.925, 1.95, 1.975, 2.0]
+
+[变形行] sha=1d81d04edb22f5c781474b15780446e8c8366b2e12c7f32d6d4ac032586a65c5
+FINAL VERIFY: {"lines": 16873, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"R1_serial": "入册 dict 键一律字符串化；Counter 先转 sorted items 再入册", "R2_logkeep": "壳脚本重定向必须 append 或 tee 留档，禁止 > 覆盖日志", "by": "本机执行者(v4.32 越境者普查契约行)", "case": "pioneer_census_binding", "change": "按片段要求只读清点 k1.2、E_D∈{0.61..0.65} 已入册竞技行；片段 census_v432 函数体一字未动；壳补 rows 注入 / 单 Ledger / 只读独立复算", "discipline": "契约行先于片段主跑入册；只增不删、不改链上旧行；链上 8 处既有错误永久保留", "prev_sha": "d6ecd90294177ba76cc088ae690bf6ed51bd5a148acf34198e05d48773bd34f7", "readonly": {"delta": "契约 1 + census 1 + 变形 1（本行之外的补充行另计）", "note": "不实例化内核、不调 arena_v38、不新
+{"body": {"case": "pioneer_census", "census": {"E0.61": {"n": 588, "surv_g": [1.125, 1.15, 1.175, 1.2, 1.225, 1.25, 1.275, 1.3, 1.325, 1.35, 1.375, 1.4, 1.425, 1.45, 1.475, 1.5, 1.525, 1.55, 1.575, 1.6, 1.625, 1.65, 1.675, 1.7, 1.725, 1.75, 1.775, 1.8, 1.825, 1.85, 1.875, 1.9, 1.925, 1.95], "surv_rate": 0.284, "surv_seed": [1, 3, 4, 7, 8], "survivors": 167}, "E0.62": {"n": 588, "surv_g": [1.15, 1.175, 1.2, 1.225, 1.25, 1.275, 1.3, 1.325, 1.35, 1.375, 1.4, 1.425, 1.45, 1.475, 1.5, 1.525, 1.55, 1.575, 1.6, 1.625, 1.6
+{"body": {"E_set": [0.61, 0.62, 0.63, 0.64, 0.65], "by": "本机执行者(v4.32 越境者普查接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是清点件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 census_v432(函数体一字未动)；契约行(rows 注入+只读纪律+单 Ledger+R1R2)先入册；只读清点 + 独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "cb18bb0a6fb5c623b34d92f8a24221b2fd9504446065d321ffbc5dc15d811af7", "finding": ["清点件 census_v432 真跑(片段函数体一字未动)：契约行(rows 注入/只读纪律/单 Ledger/R1R2)先入册 sha=cb18bb0a6fb5c623…；主账本 16871→16872 行，独立复算时点新增 2 行；壳从已入册竞技行整理 rows=2940、逐条核=Fa
+
+CENSUS_V432_RUN FAIL
