@@ -1,0 +1,14 @@
+[细核] 主账本=16868 ; 本轮新增=393 ; finding=10 条
+[三轨] {'arena_rows': 390, 'case_unique': 390, 'pert_groups': 390, 'book_vs_rows': True, 'rows_vs_kernel': True, 'strat_recheck': {'5-10': -0.556, '11-36': 0.251, '69+': 0.805}, 'strat_ok': True}
+[(a)(b)] seq=[-0.556, 0.251, 0.805] 严格梯度=True 短层负降幅=True 个体级单调=False
+[(c)] 注定者=17/17格 最长者=9 seed_hist={'8': 15, '7': 2} 每格恰一=True
+[(d)] 王者=[340] drop=0.932 扰动谱=[4, 4, 4, 4, 99] 400=3 4=251 frag={'n_any_still': 76, 'n_all_still': 0, 'n_all_vanish': 2}
+[不变性探针] dad=True cap(2.296→2.0)=True 已清理
+[R1/R2] nonstr=[] 日志行=31 首跑SyntaxError留档=True 原文保留=True/True
+[细核行] sha=751a6c6871d7b3920ef15429fde5f2bf82e3a9a09caec15bbda5db223a3a3172
+VERIFY: {"lines": 16869, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch"], "chain_ok": false}
+
+=== 主账本末三行 ===
+{"body": {"E_D": 0.61, "case": "frag_strat", "k_trig": 1.2, "per_indiv": {"g0.800_s1": {"base": 5, "mean": 4.4, "perturbed": [4, 5, 5, 4, 4]}, "g0.800_s3": {"base": 5, "mean": 4.6, "perturbed": [5, 4, 4, 5, 5]}, "g0.800_s4": {"base": 5, "mean": 4.4, "perturbed": [4, 4, 5, 5, 4]}, "g0.800_s7": {"base": 5, "mean": 4.2, "perturbed": [5, 4, 4, 4, 4]}, "g0.800_s8": {"base": 5, "mean": 4.2, "perturbed":
+{"body": {"E_D": 0.61, "arena_rows": 390, "by": "本机执行者(v4.31 脆性分层接单)", "cap_note": "门封顶 gen>=5 指生产者代次；本件是机制件，不调用 self_catalyze、gen4 不生成、不写流代血统", "change": "接入 frag_v431(函数体一字未动)；契约行(tails 注入+壳绑定+v4.30 补丁被吸收+单 Ledger+R1R2)先入册；78 长尾 ×5 扰动 真跑 + 三轨独立复算 + 四组读数进本变形行；finding 在读数后由实测生成(禁预填)；不扩代", "contract_sha": "50e2588fc1f7894cc59e1ad8393001827bed6f373ac224ae20653f6f2862b5aa", "dad": {"arena_seed": 42, 
+{"body": {"A_recheck": {"arena_rows": 390, "book_vs_rows": true, "case_unique": 390, "pert_groups": 390, "rows_vs_kernel": true, "strat_ok": true, "strat_recheck": {"11-36": 0.251, "5-10": -0.556, "69+": 0.805}}, "B_strat": {"base_distinct": [5, 6, 7, 8, 9, 10, 11, 14, 16, 17, 18, 21, 24, 30, 36, 69, 194, 340], "gradient_nondec": true, "gradient_strict": true, "individual_monotone": false, "order"
