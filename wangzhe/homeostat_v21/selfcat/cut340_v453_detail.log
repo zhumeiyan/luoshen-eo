@@ -1,0 +1,13 @@
+[收口] 主账本=40628 ; 本轮新增=3 ; 变形 finding=13 条, 类型=['str']
+[三轨] census=True 轨3=True 已入册=True 全绿=True
+[壳疏漏] 1 笔（落盘前新族）
+[诊断行] sha=c054037cfb1e4342b9a8897d6b4587ce469af86e3bfdd8779393d4906223f3c5
+[细核行] sha=49d67456761eb32829f6c3b6392e0b69f62715ba97b97dd44d01fac245819c7c
+[终核精确化行] sha=4d0adafb007aa4dea489772b9dadac1c45d70fa3c9f8ef02bc0234c62ce44bfe
+VERIFY: {"lines": 40631, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[报告] cut340_v453_report.jsonl 写入 11 行
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.53 诊断)", "case": "cut340_v453_diagnosis", "change": "本轮落盘前壳疏漏诊断 + 口径差钉明 + 正确三轨复算；不重跑片段、零竞技行、不回改旧行", "discipline": "只增不删；严格 R1；R2 tee -a 留档", "finding": ["本轮落盘前壳疏漏如实登记：finding 列表末行带尾逗号 ⇒ 赋值成单元素 Tuple(List,)，经 S() 会多嵌一层 list（v4.48 finding 嵌套同款后果）。**但根因是新族（尾逗号）**，不是 v4.48/v4.51/v4.52 连三次的『多余右方括号』同族；ast 预演发现、去尾逗号后 List(13) 复跑，未写主链、未新增链错", "口径差三处钉明：① docstring (c) 的 0.7 是 k1.4
+{"body": {"A_recheck": {"all_tracks": true, "census_vs_track2": true, "census_vs_track3": true, "coords_n": 14, "nonstr_keys": [], "traj_n": 14, "vs_archived": true, "zero_new_arena": true}, "B_coords": {"arena_seed_dist": {"8": 14}, "g_dist": {"1.975": 11, "2.0": 3}, "kE_dist": {"k120_E600": 1, "k120_E605": 1, "k120_E610": 9, "k160_E610": 2, "k200_E800": 1}, "n": 14, "single_seed": true, "triples
+{"body": {"by": "本机执行者(v4.53 终核精确化)", "case": "cut340_v453_precision", "change": "行数组成、四问判词钉定、落盘前壳疏漏与三处口径差收口、作者欠账收口、链错 9 处确认；只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填；严格 R1", "finding": ["行数组成：40625→40630（本行入册前），新增 5 = 契约 1 + census 1 + 竞技 0 + 变形 1 + 补充 2；自洽=True；零竞技行=True", "(a) 判词钉定：**14/14 实际 arena_seed=8**（g={'1.975': 11, '2.0': 3}，(k,E)={'k120_E600': 1, 'k120_E610': 
