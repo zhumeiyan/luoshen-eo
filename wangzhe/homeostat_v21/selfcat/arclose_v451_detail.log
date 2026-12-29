@@ -1,0 +1,13 @@
+[收口] 主账本=40614 ; 本轮新增=4 ; 契约行=2 ; 变形 finding=13 条, 类型=['str']
+[三轨] census=True 轨3=True 已入册=True 全绿=True
+[壳疏漏] 3 笔（含 1 次 v4.48 同族重演）; FAIL 留档=True
+[诊断行] sha=501444bc237cb41037a746235b0388748502ffd814209a89677d55e527af85a9
+[细核行] sha=445f220308738c7db1ece2deb9ea0f69a33398015a1715e078581bd3f680378f
+[终核精确化行] sha=d82cee127858b365413dcfd25778286aff5c249bcf777e9f66ea9a392d1f0fa6
+VERIFY: {"lines": 40617, "errors": ["line2200: sha mismatch", "line7194: prev_sha断", "line7207: prev_sha断", "line9733: prev_sha断", "line10016: prev_sha断", "line15271: prev_sha断", "line16469: sha mismatch", "line16470: sha mismatch", "line40566: sha mismatch"], "chain_ok": false}
+[报告] arclose_v451_report.jsonl 写入 11 行
+
+=== 主账本末三行 ===
+{"body": {"by": "本机执行者(v4.51 诊断)", "case": "arclose_v451_diagnosis", "change": "本轮三笔壳疏漏根因诊断 + 2 条契约行口径登记 + 正确三轨复算；不重跑片段、零重放、不回改旧行", "contract_rows": {"n": 2, "note": "第二跑(RecursionError)先写的契约行按 append-only 保留，第三跑 PASS 再写一条 ⇒ 2 条只读契约行、内容一致、不回改"}, "discipline": "只增不删；严格 R1；R2 tee -a 留档", "finding": ["本轮三笔壳疏漏如实登记：① finding 定义多余右方括号致 SyntaxError（v4.48 同族重演、编译期修、未写主链）；② read_archived 内层 \"g{g}\" 非 f-st
+{"body": {"A_recheck": {"all_tracks": true, "census_vs_track2": true, "census_vs_track3": true, "nonstr_keys": [], "vs_archived": true, "zero_new_arena": true, "zero_replay": true}, "B_left_edge": {"archived_band_lo": 1.125, "archived_edge_1.1": {"s1": 21, "s3": 14, "s4": 36, "s8": 10}, "cross_by_z": {"z2": {"at_1.1": 0.712572, "at_1.125": 0.698192, "first_g_below_thr": 1.125}, "z2.5": {"at_1.1": 
+{"body": {"by": "本机执行者(v4.51 终核精确化)", "case": "arclose_v451_precision", "change": "行数组成、四问判词钉定、三笔壳疏漏收口、作者欠账收口、链错 9 处确认；只读复算，不重跑片段", "discipline": "只增不删；本行由同一 Ledger 实例 append；finding 禁预填；严格 R1", "finding": ["行数组成：40610→40616（本行入册前），新增 6 = 契约 2（含 1 次失败跑留档）+ census 1 + 竞技 0 + 变形 1 + 补充 2；自洽=True；零重放=True、零竞技行=True", "(a) 判词钉定：**左缘解析式成立**。E/g+zσ≈0.7，z=2 首满足 g=1.125（1.1→0.712572、1.125→0.698192）⇒ 预测 g_
