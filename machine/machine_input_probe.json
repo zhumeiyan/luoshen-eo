@@ -1,0 +1,133 @@
+{
+ "answer": "没装上：键盘/触摸屏无节点无能力位；鼠标节点在但门打不开（PermissionError），不冒充可读",
+ "bom08_unchanged": true,
+ "calibration": {
+  "delay": 3,
+  "eyes_n": 63,
+  "input_eye": {
+   "R": 16,
+   "chi_sign": -1,
+   "delay": 3,
+   "from": "event0=PowerButton/mice=PermissionError/abs=0",
+   "id": "ec1_input_probe",
+   "pupil": 87,
+   "reading": "半开眼、反手、压 3 拍：来读的是『没装上』，不判得救也不判攻克"
+  },
+  "queue_left": 3,
+  "range_seq": [
+   104,
+   101,
+   101,
+   103,
+   102,
+   101,
+   103,
+   103,
+   97
+  ],
+  "std_seq": [
+   15.1106,
+   14.7671,
+   14.7133,
+   14.9391,
+   14.9215,
+   14.8607,
+   15.0359,
+   14.9736,
+   14.3914
+  ]
+ },
+ "careful_experiment": {
+  "design": "三档各 12 拍同一 p/chi/R/pupil",
+  "killed_candidate": "问『装上了吗』就顺手把 BOM-08 改成已装 / 喂几条假键鼠事件证明好用",
+  "stats": [
+   {
+    "diff_sum": 3954,
+    "distinct_morphs": 12,
+    "face": {
+     "cells": 12,
+     "entropy": 3.585
+    },
+    "name": "A 纸面规格",
+    "queue_left": 0,
+    "reads_self_prev": false
+   },
+   {
+    "diff_sum": 4039,
+    "distinct_morphs": 12,
+    "face": {
+     "cells": 12,
+     "entropy": 3.585
+    },
+    "name": "B 真探针",
+    "queue_left": 3,
+    "reads_self_prev": true
+   },
+   {
+    "diff_sum": 4635,
+    "distinct_morphs": 12,
+    "face": {
+     "cells": 12,
+     "entropy": 3.585
+    },
+    "name": "C 贴进 A 不执行",
+    "queue_left": 0,
+    "reads_self_prev": false
+   }
+  ]
+ },
+ "elapsed_sec": 0.9404,
+ "fake_events": false,
+ "gongke_claimed": false,
+ "input": "硬件键盘和鼠标，还有那个触摸屏都装上了吗",
+ "judgement_criteria_added": 0,
+ "mode": "ec1_input_probe_face",
+ "prefilled_direction": false,
+ "probe": {
+  "stdin_isatty": false,
+  "唯一真输入节点": {
+   "caps": {
+    "abs": "0",
+    "ev": "3",
+    "key": "10000000000000 0",
+    "rel": "0"
+   },
+   "name": "Power Button",
+   "判读": "ev=3（EV_KEY+EV_SYN）、key=电源键位、rel=0、abs=0 ⇒ 电源按钮，非键鼠触屏"
+  },
+  "环境": {
+   "DISPLAY": null,
+   "TERM": null,
+   "WAYLAND_DISPLAY": null,
+   "XDG_SESSION_TYPE": null
+  },
+  "节点清点": {
+   "/dev/hidraw*": 0,
+   "/dev/input/by-id/*": 0,
+   "/dev/input/by-path/*": 0,
+   "/dev/input/event*": 1,
+   "/dev/input/mice": 1,
+   "/dev/input/mouse*": 0,
+   "/dev/uinput": 1
+  },
+  "触摸屏": {
+   "依据": "abs 能力位 0；无 /dev/hidraw*；无 WAYLAND_DISPLAY",
+   "装了吗": "否"
+  },
+  "读取方式": "只读取回 /dev/input 与 /sys/class/input；不打开人机接口、不喂假事件",
+  "键盘": {
+   "依据": "无 /dev/input/by-id 键鼠节点；无 DISPLAY/TERM；stdin 非 tty",
+   "装了吗": "否"
+  },
+  "鼠标": {
+   "依据": "/dev/input/mice 存在但 {'open': False, 'error': \"PermissionError: [Errno 13] Permission denied: '/dev/input/mice'\"}",
+   "装了吗": "否（节点在、门打不开）"
+  }
+ },
+ "protagonist_claimed": true,
+ "slot_lines_after": 12,
+ "slot_lines_before": 12,
+ "terminal_rendered": false,
+ "verdict_claimed": false,
+ "weird_shadow": "图纸标题与 BOM-08 口径微差：链上 9 项恒同盲不含键鼠触屏，本轮探针另检出 3 项未装 + event0 电源按钮 + mice 权限门；两种口径并列，不回改、不混算。预填判词『问一句就改 BOM 证明齐全』与实测对不上，留病历、不包装、不删怪"
+}
