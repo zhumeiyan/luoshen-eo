@@ -1,0 +1,28 @@
+{
+ "/dev/dri/card0": "OPEN_OK",
+ "/dev/fb0": "OPEN_OK",
+ "headless_403.png": {
+  "bytes": 20495,
+  "exists": true,
+  "sha256": "0fcb499f298cda87"
+ },
+ "headless_file.png": {
+  "bytes": 30299,
+  "exists": true,
+  "sha256": "849b9e291754c44d"
+ },
+ "playwright": {
+  "error": "Error: BrowserType.launch: Executable doesn't exist at /var/lib/yb-home/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-lin"
+ },
+ "shot_403": {
+  "ms": 1725.0,
+  "rc": 0,
+  "stderr_tail": "and update of the SODA language component failed with error: 5\n20495 bytes written to file /data/workspace/googol/symbol_flood/machine/browser/headless_403.png\n"
+ },
+ "shot_file": {
+  "ms": 1778.4,
+  "rc": 0,
+  "stderr_tail": "nd update of the SODA language component failed with error: 5\n30299 bytes written to file /data/workspace/googol/symbol_flood/machine/browser/headless_file.png\n"
+ },
+ "t": "2027-01-02T03:22:35+0800"
+}
