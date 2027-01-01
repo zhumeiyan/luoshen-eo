@@ -1,0 +1,31 @@
+{
+ "check_command": "python3 tech/selfcat_kernel.py --verify",
+ "checkable_artifact": "tech/selfcat_kernel.py --verify 输出的 fingerprint 与 reading",
+ "contract_5_fields": [
+  "host_class",
+  "consumed_n",
+  "morph",
+  "parsed_items",
+  "writeback_to"
+ ],
+ "delivered": false,
+ "dream": "别侧柜面独立复算同一指纹，并把复算回执写回公开面；不是宣布攻克",
+ "due_condition": "本机自主拍源 seq 到 300，或 Θ 90 天潮汐到期（以先到者计）",
+ "expected_fingerprint": "c3c71342e05667a8bc991ef9921b272265a245b67911a0a7831060f85a25ba46",
+ "expected_reading": {
+  "cells": 93,
+  "chain_len": 100,
+  "chain_tip": "f34129a62874fde9",
+  "diff_sum": 30913,
+  "distinct_morphs": 100,
+  "entropy": 6.5039,
+  "pupil_closed_at": 7,
+  "queue_left": 3
+ },
+ "forbidden_field": "fixed=True",
+ "pre_filled_result": false,
+ "promise_id": "selfcat_kernel_due_v1",
+ "reading": "承诺 a_(t+τ) 且 τ>0、必须可被检查：这是延迟兑现，不是口号。到期时重跑复算并比对指纹；结果不预填、不宣布达标、不把到期日改判成死亡证明。",
+ "tau_gt_0": true,
+ "terminal_rendered": false
+}
