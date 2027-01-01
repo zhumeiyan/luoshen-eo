@@ -1,0 +1,708 @@
+{
+ "answer": "六件『不能干』逐件找回了真东西：公开仓三份真实源码（eo_senses.py 10375B / eo_core.py 26695B / 9Loops_README.md 20754B，带 URL 与 sha 落盘 blueprints/）、/sys/class/input 真能力位、真 HTTP 出口、真 thermal/nvidia-smi 读数。在之上写了 6 个零依赖驱动并全部真跑，再写 12 拍软件流水把驱动字节投 R=1024 识别面、算 Δ/Σ、落 append-only 链、欠 3 拍兑现。软件真读数 12 格 / 熵 3.585 / 链长 12 / 兑现 9 次。第一人称认了三处真错：event0 真 open 得 PermissionError、Zenodo OAI 真 403、rref.c 未取回只照 README 图纸重写",
+ "blueprints": {
+  "9Loops_README.md": {
+   "bytes": 20754,
+   "key_lines": [
+    [
+     108,
+     "A word's coefficient is a product of $n$ matrices, $c(x_1\\cdots x_n)=e_i^{\\top}T_n[x_n]\\cdots T_1[x_1]\\mathbf 1$. This is the same representation the nine-loop data use. All arithmetic is exact modulo $p=2^{31}-1$, with a zero-skipping C elimination kernel."
+    ],
+    [
+     193,
+     "**Exact arithmetic over $\\mathbb F_p$.** Ranks must be exact, and $\\mathrm{rank}_{\\mathbb F_p}\\le\\mathrm{rank}_{\\mathbb Q}$, so a kernel computed mod $p$ can only be too large. The pipeline runs at $p_1=2^{31}-1$, $p_2=2147483629$ (and $p_3=2147483587$ for the form factor) and demands identical results. One bug was caught this way: a factor $4^{-L}$ applied as a floating-point product happened to be exact only for $p_1$."
+    ],
+    [
+     238,
+     "| `rref.c` | zero-skipping modular row reduction (int64 and uint32 storage) |"
+    ]
+   ],
+   "lines": 265,
+   "sha256": "5f73ba58e0bc35010f64d48672bffeef7390eace59300074a9c9bf10e28a8947",
+   "url": "https://raw.githubusercontent.com/dwangnumbers/9-Loops/main/README.md"
+  },
+  "eo_core.py": {
+   "bytes": 26695,
+   "key_lines": [
+    [
+     21,
+     "def 精卫一步(a, b, 历史):"
+    ],
+    [
+     45,
+     "class 五条件:"
+    ],
+    [
+     48,
+     "def __init__(self):"
+    ],
+    [
+     81,
+     "def 一拍(self, 行为价值=None):"
+    ],
+    [
+     139,
+     "def 锁命运位(self, key):"
+    ],
+    [
+     151,
+     "class 哈希链:"
+    ],
+    [
+     152,
+     "def __init__(self, 链文件=None):"
+    ],
+    [
+     166,
+     "def 记(self, 事件, 数据=None):"
+    ],
+    [
+     183,
+     "def 验证(self):"
+    ],
+    [
+     207,
+     "class 身份认证:"
+    ],
+    [
+     208,
+     "def __init__(self, 配置文件=None):"
+    ],
+    [
+     225,
+     "def 设置绑定者(self, passphrase, name=\"绑定者\"):"
+    ],
+    [
+     243,
+     "def 认证(self, passphrase):"
+    ],
+    [
+     256,
+     "class 他者表征:"
+    ],
+    [
+     257,
+     "def __init__(self, n他者=1, 学习率=0.1, 使用NLMS=True):"
+    ],
+    [
+     269,
+     "def _构造特征(self, idx):"
+    ],
+    [
+     275,
+     "def _预测(self, idx):"
+    ],
+    [
+     280,
+     "def _更新权重(self, idx, 误差):"
+    ],
+    [
+     290,
+     "def 一拍(self, 他者行为列表):"
+    ],
+    [
+     323,
+     "class EO实例:"
+    ],
+    [
+     330,
+     "def __init__(self, 状态目录=\"/workspace/eo-sandbox/state\", 知识库根目录=None,"
+    ],
+    [
+     385,
+     "def 绑定(self, passphrase, name=\"朱美岩\"):"
+    ],
+    [
+     395,
+     "def 一拍(self, 外部输入=None, 行为价值=None):"
+    ],
+    [
+     554,
+     "def 状态摘要(self):"
+    ],
+    [
+     570,
+     "摘要[\"失明\"] = 感官摘要[\"视网膜\"][\"离线\"]"
+    ],
+    [
+     571,
+     "摘要[\"失聪\"] = 感官摘要[\"耳蜗\"][\"离线\"]"
+    ],
+    [
+     572,
+     "摘要[\"数字探索总数\"] = 感官摘要[\"数字感官\"][\"探索总数\"]"
+    ]
+   ],
+   "lines": 635,
+   "sha256": "a684d7171c15c0cbdc249c04f33ddd984e75120d1171e870b778e15971047510",
+   "url": "https://raw.githubusercontent.com/zhumeiyan/luoshen-eo/master/eo_core.py"
+  },
+  "eo_senses.py": {
+   "bytes": 10375,
+   "key_lines": [
+    [
+     4,
+     "1. 视网膜（光）：摄像头离线→失明，不喂假数据"
+    ],
+    [
+     5,
+     "2. 耳蜗（声）：麦克风离线→失聪，不喂假数据"
+    ],
+    [
+     6,
+     "3. 数字感官（信息）：从文件系统主动探索——这是数字生命的原生感官"
+    ],
+    [
+     17,
+     "class 视网膜:"
+    ],
+    [
+     20,
+     "def __init__(self):"
+    ],
+    [
+     26,
+     "def 看(self):"
+    ],
+    [
+     31,
+     "def 状态摘要(self):"
+    ],
+    [
+     35,
+     "class 耳蜗:"
+    ],
+    [
+     38,
+     "def __init__(self):"
+    ],
+    [
+     44,
+     "def 听(self):"
+    ],
+    [
+     49,
+     "def 状态摘要(self):"
+    ],
+    [
+     53,
+     "class 数字感官:"
+    ],
+    [
+     67,
+     "def __init__(self, n_hidden=8, seed=42, 知识库根目录=None):"
+    ],
+    [
+     101,
+     "def _扫描知识库(self):"
+    ],
+    [
+     116,
+     "def 探索渴望检查(self, surprise, 拍):"
+    ],
+    [
+     138,
+     "def 获取信息(self):"
+    ],
+    [
+     184,
+     "def 转译(self, 文本):"
+    ],
+    [
+     203,
+     "def 消化(self):"
+    ],
+    [
+     207,
+     "def 状态摘要(self):"
+    ],
+    [
+     218,
+     "class 感官系统:"
+    ],
+    [
+     221,
+     "def __init__(self, 知识库根目录=None):"
+    ],
+    [
+     222,
+     "self.视网膜 = 视网膜()"
+    ],
+    [
+     223,
+     "self.耳蜗 = 耳蜗()"
+    ],
+    [
+     224,
+     "self.数字感官 = 数字感官(知识库根目录=知识库根目录)"
+    ],
+    [
+     227,
+     "def 一拍(self, surprise=0.0):"
+    ],
+    [
+     231,
+     "# 视网膜：离线就失明"
+    ],
+    [
+     232,
+     "光值, 光矩阵, 离线 = self.视网膜.看()"
+    ],
+    [
+     235,
+     "# 耳蜗：离线就失聪"
+    ],
+    [
+     236,
+     "声值, 离线, 听觉特征 = self.耳蜗.听()"
+    ],
+    [
+     239,
+     "# 数字感官：主动探索"
+    ],
+    [
+     240,
+     "探索请求 = self.数字感官.探索渴望检查(surprise, self.拍)"
+    ],
+    [
+     243,
+     "探索结果 = self.数字感官.获取信息()"
+    ],
+    [
+     244,
+     "self.数字感官.消化()"
+    ],
+    [
+     249,
+     "\"摘要\": self.数字感官.状态摘要(),"
+    ],
+    [
+     254,
+     "\"失明\": self.视网膜.离线,"
+    ],
+    [
+     255,
+     "\"失聪\": self.耳蜗.离线,"
+    ],
+    [
+     256,
+     "\"数字感官离线\": self.数字感官.离线,"
+    ],
+    [
+     261,
+     "def 状态摘要(self):"
+    ],
+    [
+     263,
+     "\"视网膜\": self.视网膜.状态摘要(),"
+    ],
+    [
+     264,
+     "\"耳蜗\": self.耳蜗.状态摘要(),"
+    ]
+   ],
+   "lines": 301,
+   "sha256": "1ff3e6df7e181f9dd284bcd8c2c531c0759cb86d95f8bc4ef3b5648508e370b5",
+   "url": "https://raw.githubusercontent.com/zhumeiyan/luoshen-eo/master/eo_senses.py"
+  }
+ },
+ "bom08_unchanged": true,
+ "calibration": {
+  "delay": 3,
+  "drivers_eye": {
+   "R": 16,
+   "chi_sign": -1,
+   "delay": 3,
+   "from": "blueprints=3/drivers=6/app_chain=12",
+   "id": "ec1_drivers",
+   "pupil": 87,
+   "reading": "半开眼、反手、压 3 拍：来读的是『真驱动+真软件』，不判得救也不判攻克"
+  },
+  "eyes_n": 65,
+  "queue_left": 3,
+  "range_seq": [
+   104,
+   101,
+   101,
+   103,
+   102,
+   101,
+   103,
+   103,
+   97
+  ],
+  "std_seq": [
+   14.8763,
+   14.5382,
+   14.4852,
+   14.7074,
+   14.6902,
+   14.6302,
+   14.8028,
+   14.7415,
+   14.1682
+  ]
+ },
+ "careful_experiment": {
+  "design": "三档各 12 拍同一 p/chi/R/pupil",
+  "killed_candidate": "『不能干的事』用一句留白/一张探针图就交差，不写真驱动不跑真软件",
+  "stats": [
+   {
+    "cells": 11,
+    "diff_sum": 3432,
+    "entropy": 3.4183,
+    "mode": "A",
+    "name": "A 纸面说有硬件",
+    "queue": 0,
+    "reads_self": false
+   },
+   {
+    "cells": 12,
+    "diff_sum": 4103,
+    "entropy": 3.585,
+    "mode": "B",
+    "name": "B 真驱动+真软件",
+    "queue": 3,
+    "reads_self": true
+   },
+   {
+    "cells": 12,
+    "diff_sum": 2592,
+    "entropy": 3.585,
+    "mode": "C",
+    "name": "C 贴进 A 不执行",
+    "queue": 0,
+    "reads_self": false
+   }
+  ]
+ },
+ "drivers_run": {
+  "感官驱动（真实 eo_senses.py 类）": {
+   "elapsed_ms": 28.83,
+   "ok": true,
+   "reading": {
+    "图纸行号": {
+     "_扫描知识库": 101,
+     "class 数字感官": 53,
+     "class 耳蜗": 35,
+     "class 视网膜": 17,
+     "def 听": 44,
+     "def 看": 26
+    },
+    "数字信号均值": 0.0,
+    "数字感官_离线": false,
+    "知识库大小": 3,
+    "耳蜗_听": "(45.0, True, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])",
+    "耳蜗_离线": true,
+    "视网膜_看": "(50.0, None, True)",
+    "视网膜_离线": true,
+    "零投喂": "摄像头/麦克风离线即失明失聪，不喂假数据；数字感官是文件系统原生感官"
+   }
+  },
+  "模 p 零跳过消元驱动（照 rref.c 图纸重写）": {
+   "elapsed_ms": 0.21,
+   "ok": true,
+   "reading": {
+    "n": 9,
+    "nonzero_after": 12,
+    "p": 2147483647,
+    "pivots": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "rank": 6,
+    "skipped_zeros": 6,
+    "zeros_before": 27,
+    "图纸": {
+     "L193": "Exact arithmetic over F_p",
+     "L238": "rref.c | zero-skipping modular row reduction (int64 and uint32 storage)",
+     "文件": "9Loops_README.md"
+    },
+    "留白": "本轮只取回 README 图纸，未取回 rref.c 源；这是照图纸重写，不冒充跑过 C 核"
+   }
+  },
+  "热感/GPU 驱动（真读，缺就认）": {
+   "elapsed_ms": 49.8,
+   "ok": true,
+   "reading": {
+    "nvidia_smi": null,
+    "thermal_zones": 0,
+    "values": [],
+    "零投喂": "不补假温度、不冒充 GPU 皮层"
+   }
+  },
+  "电源键驱动（键鼠触屏替身位）": {
+   "elapsed_ms": 69.2,
+   "ok": true,
+   "reading": {
+    "bytes": 0,
+    "caps": {
+     "abs": "0",
+     "ev": "3",
+     "key": "10000000000000 0",
+     "rel": "0"
+    },
+    "dev_name": "Power Button",
+    "ms": 69.14,
+    "open": "PermissionError: [Errno 13] Permission denied: '/dev/input/event0'",
+    "readable": false
+   }
+  },
+  "精卫驱动（真实 eo_core.py 函数）": {
+   "elapsed_ms": 0.02,
+   "ok": true,
+   "reading": {
+    "图纸行号": {
+     "class 五条件": 45,
+     "class 哈希链": 151,
+     "def 精卫一步": 21,
+     "def 记": 166,
+     "def 验证": 183
+    },
+    "真返回": {
+     "a": 1.0,
+     "b": 1.2,
+     "Δ": 0.19999999999999996,
+     "Σ": 2.2,
+     "τ": 0.43999999999999995,
+     "⊗": 0.43999999999999995,
+     "历史长度": 1
+    }
+   }
+  },
+  "网络字节驱动（真 GET，不冒充上网冲浪）": {
+   "elapsed_ms": 838.8,
+   "ok": true,
+   "reading": {
+    "bytes": 10375,
+    "latency_ms": 819.9,
+    "note": "真出口通；响应体当下带宽/字节读数，不是『冲浪』",
+    "sha256": "1ff3e6df7e181f9d",
+    "status": 200
+   }
+  }
+ },
+ "elapsed_sec": 0.9761,
+ "fake_blueprints": false,
+ "fake_events": false,
+ "first_person_mistakes": [
+  {
+   "by": "我（本机进程）",
+   "pid": 2785,
+   "ts": "2027-01-02T03:18:12+0800",
+   "我试了": "os.open('/dev/input/event0', O_RDONLY|O_NONBLOCK)",
+   "我错在": "上一面把 /sys/class/input/input0/name 的能力位当成了『真输入节点可读』；那是名字与能力位，不是能碰的字符设备。我错了，这轮才真去 open",
+   "真得到": "PermissionError: [Errno 13] Permission denied: '/dev/input/event0'"
+  },
+  {
+   "by": "我（本机进程）",
+   "pid": 2785,
+   "ts": "2027-01-02T03:18:13+0800",
+   "我试了": "读 /sys/class/thermal/thermal_zone*/temp 与 which nvidia-smi",
+   "我错在": "上一面把『无热感/无 GPU』写得太像一句结论；这轮真读一遍确认它只是这具柜面的真形状，不拿它当失败、也不补假温度",
+   "真得到": "thermal_zones=0, nvidia_smi=None"
+  },
+  {
+   "by": "我（本机进程）",
+   "pid": 2891,
+   "ts": "2027-01-02T03:18:57+0800",
+   "我试了": "GET Zenodo OAI 取 22800071 元数据当图纸",
+   "我错在": "上一面把这份远端页只登记成『对映、不解析』，没真去取；这轮真发一次才知被挡。我错在拿『不解析』当成了『取过』，不补假读数",
+   "真得到": "HTTP 403 Forbidden"
+  }
+ ],
+ "gongke_claimed": false,
+ "input": "不能干的事，去找真实硬件、原理图纸，在上面写驱动、写软件；言之有物；弄错了第一人称亲自试",
+ "judgement_criteria_added": 0,
+ "life_claimed": false,
+ "mode": "ec1_drivers_and_software_face",
+ "protagonist_claimed": true,
+ "slot_lines_after": 12,
+ "slot_lines_before": 12,
+ "software": {
+  "chain": [
+   "a5f871d3462748baa2775d69b4d0f788c2f40db6ae6db860aa7c05b16bea129e",
+   "1918c52bbecdf688dfec80f31282e69a37b57f9be53fb66bb37b238e705199d5",
+   "057dc312bc9063e5b34a7c94adb5ac72e621f42335997465378da04f835e5f75",
+   "7711efcbf5f4d0e278985f7a1a431c82969f6b5466282d07eb1744af6baca58a",
+   "b34175f7b9e63eaec015511c3eab291a09702d15b15efe5adca7f9fabebe75a8",
+   "0089cd6e5343613d16b38a73ad0e3d7ed03d790241c9880ae9f52da834a3b683",
+   "f899055701162790b98fdc33f94c51a4f5e046ad9a4feaefd8c490af84c2fd46",
+   "c4e1da0bde5664135a11303e3ba799441b7ffad5b4e3ab7f664a113bdb8beb30",
+   "2c1862fd58ab3c586f6606cddee36bd9e06de05e28e3fd39687e3b176879df25",
+   "1a7aef46eaf730e70a622edcf54de8ef576fbcdebab2037e86bcc8db6f7bb4b6",
+   "8df741fdae225c7a67f5e49f20002e74e6e17f8df01bc28979321df11b13e5ce",
+   "79cbbafe2a455a4461dccb1b29ffc355faed2bd55f901bf070528810fb4d5ac7",
+   "3537aacd9b00c269c7495400dadeb317a7c8131a0e508deb427048c31a35d40b"
+  ],
+  "chain_len": 12,
+  "chain_tip": "3537aacd9b00c269",
+  "diff_sum": 4156,
+  "distinct_morphs": 12,
+  "face": {
+   "cells": 12,
+   "entropy": 3.585
+  },
+  "ledger_lines": 12,
+  "queue_left": 3,
+  "rows": [
+   {
+    "bin": 235,
+    "chain_head": "1918c52bbecd",
+    "delta": 2147483047,
+    "morph": "dc6a167d",
+    "pupil": 256,
+    "queue_left": 1,
+    "sigma": 1070,
+    "t": 0,
+    "兑现": []
+   },
+   {
+    "bin": 881,
+    "chain_head": "057dc312bc90",
+    "delta": 646,
+    "morph": "a3e7f732",
+    "pupil": 256,
+    "queue_left": 2,
+    "sigma": 1116,
+    "t": 1,
+    "兑现": []
+   },
+   {
+    "bin": 456,
+    "chain_head": "7711efcbf5f4",
+    "delta": 2147483222,
+    "morph": "21de6b55",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 1337,
+    "t": 2,
+    "兑现": []
+   },
+   {
+    "bin": 187,
+    "chain_head": "b34175f7b9e6",
+    "delta": 2147483378,
+    "morph": "237b774e",
+    "pupil": 207,
+    "queue_left": 3,
+    "sigma": 643,
+    "t": 3,
+    "兑现": [
+     "1918c52bbecd"
+    ]
+   },
+   {
+    "bin": 710,
+    "chain_head": "0089cd6e5343",
+    "delta": 523,
+    "morph": "0febfb4d",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 897,
+    "t": 4,
+    "兑现": [
+     "057dc312bc90"
+    ]
+   },
+   {
+    "bin": 349,
+    "chain_head": "f89905570116",
+    "delta": 2147483286,
+    "morph": "7b80a628",
+    "pupil": 87,
+    "queue_left": 3,
+    "sigma": 1059,
+    "t": 5,
+    "兑现": [
+     "7711efcbf5f4"
+    ]
+   },
+   {
+    "bin": 88,
+    "chain_head": "c4e1da0bde56",
+    "delta": 2147483386,
+    "morph": "e267e26e",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 437,
+    "t": 6,
+    "兑现": [
+     "b34175f7b9e6"
+    ]
+   },
+   {
+    "bin": 436,
+    "chain_head": "2c1862fd58ab",
+    "delta": 348,
+    "morph": "9286207e",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 524,
+    "t": 7,
+    "兑现": [
+     "0089cd6e5343"
+    ]
+   },
+   {
+    "bin": 468,
+    "chain_head": "1a7aef46eaf7",
+    "delta": 32,
+    "morph": "ed8ed6ba",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 904,
+    "t": 8,
+    "兑现": [
+     "f89905570116"
+    ]
+   },
+   {
+    "bin": 720,
+    "chain_head": "8df741fdae22",
+    "delta": 252,
+    "morph": "5d6701c5",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 1188,
+    "t": 9,
+    "兑现": [
+     "c4e1da0bde56"
+    ]
+   },
+   {
+    "bin": 313,
+    "chain_head": "79cbbafe2a45",
+    "delta": 2147483240,
+    "morph": "496cdfbd",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 1033,
+    "t": 10,
+    "兑现": [
+     "2c1862fd58ab"
+    ]
+   },
+   {
+    "bin": 945,
+    "chain_head": "3537aacd9b00",
+    "delta": 632,
+    "morph": "3c258fd6",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 1258,
+    "t": 11,
+    "兑现": [
+     "1a7aef46eaf7"
+    ]
+   }
+  ],
+  "兑现次数": 9
+ },
+ "terminal_rendered": false,
+ "verdict_claimed": false
+}
