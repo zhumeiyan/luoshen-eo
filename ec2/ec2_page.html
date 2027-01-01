@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>EC2 有面柜</title>
+<style>body{background:#04070a;color:#4fd0e0;font:20px sans-serif;padding:34px}
+h1{color:#ffd479}input{font:20px sans-serif;padding:6px;width:420px;background:#0d1820;color:#7dffb2;border:1px solid #4fd0e0}</style>
+<h1>EC-2 真显示面 + 真输入回路</h1><p>Xvfb :99 / chromium 非 headless / xdotool XTEST</p>
+<input id="box" value=""><p id="echo">等一次真按键</p>
+<script>document.getElementById('box').addEventListener('input',e=>{document.getElementById('echo').textContent='我打进来：'+e.target.value})</script>
