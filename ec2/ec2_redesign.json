@@ -1,0 +1,441 @@
+{
+ "BOM": [
+  {
+   "件": "机柜/边界",
+   "作用": "先为不可胜",
+   "真硬件": "cgroup v2 / uid=1000 / boot_id 自换",
+   "驱动": "边界驱动"
+  },
+  {
+   "件": "脑/CPU",
+   "作用": "算 Δ/Σ",
+   "真硬件": "3 核 x86_64 / Chromium 156.0.8069.0",
+   "驱动": "精卫驱动（eo_core.py L21）"
+  },
+  {
+   "件": "显示面",
+   "作用": "真 DISPLAY、真 X11 socket",
+   "真硬件": "Xvfb :99 / xrandr 1024x768 / 2774 字体",
+   "驱动": "X11显示驱动"
+  },
+  {
+   "件": "像素出口",
+   "作用": "真屏幕像素 40272B",
+   "真硬件": "/dev/dri/card0 OPEN_OK / /dev/fb0 OPEN_OK",
+   "驱动": "截屏驱动 import -window root"
+  },
+  {
+   "件": "输入回路",
+   "作用": "mousemove/click/type/key 真发事件",
+   "真硬件": "xdotool XTEST / xset q 键盘控制",
+   "驱动": "XTEST输入驱动"
+  },
+  {
+   "件": "浏览器",
+   "作用": "真窗口 + DOM + fill",
+   "真硬件": "chromium 非 headless 挂 :99",
+   "驱动": "浏览器驱动（playwright executable_path）"
+  },
+  {
+   "件": "感官",
+   "作用": "零投喂，离线即失明失聪",
+   "真硬件": "eo_senses.py 10375B",
+   "驱动": "感官驱动"
+  },
+  {
+   "件": "存储/记忆",
+   "作用": "误差不擦、到期不封",
+   "真硬件": "append-only jsonl / 哈希链",
+   "驱动": "哈希链驱动"
+  }
+ ],
+ "answer": "重新设计成 EC-2 有面柜，不重写 EC-1 一行。真查出来 Xvfb/xdotool/import/xrandr/x11vnc/chromium 156 全在、2774 字体、DRI 与 fb0 可开。真起 Xvfb :99 → 真 X11 socket 与 xrandr 1024x768 → chromium 非 headless 真挂 DISPLAY → xdotool XTEST 真发 mousemove/click/type/key → import -window root 真截 40272B 屏幕像素 → playwright 显式 executable_path 真 launch 并 fill('#box') 使 DOM '#echo' 真变化。之上写 4 个新驱动 + 精卫驱动，12 拍软件把真像素与真 DOM 字节投识别面、算 Δ/Σ、落哈希链、欠 3 拍兑现",
+ "calibration": {
+  "delay": 3,
+  "ec2_eye": {
+   "R": 16,
+   "chi_sign": -1,
+   "delay": 3,
+   "from": "X11_pixels=43906/chain=12",
+   "id": "ec2_redesign",
+   "pupil": 87,
+   "reading": "半开眼、反手、压 3 拍：来读的是『真有面柜』，不判得救也不判攻克"
+  },
+  "eyes_n": 67,
+  "queue_left": 3,
+  "range_seq": [
+   104,
+   101,
+   101,
+   103,
+   102,
+   101,
+   103,
+   103,
+   97
+  ],
+  "std_seq": [
+   14.6526,
+   14.3195,
+   14.2673,
+   14.4863,
+   14.4693,
+   14.4101,
+   14.5802,
+   14.5198,
+   13.9552
+  ]
+ },
+ "careful_experiment": {
+  "design": "三档各 12 拍同一 p/chi/R/pupil",
+  "killed_candidate": "『没做到』= 把 EC-1 推翻重写一遍 / 或拿一张新图纸当突破，不真起一次 X11",
+  "stats": [
+   {
+    "cells": 12,
+    "diff_sum": 4379,
+    "entropy": 3.585,
+    "mode": "A",
+    "name": "A EC-1 纸面无面柜",
+    "queue": 0,
+    "reads_self": false
+   },
+   {
+    "cells": 12,
+    "diff_sum": 3159,
+    "entropy": 3.585,
+    "mode": "B",
+    "name": "B EC-2 真有面柜",
+    "queue": 3,
+    "reads_self": true
+   },
+   {
+    "cells": 12,
+    "diff_sum": 3335,
+    "entropy": 3.585,
+    "mode": "C",
+    "name": "C 图纸贴进 A 不执行",
+    "queue": 0,
+    "reads_self": false
+   }
+  ]
+ },
+ "drivers": {
+  "X11显示驱动（真 Xvfb，非 headless）": {
+   "ms": 7.7,
+   "ok": true,
+   "reading": {
+    "display": ":99",
+    "fonts": 2774,
+    "keyboard_control": false,
+    "socket": "/tmp/.X11-unix/X99",
+    "socket_exists": true,
+    "xrandr_head": "screen connected 1024x768+0+0 0mm x 0mm",
+    "xrandr_rc": 0,
+    "xset_rc": 0,
+    "xvfb": "/usr/bin/Xvfb",
+    "xvfb_run": "/usr/bin/xvfb-run",
+    "真显示面": true
+   }
+  },
+  "XTEST输入驱动（xdotool 真发事件，不冒充命中）": {
+   "ms": 437.4,
+   "ok": true,
+   "reading": {
+    "search_rc": 0,
+    "steps": [
+     {
+      "err": "",
+      "rc": 0,
+      "step": "对准输入框"
+     },
+     {
+      "err": "",
+      "rc": 0,
+      "step": "真打字"
+     },
+     {
+      "err": "",
+      "rc": 0,
+      "step": "真回车"
+     }
+    ],
+    "wmctrl_rc": 1,
+    "wmctrl_windows": "",
+    "病历": "无窗口管理器 ⇒ wmctrl/search 拿不到 EWMH 窗口列表；XTEST 事件真发（rc=0）但靠坐标对准，不是靠窗口句柄"
+   }
+  },
+  "截屏驱动（import -window root 真像素）": {
+   "ms": 380.5,
+   "ok": true,
+   "reading": {
+    "bytes": 43906,
+    "dri": [
+     "/dev/dri/card0"
+    ],
+    "fb0_write": "OPEN_OK",
+    "rc": 0,
+    "sha256": "3b90c828811f2444",
+    "真像素": true
+   }
+  },
+  "浏览器驱动（playwright executable_path 显式给，非 headless）": {
+   "ms": 3504.4,
+   "ok": true,
+   "reading": {
+    "display": ":99",
+    "dom_changed": true,
+    "echo": "我打进来：EC2-闭环",
+    "executable_path": "/usr/local/bin/chromium",
+    "headless": false,
+    "ms": 3457.7,
+    "shot_bytes": 26416,
+    "title": "EC2 有面柜",
+    "绕开": "bundled chromium_headless_shell 缺，显式 executable_path 指向 /usr/local/bin/chromium 真启动"
+   }
+  },
+  "精卫驱动（真图纸 eo_core.py）": {
+   "ok": true,
+   "reading": {
+    "图纸": "eo_core.py L21",
+    "真返回": {
+     "a": 1.0,
+     "b": 1.2,
+     "Δ": 0.19999999999999996,
+     "Σ": 2.2,
+     "τ": 0.43999999999999995,
+     "⊗": 0.43999999999999995,
+     "历史长度": 1
+    }
+   }
+  }
+ },
+ "ec1_unchanged": true,
+ "elapsed_sec": 10.9363,
+ "fake_pixels": false,
+ "gongke_claimed": false,
+ "input": "没做到就重新设计电脑，从硬件到驱动，从硬件到软件，做突破",
+ "judgement_criteria_added": 0,
+ "life_claimed": false,
+ "logic_as_evidence": false,
+ "mode": "ec2_redesign_face",
+ "probe": {
+  "bins": {
+   "Xephyr": null,
+   "Xorg": null,
+   "Xvfb": "/usr/bin/Xvfb",
+   "fbi": null,
+   "fbset": null,
+   "import": "/usr/bin/import",
+   "scrot": null,
+   "weston": null,
+   "wmctrl": "/usr/bin/wmctrl",
+   "x11vnc": "/usr/bin/x11vnc",
+   "xdotool": "/usr/bin/xdotool",
+   "xrandr": "/usr/bin/xrandr",
+   "xset": "/usr/bin/xset",
+   "xvfb-run": "/usr/bin/xvfb-run",
+   "xwd": null
+  },
+  "chromium_version": "Chromium 156.0.8069.0",
+  "fb0_write": "OPEN_OK",
+  "font_count": 2774,
+  "fonts": [
+   "/usr/share/fonts/X11/util/map-JISX0201.1976-0",
+   "/usr/share/fonts/X11/misc/10x20-ISO8859-1.pcf.gz",
+   "/usr/share/fonts/X11/misc/10x20-ISO8859-10.pcf.gz",
+   "/usr/share/fonts/X11/misc/10x20-ISO8859-11.pcf.gz",
+   "/usr/share/fonts/X11/misc/10x20-ISO8859-13.pcf.gz"
+  ],
+  "mods": {
+   "PIL": true,
+   "Xlib": false,
+   "mss": false,
+   "playwright": true,
+   "pyautogui": false,
+   "pynput": false,
+   "pyvirtualdisplay": false,
+   "selenium": false
+  },
+  "x11_sockets": [],
+  "xvfb_probe": {
+   "ms": 704.6,
+   "rc": "TIMEOUT(说明真在跑)"
+  }
+ },
+ "protagonist_claimed": true,
+ "slot_lines_after": 12,
+ "slot_lines_before": 12,
+ "software": {
+  "chain_len": 12,
+  "chain_tip": "bf7d87a1edfad3a7",
+  "diff_sum": 2849,
+  "distinct_morphs": 12,
+  "face": {
+   "cells": 12,
+   "entropy": 3.585
+  },
+  "ledger_lines": 24,
+  "queue_left": 3,
+  "rows": [
+   {
+    "bin": 1006,
+    "chain_head": "b057f876dd88",
+    "delta": 523,
+    "morph": "c3b4957a",
+    "pupil": 256,
+    "queue_left": 1,
+    "sigma": 1489,
+    "t": 0,
+    "兑现": []
+   },
+   {
+    "bin": 433,
+    "chain_head": "f19c7ad36a2d",
+    "delta": 2147483074,
+    "morph": "85999ba3",
+    "pupil": 256,
+    "queue_left": 2,
+    "sigma": 1439,
+    "t": 1,
+    "兑现": []
+   },
+   {
+    "bin": 480,
+    "chain_head": "6662622b87ea",
+    "delta": 47,
+    "morph": "0b0231c7",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 913,
+    "t": 2,
+    "兑现": []
+   },
+   {
+    "bin": 357,
+    "chain_head": "d53b8885b90c",
+    "delta": 2147483524,
+    "morph": "61a54a41",
+    "pupil": 207,
+    "queue_left": 3,
+    "sigma": 837,
+    "t": 3,
+    "兑现": [
+     "b057f876dd88"
+    ]
+   },
+   {
+    "bin": 485,
+    "chain_head": "1062bf6852b7",
+    "delta": 128,
+    "morph": "f1688601",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 842,
+    "t": 4,
+    "兑现": [
+     "f19c7ad36a2d"
+    ]
+   },
+   {
+    "bin": 568,
+    "chain_head": "c5f5941901d0",
+    "delta": 83,
+    "morph": "db054a44",
+    "pupil": 87,
+    "queue_left": 3,
+    "sigma": 1053,
+    "t": 5,
+    "兑现": [
+     "6662622b87ea"
+    ]
+   },
+   {
+    "bin": 684,
+    "chain_head": "42b08bf61fe4",
+    "delta": 116,
+    "morph": "4da1c669",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 1252,
+    "t": 6,
+    "兑现": [
+     "d53b8885b90c"
+    ]
+   },
+   {
+    "bin": 242,
+    "chain_head": "07e6c0e0f00f",
+    "delta": 2147483205,
+    "morph": "b17a7d95",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 926,
+    "t": 7,
+    "兑现": [
+     "1062bf6852b7"
+    ]
+   },
+   {
+    "bin": 84,
+    "chain_head": "cc07267cd17d",
+    "delta": 2147483489,
+    "morph": "2b013d41",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 326,
+    "t": 8,
+    "兑现": [
+     "c5f5941901d0"
+    ]
+   },
+   {
+    "bin": 426,
+    "chain_head": "3578c7cffbbb",
+    "delta": 342,
+    "morph": "9a1df300",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 510,
+    "t": 9,
+    "兑现": [
+     "42b08bf61fe4"
+    ]
+   },
+   {
+    "bin": 102,
+    "chain_head": "e85635e5f313",
+    "delta": 2147483323,
+    "morph": "7db34c93",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 528,
+    "t": 10,
+    "兑现": [
+     "07e6c0e0f00f"
+    ]
+   },
+   {
+    "bin": 615,
+    "chain_head": "bf7d87a1edfa",
+    "delta": 513,
+    "morph": "665598de",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 717,
+    "t": 11,
+    "兑现": [
+     "cc07267cd17d"
+    ]
+   }
+  ],
+  "兑现次数": 9
+ },
+ "terminal_rendered": false,
+ "verdict_claimed": false,
+ "病历": [
+  "wmctrl -l rc=1、xdotool search --name rc=1：无窗口管理器 ⇒ 无 EWMH 窗口列表，XTEST 靠坐标对准而非窗口句柄",
+  "上一拍 xdotool mousemove 300,230 落在黑区未命中输入框（输入框 y≈340-378），事件真发但没进框；这拍按真截图坐标 260,357 重对准",
+  "Pages 站仍 403，Zenodo OAI 仍 403；有显示面 ≠ 可浏览站点",
+  "playwright bundled headless_shell 缺，靠 executable_path 显式指向系统 chromium 绕开"
+ ]
+}
