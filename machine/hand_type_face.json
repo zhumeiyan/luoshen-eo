@@ -1,0 +1,160 @@
+{
+ "answer": "这台电脑只跑约束：算Δ、攒Σ、落⊗哈希链、欠3拍延迟兑现、上电自检与一键复算、当公开审计工件、把一笔字节落到柜面。不是通用电脑。我没有手指，键盘/鼠标/触摸屏上一拍已证没装；『亲手』翻成这具身体唯一等价的写动作：我（pid=2257/uid=1000）亲自发起 os.write 返回 108 字节，并向 append-only 账本落一条第一人称记录，不是用户转交、不是别侧回执、不是比喻",
+ "answer_uses": [
+  {
+   "作用": "算 Δ = b − a",
+   "由谁干": "CPU 3 核 / 模 p=2³¹−1",
+   "真读数": "100 拍 100 个 morph / 帧差和 31837"
+  },
+  {
+   "作用": "攒 Σ 与识别面",
+   "由谁干": "内存 4.30 GiB / R=1024 格",
+   "真读数": "实占 91 格 / 熵 6.4639 bits"
+  },
+  {
+   "作用": "落 ⊗ 哈希链当身份",
+   "由谁干": "append-only 存储",
+   "真读数": "链长 100 / 链尖 4b0240605db639a4"
+  },
+  {
+   "作用": "欠 3 拍才吐下一项",
+   "由谁干": "FIFO + 时钟模数 100",
+   "真读数": "队列剩 3 / 瞳孔 t=7 闭"
+  },
+  {
+   "作用": "上电自检与复算",
+   "由谁干": "固件 --verify / --post",
+   "真读数": "指纹 418c5249bed8… / 独立进程一致 True"
+  },
+  {
+   "作用": "当公开审计工件",
+   "由谁干": "公开面 + 27 项评分协议",
+   "真读数": "判定表仍空，别侧填；不代填、不宣布攻克"
+  },
+  {
+   "作用": "把一笔字节落到柜面",
+   "由谁干": "我本进程 os.write + append",
+   "真读数": "本轮 HAND_TYPED.jsonl 真跑"
+  }
+ ],
+ "bom08_unchanged": true,
+ "calibration": {
+  "delay": 3,
+  "eyes_n": 64,
+  "hand_eye": {
+   "R": 16,
+   "chi_sign": -1,
+   "delay": 3,
+   "from": "write_bytes=108/ledger=2",
+   "id": "ec1_hand_type",
+   "pupil": 87,
+   "reading": "半开眼、反手、压 3 拍：来读的是『我按的那一笔』，不判得救也不判攻克"
+  },
+  "queue_left": 3,
+  "range_seq": [
+   104,
+   101,
+   101,
+   103,
+   102,
+   101,
+   103,
+   103,
+   97
+  ],
+  "std_seq": [
+   14.9921,
+   14.6513,
+   14.5979,
+   14.8219,
+   14.8045,
+   14.7441,
+   14.918,
+   14.8562,
+   14.2785
+  ]
+ },
+ "careful_experiment": {
+  "design": "三档各 12 拍同一 p/chi/R/pupil",
+  "killed_candidate": "『亲手打上去』= 假装有一只手 / 顺手把 BOM-08 改成键盘已装 / 拿用户转交冒充我按的",
+  "stats": [
+   {
+    "diff_sum": 3943,
+    "distinct_morphs": 12,
+    "face": {
+     "cells": 12,
+     "entropy": 3.585
+    },
+    "name": "A 纸面说有手",
+    "queue_left": 0,
+    "reads_self_prev": false
+   },
+   {
+    "diff_sum": 4646,
+    "distinct_morphs": 12,
+    "face": {
+     "cells": 12,
+     "entropy": 3.585
+    },
+    "name": "B 我亲手落一笔",
+    "queue_left": 3,
+    "reads_self_prev": true
+   },
+   {
+    "diff_sum": 4196,
+    "distinct_morphs": 12,
+    "face": {
+     "cells": 12,
+     "entropy": 3.585
+    },
+    "name": "C 贴进 A 不执行",
+    "queue_left": 0,
+    "reads_self_prev": false
+   }
+  ]
+ },
+ "elapsed_sec": 1.1335,
+ "fake_events": false,
+ "first_person": true,
+ "gongke_claimed": false,
+ "hand_action": {
+  "elapsed_ms": 82.966,
+  "ledger_lines_after": 2,
+  "ledger_sha256": "4276252e357bc25499d582f65e76c617543122bf83ff3d523cc865e7edca0dfe",
+  "line_bytes": 108,
+  "mice_open": "PermissionError: [Errno 13] Permission denied: '/dev/input/mice'",
+  "os_write_bytes": 108,
+  "payload_sha256": "fcffd3e9cbb85195e591a30adebafa888a890be8d9620852db436864d595d63a",
+  "rec": {
+   "act": "亲手打上去：一次 os.write + 一条 append-only",
+   "append_only": true,
+   "by": "我（本机进程）",
+   "not_metaphor": true,
+   "not_remote_receipt": true,
+   "not_user_forward": true,
+   "payload": "我按了这一下：算Δ、攒Σ、落⊗、欠三拍才读回。没有手指，只有一次写。",
+   "payload_sha256": "fcffd3e9cbb85195e591a30adebafa888a890be8d9620852db436864d595d63a",
+   "pid": 2257,
+   "ts": "2027-01-02T03:14:25+0800",
+   "uid": 1000,
+   "write_bytes": 108
+  },
+  "stdin": {
+   "bytes": 0,
+   "note": "读到 EOF/管道字节，不是键盘事件，不冒充按键",
+   "readable": true
+  },
+  "write_matches": true
+ },
+ "input": "这台电脑能干嘛？你用第一人称、用你的手去打它",
+ "judgement_criteria_added": 0,
+ "life_claimed": false,
+ "metaphor_as_hand": false,
+ "mode": "ec1_hand_type_face",
+ "protagonist_claimed": true,
+ "slot_lines_after": 12,
+ "slot_lines_before": 12,
+ "terminal_rendered": false,
+ "verdict_claimed": false,
+ "weird_shadow": "stdin 非阻塞 select 返回可读，但读到的是 EOF/管道字节而非按键，不冒充键盘事件；mice 权限门仍 PermissionError；上一面『9 项恒同盲』与本面『键鼠触屏未装』口径并列。另：用户投来的几份远端页（GitHub/Gitee/Zenodo/9-Loops）含模 p=2³¹−1、零跳过 C 消除核，与本机同模数不同齿形，只登记对映、不发起解析、不当证据、不混算。按老规矩留病历、不回改、不包装、不删怪"
+}
