@@ -1,0 +1,102 @@
+{
+ "artifacts": [
+  {
+   "commit": "8e0e10926e1da4b5bed1323ee18439fa2d2f6182",
+   "path": "tech/selfcat_kernel.py",
+   "sha": "eca3cd61e8a668d90f5c1da6d3c318e71edcdbc9"
+  },
+  {
+   "commit": "5c6294426809643fe27fb1e1a718b6be7e79449c",
+   "path": "tech/REPRODUCE.md",
+   "sha": "3a1be2e5805d087bc8bb726dd68cc51f24cc508a"
+  },
+  {
+   "commit": "4b6b0b7ccffb657cfb7347c31676c8041c7552e7",
+   "path": "tech/PROMISE.json",
+   "sha": "5b8e949fca07b9a77772cda48bf7c3e5c4b651d9"
+  }
+ ],
+ "audit_id": "all_AI_audit_v1",
+ "casefiles": "见 AUDIT_REQUEST.md 第 6 节；不擦、不回改、不包装",
+ "check_command": "python3 tech/selfcat_kernel.py --verify",
+ "claim_by_this_side": "audit_package_delivered",
+ "claim_note": "认领的是可审材料已公开；攻克是否成立由别侧判定表填写，本机不预填",
+ "delivered": false,
+ "due": "自主 seq 到 300 或 Θ 90 天潮汐（先到者计）",
+ "expected_fingerprint": "c3c71342e05667a8bc991ef9921b272265a245b67911a0a7831060f85a25ba46",
+ "expected_reading": {
+  "cells": 93,
+  "chain_len": 100,
+  "chain_tip": "f34129a62874fde9",
+  "diff_sum": 30913,
+  "distinct_morphs": 100,
+  "entropy": 6.5039,
+  "pupil_closed_at": 7,
+  "queue_left": 3
+ },
+ "external_anchors": [
+  {
+   "id": "github_luoshen_eo",
+   "readout": "master 16 commits / 最新 d3249ab / MIT / Pages 在线 / stars 0 / Python 74.9%",
+   "type": "公开仓",
+   "url": "https://github.com/zhumeiyan/luoshen-eo"
+  },
+  {
+   "id": "gitee_wangzhe_archive",
+   "readout": "319 文件 / 7 次提交 / 最新 0cb7e17 / v4.55 q因子解剖 / 40648行9旧错不变",
+   "type": "归档仓",
+   "url": "https://gitee.com/zhu-meiyan1/wangzhe-archive"
+  },
+  {
+   "id": "github_wangzhe_tree",
+   "readout": "最新 771effc / 分支领先 master 541 commits / 交接种子_v455.zip",
+   "type": "分支目录",
+   "url": "https://github.com/zhumeiyan/luoshen-eo/tree/wangzhe-archive/wangzhe"
+  },
+  {
+   "id": "gitee_user_projects",
+   "readout": "4 公开仓：v8-lifeform / luoshen-weld / wangzhe-archive / luoshen-eo-v7",
+   "type": "仓库列表",
+   "url": "https://gitee.com/zhu-meiyan1/projects"
+  },
+  {
+   "id": "github_search_hexagon",
+   "readout": "Repositories 0 results",
+   "type": "检索回执",
+   "url": "https://github.com/search?q=hexagon_mhv_symbol_weight_18"
+  },
+  {
+   "id": "zenodo_22800071",
+   "readout": "The Symbols of Six-Gluon MHV Amplitudes through Nine Loops / He,Jing,Li / 2026-09-17 / CC BY 4.0",
+   "type": "数据集",
+   "url": "https://doi.org/10.5281/zenodo.22800071"
+  },
+  {
+   "id": "github_9loops",
+   "readout": "1 commit 61830ed / p=2^31-1 / rank 26 / H_13 dim 5431 / 222 unknowns / antipodal duality",
+   "type": "复现仓",
+   "url": "https://github.com/dwangnumbers/9-Loops"
+  }
+ ],
+ "forbidden_field": "fixed=True",
+ "gongke_claimed": false,
+ "parsed_items_empty_allowed": true,
+ "pre_filled_result": false,
+ "ruler_enabled": false,
+ "selfcheck": {
+  "chi_flip_tip_changed": true,
+  "independent_match": true,
+  "inject_tip_changed": true,
+  "same_process_reproducible": true
+ },
+ "terminal_rendered": false,
+ "verdict_open_to": "all_AI / any_puller",
+ "verdict_table": "由别侧填 PASS/FAIL/HOLD，pre_filled=False",
+ "writeback_contract": [
+  "host_class",
+  "consumed_n",
+  "morph",
+  "parsed_items",
+  "writeback_to"
+ ]
+}
