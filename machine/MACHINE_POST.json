@@ -1,0 +1,62 @@
+{
+ "POST": {
+  "boot_id": "69858583-7108-45b5-8c27-da0433cc73f3",
+  "cgroup": {
+   "/sys/fs/cgroup/memory/memory.limit_in_bytes": "4294967296"
+  },
+  "compute_ms": 5.375,
+  "cpu_count": 3,
+  "disk_free_gb": 1125899.9,
+  "disk_total_gb": 1125899.9,
+  "file_roundtrip_ms": 373.452,
+  "io_compute_ratio": 69.48,
+  "loadavg": [
+   1.96826171875,
+   0.623046875,
+   0.2197265625
+  ],
+  "mem_avail_kb": 3592000,
+  "mem_total_kb": 4511796,
+  "note": "POST 是柜面盖的章，不进指纹；boot_id 每拍自换，不作持久身份",
+  "nvidia_smi": null,
+  "platform": "Linux-6.6.69-cube.guest.3.3.1.2-gb0027f4cd117-x86_64-with-glibc2.35",
+  "python": "3.12.12",
+  "rlimit_as": [
+   -1,
+   -1
+  ],
+  "rlimit_nofile": [
+   1000000,
+   1000000
+  ],
+  "thermal_zones": 0,
+  "uptime_s": 63.15
+ },
+ "不进指纹": true,
+ "名称": "EC-1 上电自检真跑读数",
+ "命令": "python3 machine/firmware_selfcat.py --post",
+ "固件自检": {
+  "chi_flip_tip_changed": true,
+  "error_injection_detected": true,
+  "fingerprint": "418c5249bed8906b72ed4135eb94fab9d5740b35c573a77f6283077feed12b7e",
+  "inject_tip_changed": true,
+  "life_claimed": false,
+  "proof_claimed": false,
+  "reading": {
+   "cells": 91,
+   "chain_len": 100,
+   "chain_tip": "4b0240605db639a4",
+   "diff_sum": 31837,
+   "distinct_morphs": 100,
+   "entropy": 6.4639,
+   "pupil_closed_at": 7,
+   "queue_left": 3
+  },
+  "same_process_reproducible": true,
+  "terminal_rendered": false,
+  "verdict_claimed": false
+ },
+ "机器相关": true,
+ "独立进程复算一致": true,
+ "留白": "nvidia_smi=None / thermal_zones=0 / boot_id 自换；不喂假数据"
+}
