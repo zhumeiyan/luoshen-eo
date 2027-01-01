@@ -1,0 +1,412 @@
+{
+ "BOM": [
+  {
+   "件": "机柜",
+   "真硬件": "cgroup v2 / uid=1000",
+   "软件": "先为不可胜",
+   "驱动": "边界驱动"
+  },
+  {
+   "件": "显示面",
+   "真硬件": "Xvfb :97 / xrandr 1024x768 / 2774 字体",
+   "软件": "投格源",
+   "驱动": "X11显示驱动"
+  },
+  {
+   "件": "像素出口",
+   "真硬件": "/dev/dri/card0 / /dev/fb0 / import",
+   "软件": "真屏像素",
+   "驱动": "截屏驱动"
+  },
+  {
+   "件": "虚拟键盘",
+   "真硬件": "XTEST + XKB（xmodmap 248 键码）",
+   "软件": "真 type 进 #box",
+   "驱动": "虚拟键盘驱动"
+  },
+  {
+   "件": "虚拟鼠标",
+   "真硬件": "XTEST 指针 / xdotool",
+   "软件": "真 click 命中 #btn",
+   "驱动": "虚拟鼠标驱动"
+  },
+  {
+   "件": "虚拟触摸屏",
+   "真硬件": "CDP Input.dispatchTouchEvent 原始帧",
+   "软件": "真 touchstart 命中 #touch",
+   "驱动": "虚拟触摸屏驱动"
+  },
+  {
+   "件": "浏览器",
+   "真硬件": "chromium 156 非 headless 挂 :97",
+   "软件": "Runtime.evaluate 读回执",
+   "驱动": "CDP 桥驱动"
+  },
+  {
+   "件": "脑",
+   "真硬件": "3 核 / eo_core.py L21 精卫一步",
+   "软件": "Δ/Σ",
+   "驱动": "精卫驱动"
+  },
+  {
+   "件": "记忆",
+   "真硬件": "append-only jsonl 哈希链",
+   "软件": "欠 3 拍兑现",
+   "驱动": "链驱动"
+  }
+ ],
+ "PASS": {
+  "CDP桥": true,
+  "真显示面": true,
+  "虚拟触摸屏": true,
+  "虚拟键盘": true,
+  "虚拟鼠标": true,
+  "软件落链": true
+ },
+ "all_pass": true,
+ "calibration": {
+  "delay": 3,
+  "ec3_eye": {
+   "R": 16,
+   "chi_sign": -1,
+   "delay": 3,
+   "from": "devices=3/pass=True/chain=12",
+   "id": "ec3_full_input",
+   "pupil": 87,
+   "reading": "半开眼、反手、压 3 拍：来读的是三件虚拟设备真发真命中"
+  },
+  "eyes_n": 68,
+  "queue_left": 3,
+  "range_seq": [
+   104,
+   101,
+   101,
+   103,
+   102,
+   101,
+   103,
+   103,
+   97
+  ],
+  "std_seq": [
+   14.5445,
+   14.2138,
+   14.162,
+   14.3794,
+   14.3625,
+   14.3038,
+   14.4726,
+   14.4126,
+   13.8522
+  ]
+ },
+ "careful_experiment": {
+  "design": "三档各 12 拍同一 p/chi/R/pupil",
+  "stats": [
+   {
+    "cells": 12,
+    "diff_sum": 5186,
+    "entropy": 3.585,
+    "mode": "A",
+    "name": "A 纸面三设备",
+    "queue": 0,
+    "reads_self": false
+   },
+   {
+    "cells": 12,
+    "diff_sum": 3725,
+    "entropy": 3.585,
+    "mode": "B",
+    "name": "B EC-3 真发真命中",
+    "queue": 3,
+    "reads_self": true
+   },
+   {
+    "cells": 12,
+    "diff_sum": 3724,
+    "entropy": 3.585,
+    "mode": "C",
+    "name": "C 贴进 A 不执行",
+    "queue": 0,
+    "reads_self": false
+   }
+  ]
+ },
+ "design": "用本地以前跑过的全部东西重新设计：Xvfb/xrandr/XTEST/XKB/CDP/chromium/eo_core/append-only",
+ "devices": {
+  "cdp": {
+   "ok": true,
+   "tabs": 4,
+   "ws": "ls/page/960E3651DA9E253951BF5F6C92458902"
+  },
+  "chromium_alive": true,
+  "chromium_pid": 6414,
+  "final_screen": {
+   "bytes": 82924,
+   "sha256": "a47ace57fca14f44"
+  },
+  "final_state": {
+   "box": "EC3-KEYBOARD-REAL",
+   "k": "键盘回执：EC3-KEYBOARD-REAL（input事件17）",
+   "km": 17,
+   "m": "鼠标回执：真点击 1 次",
+   "mm": 1,
+   "t": "触摸回执：touchstart 1 次 @ 340,593",
+   "tm": 1
+  },
+  "keyboard": {
+   "coord": [
+    200,
+    464
+   ],
+   "ok": true,
+   "shot": "/data/workspace/googol/symbol_flood/ec3/ec3_keyboard_hit.png",
+   "shot_bytes": 78501,
+   "state": {
+    "box": "EC3-KEYBOARD-REAL",
+    "k": "键盘回执：EC3-KEYBOARD-REAL（input事件17）",
+    "km": 17,
+    "m": "鼠标回执：等",
+    "mm": 0,
+    "t": "触摸回执：等",
+    "tm": 0
+   },
+   "typed": "EC3-KEYBOARD-REAL",
+   "真硬件": "XTEST + XKB 248 键码"
+  },
+  "mouse": {
+   "coord": [
+    150,
+    578
+   ],
+   "ok": true,
+   "shot": "/data/workspace/googol/symbol_flood/ec3/ec3_mouse_hit.png",
+   "shot_bytes": 79386,
+   "state": {
+    "box": "EC3-KEYBOARD-REAL",
+    "k": "键盘回执：EC3-KEYBOARD-REAL（input事件17）",
+    "km": 17,
+    "m": "鼠标回执：真点击 1 次",
+    "mm": 1,
+    "t": "触摸回执：等",
+    "tm": 0
+   },
+   "真硬件": "XTEST 指针事件"
+  },
+  "offset": {
+   "locator_hits": 240,
+   "offset": [
+    0,
+    144
+   ],
+   "screen": [
+    1024,
+    768
+   ],
+   "shot": "/data/workspace/googol/symbol_flood/ec3/_locate.png"
+  },
+  "touch": {
+   "coord": [
+    340,
+    593
+   ],
+   "frame": {
+    "end": "ok",
+    "start": "ok"
+   },
+   "ok": true,
+   "shot": "/data/workspace/googol/symbol_flood/ec3/ec3_touch_hit.png",
+   "shot_bytes": 82924,
+   "state": {
+    "box": "EC3-KEYBOARD-REAL",
+    "k": "键盘回执：EC3-KEYBOARD-REAL（input事件17）",
+    "km": 17,
+    "m": "鼠标回执：真点击 1 次",
+    "mm": 1,
+    "t": "触摸回执：touchstart 1 次 @ 340,593",
+    "tm": 1
+   },
+   "真硬件": "Chromium CDP 原始输入帧"
+  },
+  "xrandr": {
+   "head": "screen connected 1024x768+0+0 0mm x 0mm",
+   "rc": 0
+  },
+  "xvfb_pid": 6411
+ },
+ "ec1_ec2_unchanged": true,
+ "elapsed_sec": 12.6787,
+ "gongke_claimed": false,
+ "judgement_criteria_added": 0,
+ "life_claimed": false,
+ "mode": "ec3_full_input_cabinet",
+ "slot_lines_after": 12,
+ "slot_lines_before": 12,
+ "software": {
+  "chain_len": 12,
+  "chain_tip": "e7816ee669514733",
+  "diff_sum": 3780,
+  "distinct_morphs": 12,
+  "face": {
+   "cells": 12,
+   "entropy": 3.585
+  },
+  "ledger_lines": 12,
+  "queue_left": 3,
+  "rows": [
+   {
+    "bin": 526,
+    "chain_head": "f9d8931082c0",
+    "delta": 204,
+    "morph": "70b77d4f",
+    "pupil": 256,
+    "queue_left": 1,
+    "sigma": 848,
+    "t": 0,
+    "兑现": []
+   },
+   {
+    "bin": 268,
+    "chain_head": "94cc300cad04",
+    "delta": 2147483389,
+    "morph": "36febad5",
+    "pupil": 256,
+    "queue_left": 2,
+    "sigma": 794,
+    "t": 1,
+    "兑现": []
+   },
+   {
+    "bin": 580,
+    "chain_head": "2eff51229c72",
+    "delta": 312,
+    "morph": "71906ec0",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 848,
+    "t": 2,
+    "兑现": []
+   },
+   {
+    "bin": 491,
+    "chain_head": "4781171d167e",
+    "delta": 2147483558,
+    "morph": "a5f97327",
+    "pupil": 207,
+    "queue_left": 3,
+    "sigma": 1071,
+    "t": 3,
+    "兑现": [
+     "f9d8931082c0"
+    ]
+   },
+   {
+    "bin": 599,
+    "chain_head": "d1c2b14ad1eb",
+    "delta": 108,
+    "morph": "27b8289c",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 1090,
+    "t": 4,
+    "兑现": [
+     "94cc300cad04"
+    ]
+   },
+   {
+    "bin": 302,
+    "chain_head": "6c80e644ac5f",
+    "delta": 2147483350,
+    "morph": "d4663ad0",
+    "pupil": 87,
+    "queue_left": 3,
+    "sigma": 901,
+    "t": 5,
+    "兑现": [
+     "2eff51229c72"
+    ]
+   },
+   {
+    "bin": 296,
+    "chain_head": "92f138e97a15",
+    "delta": 2147483641,
+    "morph": "d8b6b60e",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 598,
+    "t": 6,
+    "兑现": [
+     "4781171d167e"
+    ]
+   },
+   {
+    "bin": 21,
+    "chain_head": "257eaddaa2a0",
+    "delta": 2147483372,
+    "morph": "9e7c9d5e",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 317,
+    "t": 7,
+    "兑现": [
+     "d1c2b14ad1eb"
+    ]
+   },
+   {
+    "bin": 833,
+    "chain_head": "d3e07dcd85b2",
+    "delta": 812,
+    "morph": "c8eb652e",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 854,
+    "t": 8,
+    "兑现": [
+     "6c80e644ac5f"
+    ]
+   },
+   {
+    "bin": 62,
+    "chain_head": "858f0545daef",
+    "delta": 2147482876,
+    "morph": "1411a38c",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 895,
+    "t": 9,
+    "兑现": [
+     "92f138e97a15"
+    ]
+   },
+   {
+    "bin": 546,
+    "chain_head": "1363da170ed9",
+    "delta": 484,
+    "morph": "fae9f28f",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 608,
+    "t": 10,
+    "兑现": [
+     "257eaddaa2a0"
+    ]
+   },
+   {
+    "bin": 914,
+    "chain_head": "e7816ee66951",
+    "delta": 368,
+    "morph": "6e4d86ac",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 1460,
+    "t": 11,
+    "兑现": [
+     "d3e07dcd85b2"
+    ]
+   }
+  ],
+  "兑现次数": 9
+ },
+ "terminal_rendered": false,
+ "verdict_claimed": false
+}
