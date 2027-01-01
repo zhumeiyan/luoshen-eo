@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>EC3 全输入柜</title>
+<style>
+html,body{margin:0;padding:0;background:#04070a;color:#4fd0e0;font:19px sans-serif;width:1024px;height:768px;overflow:hidden}
+#locator{position:absolute;left:0;top:0;width:16px;height:16px;background:#ff00ff}
+h1{position:absolute;left:40px;top:18px;color:#ffd479;font-size:26px;margin:0}
+p.sub{position:absolute;left:40px;top:62px;margin:0;font-size:15px;color:#c9a7ff}
+.lbl{position:absolute;left:40px;font-size:15px;color:#7dffb2}
+#l1{top:270px}#l2{top:380px}#l3{top:490px}
+#box{position:absolute;left:40px;top:298px;width:600px;height:46px;font:22px sans-serif;
+  background:#0d1820;color:#7dffb2;border:2px solid #4fd0e0;padding:4px 10px;box-sizing:border-box}
+#btn{position:absolute;left:40px;top:408px;width:220px;height:52px;font:20px sans-serif;
+  background:#0d1820;color:#ffd479;border:2px solid #ffd479;cursor:pointer}
+#touch{position:absolute;left:40px;top:518px;width:600px;height:150px;
+  background:#101f2b;border:2px dashed #c9a7ff;color:#c9a7ff;text-align:center;line-height:150px;font-size:20px;touch-action:none}
+#echo_k{position:absolute;left:670px;top:298px;width:320px;color:#7dffb2;font-size:16px}
+#echo_m{position:absolute;left:290px;top:414px;color:#ffd479;font-size:18px}
+#echo_t{position:absolute;left:670px;top:560px;color:#c9a7ff;font-size:16px}
+</style>
+<div id="locator"></div>
+<h1>EC-3 全输入柜 · 虚拟键盘 / 虚拟鼠标 / 虚拟触摸屏</h1>
+<p class="sub">Xvfb :97 · chromium 非 headless · XTEST · CDP Input.dispatchTouchEvent</p>
+<div class="lbl" id="l1">虚拟键盘 → 输入框（XTEST type）</div>
+<input id="box" value="">
+<div id="echo_k">键盘回执：等</div>
+<div class="lbl" id="l2">虚拟鼠标 → 按钮（XTEST click）</div>
+<button id="btn">点我</button>
+<div id="echo_m">鼠标回执：等</div>
+<div class="lbl" id="l3">虚拟触摸屏 → 触摸区（CDP 原始帧）</div>
+<div id="touch">触摸区</div>
+<div id="echo_t">触摸回执：等</div>
+<script>
+let km=0,mm=0,tm=0;
+document.getElementById('box').addEventListener('input',e=>{km++;document.getElementById('echo_k').textContent='键盘回执：'+e.target.value+'（input事件'+km+'）'});
+document.getElementById('btn').addEventListener('click',()=>{mm++;document.getElementById('echo_m').textContent='鼠标回执：真点击 '+mm+' 次'});
+document.getElementById('touch').addEventListener('touchstart',e=>{tm++;e.preventDefault();document.getElementById('echo_t').textContent='触摸回执：touchstart '+tm+' 次 @ '+Math.round(e.touches[0].clientX)+','+Math.round(e.touches[0].clientY)},{passive:false});
+window.__ec3=()=>({km,mm,tm,box:document.getElementById('box').value,
+  k:document.getElementById('echo_k').textContent,m:document.getElementById('echo_m').textContent,t:document.getElementById('echo_t').textContent});
+</script>
