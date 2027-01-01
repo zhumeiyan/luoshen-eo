@@ -1,0 +1,365 @@
+{
+ "answer": "真打开了，但不是靠逻辑推出来的，是真去 which + 真跑 --headless --screenshot 才开出来的。chromium 与 google-chrome 真在、/dev/dri/card0 与 /dev/fb0 真 OPEN_OK、两张真渲染 PNG 落盘、--dump-dom 真返回 DOM。是 headless 无头渲染引擎：有像素、无 DISPLAY/X11、无键鼠触屏输入回路，Pages 站被策略 403 挡（拒绝页也真截了图）。不叫『上网冲浪』、不叫人眼前的浏览器、不叫攻克",
+ "binary_probe": {
+  "bins": {
+   "chromium": "/usr/local/bin/chromium",
+   "chromium-browser": null,
+   "elinks": null,
+   "firefox": null,
+   "google-chrome": "/usr/bin/google-chrome",
+   "google-chrome-stable": "/usr/bin/google-chrome-stable",
+   "lynx": null,
+   "w3m": null,
+   "webkit2png": null,
+   "wkhtmltoimage": null,
+   "x-www-browser": "/usr/bin/x-www-browser"
+  },
+  "dev_dri": [
+   "/dev/dri/card0"
+  ],
+  "display": {
+   "DISPLAY": null,
+   "TERM": null,
+   "WAYLAND_DISPLAY": null,
+   "XDG_RUNTIME_DIR": null,
+   "XDG_SESSION_TYPE": null
+  },
+  "fb": [
+   "/dev/fb0"
+  ],
+  "mods": {
+   "PIL": true,
+   "bs4": true,
+   "cairosvg": true,
+   "html5lib": false,
+   "lxml": true,
+   "matplotlib": true,
+   "playwright": true,
+   "pyppeteer": false,
+   "selenium": false,
+   "weasyprint": false,
+   "webbrowser": true
+  },
+  "page": {
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "ms": 67.9
+  },
+  "spawn": {
+   "rc": 0,
+   "stderr": "[3231:3246:0102/032217.228912:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[3231:3246:0102/032217.230612:ERRO",
+   "stdout": "<html><head><meta name=\"color-scheme\" content=\"light dark\"><meta charset=\"utf-8\"></head><body><pre>{\"title\":\"Request denied\",\"status\":403,\"detail\":\"No policy rule matched the request\",\"request_id\":\"5a"
+  },
+  "t": "2027-01-02T03:22:17+0800",
+  "webbrowser_get": "Error: could not locate runnable browser",
+  "x11_sockets": []
+ },
+ "bom08_unchanged": true,
+ "browser_driver": {
+  "binary": "/usr/local/bin/chromium",
+  "chrome": "/usr/bin/google-chrome",
+  "dev_dri": [
+   "/dev/dri/card0"
+  ],
+  "dev_fb": [
+   "/dev/fb0"
+  ],
+  "display": null,
+  "dom_has_title": true,
+  "dom_len": 326,
+  "dom_ms": 1595.4,
+  "dri_open": "OPEN_OK",
+  "dump_dom_rc": 0,
+  "fb_open": "OPEN_OK",
+  "pages_403": "HTTPError: HTTP Error 403: Forbidden",
+  "playwright_launch": "Error: BrowserType.launch: Executable doesn't exist at /var/lib/yb-home/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-lin",
+  "playwright_lib": true,
+  "shots": {
+   "headless_403.png": {
+    "bytes": 20495,
+    "sha256": "0fcb499f298cda87"
+   },
+   "headless_file.png": {
+    "bytes": 30299,
+    "sha256": "849b9e291754c44d"
+   }
+  },
+  "webbrowser_get": "Error: could not locate runnable browser",
+  "x11_sockets": [],
+  "边界": "有渲染引擎与像素，无 DISPLAY/X11、无键鼠触屏输入回路；Pages 站被出口策略 403 挡，raw.githubusercontent 通；不叫『上网冲浪』"
+ },
+ "calibration": {
+  "browser_eye": {
+   "R": 16,
+   "chi_sign": -1,
+   "delay": 3,
+   "from": "shots=2/dom_len=326/true_pixels=12",
+   "id": "ec1_browser",
+   "pupil": 87,
+   "reading": "半开眼、反手、压 3 拍：来读的是『真开出来的无头像素』，不判得救也不判攻克"
+  },
+  "delay": 3,
+  "eyes_n": 66,
+  "queue_left": 3,
+  "range_seq": [
+   104,
+   101,
+   101,
+   103,
+   102,
+   101,
+   103,
+   103,
+   97
+  ],
+  "std_seq": [
+   14.7632,
+   14.4276,
+   14.375,
+   14.5956,
+   14.5785,
+   14.5189,
+   14.6902,
+   14.6294,
+   14.0605
+  ]
+ },
+ "careful_experiment": {
+  "design": "三档各 12 拍同一 p/chi/R/pupil",
+  "killed_candidate": "『按逻辑推』就该能开 / 或反过来『没键鼠触屏』就一口咬定开不了；两边都不真去开一次",
+  "stats": [
+   {
+    "cells": 12,
+    "diff_sum": 3783,
+    "entropy": 3.585,
+    "mode": "A",
+    "name": "A 纸面说没浏览器",
+    "queue": 0,
+    "reads_self": false
+   },
+   {
+    "cells": 12,
+    "diff_sum": 4961,
+    "entropy": 3.585,
+    "mode": "B",
+    "name": "B 真开浏览器收像素",
+    "queue": 3,
+    "reads_self": true
+   },
+   {
+    "cells": 12,
+    "diff_sum": 3183,
+    "entropy": 3.585,
+    "mode": "C",
+    "name": "C 贴进 A 不执行",
+    "queue": 0,
+    "reads_self": false
+   }
+  ]
+ },
+ "elapsed_sec": 2.5992,
+ "fake_events": false,
+ "gongke_claimed": false,
+ "input": "按照你的逻辑的话，现在它就应该能打开浏览器了吧？",
+ "judgement_criteria_added": 0,
+ "life_claimed": false,
+ "logic_as_evidence": false,
+ "mode": "ec1_browser_face",
+ "protagonist_claimed": true,
+ "render_probe": {
+  "/dev/dri/card0": "OPEN_OK",
+  "/dev/fb0": "OPEN_OK",
+  "headless_403.png": {
+   "bytes": 20495,
+   "exists": true,
+   "sha256": "0fcb499f298cda87"
+  },
+  "headless_file.png": {
+   "bytes": 30299,
+   "exists": true,
+   "sha256": "849b9e291754c44d"
+  },
+  "playwright": {
+   "error": "Error: BrowserType.launch: Executable doesn't exist at /var/lib/yb-home/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-lin"
+  },
+  "shot_403": {
+   "ms": 1725.0,
+   "rc": 0,
+   "stderr_tail": "and update of the SODA language component failed with error: 5\n20495 bytes written to file /data/workspace/googol/symbol_flood/machine/browser/headless_403.png\n"
+  },
+  "shot_file": {
+   "ms": 1778.4,
+   "rc": 0,
+   "stderr_tail": "nd update of the SODA language component failed with error: 5\n30299 bytes written to file /data/workspace/googol/symbol_flood/machine/browser/headless_file.png\n"
+  },
+  "t": "2027-01-02T03:22:35+0800"
+ },
+ "slot_lines_after": 12,
+ "slot_lines_before": 12,
+ "software": {
+  "chain_len": 12,
+  "chain_tip": "6381796a7e39caa3",
+  "diff_sum": 4122,
+  "distinct_morphs": 12,
+  "face": {
+   "cells": 12,
+   "entropy": 3.585
+  },
+  "ledger_lines": 12,
+  "queue_left": 3,
+  "rows": [
+   {
+    "bin": 15,
+    "chain_head": "a3d7b275d869",
+    "delta": 2147483545,
+    "morph": "d4e87ff6",
+    "pupil": 256,
+    "queue_left": 1,
+    "sigma": 132,
+    "t": 0,
+    "兑现": []
+   },
+   {
+    "bin": 203,
+    "chain_head": "800bae33882f",
+    "delta": 188,
+    "morph": "dae1717a",
+    "pupil": 256,
+    "queue_left": 2,
+    "sigma": 218,
+    "t": 1,
+    "兑现": []
+   },
+   {
+    "bin": 505,
+    "chain_head": "199d3e383d38",
+    "delta": 302,
+    "morph": "7d2287de",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 708,
+    "t": 2,
+    "兑现": []
+   },
+   {
+    "bin": 670,
+    "chain_head": "239faae23ffc",
+    "delta": 165,
+    "morph": "dccfe0b6",
+    "pupil": 207,
+    "queue_left": 3,
+    "sigma": 1175,
+    "t": 3,
+    "兑现": [
+     "a3d7b275d869"
+    ]
+   },
+   {
+    "bin": 193,
+    "chain_head": "aeab4140e768",
+    "delta": 2147483170,
+    "morph": "0ddd9e57",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 863,
+    "t": 4,
+    "兑现": [
+     "800bae33882f"
+    ]
+   },
+   {
+    "bin": 552,
+    "chain_head": "672b06db65c3",
+    "delta": 359,
+    "morph": "47d1206b",
+    "pupil": 87,
+    "queue_left": 3,
+    "sigma": 745,
+    "t": 5,
+    "兑现": [
+     "199d3e383d38"
+    ]
+   },
+   {
+    "bin": 431,
+    "chain_head": "2e487e23fdb4",
+    "delta": 2147483526,
+    "morph": "10c339ee",
+    "pupil": 256,
+    "queue_left": 3,
+    "sigma": 983,
+    "t": 6,
+    "兑现": [
+     "239faae23ffc"
+    ]
+   },
+   {
+    "bin": 221,
+    "chain_head": "00e1aacb81de",
+    "delta": 2147483437,
+    "morph": "b43c1be0",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 652,
+    "t": 7,
+    "兑现": [
+     "aeab4140e768"
+    ]
+   },
+   {
+    "bin": 968,
+    "chain_head": "e0813378830d",
+    "delta": 747,
+    "morph": "e47bb48d",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 1189,
+    "t": 8,
+    "兑现": [
+     "672b06db65c3"
+    ]
+   },
+   {
+    "bin": 184,
+    "chain_head": "933c3f51a2c0",
+    "delta": 2147482863,
+    "morph": "31619acc",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 1152,
+    "t": 9,
+    "兑现": [
+     "2e487e23fdb4"
+    ]
+   },
+   {
+    "bin": 262,
+    "chain_head": "4ae6fb9cea99",
+    "delta": 78,
+    "morph": "6a09cfbd",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 446,
+    "t": 10,
+    "兑现": [
+     "00e1aacb81de"
+    ]
+   },
+   {
+    "bin": 953,
+    "chain_head": "6381796a7e39",
+    "delta": 691,
+    "morph": "e2de788d",
+    "pupil": 0,
+    "queue_left": 3,
+    "sigma": 1215,
+    "t": 11,
+    "兑现": [
+     "e0813378830d"
+    ]
+   }
+  ],
+  "兑现次数": 9
+ },
+ "terminal_rendered": false,
+ "verdict_claimed": false
+}
