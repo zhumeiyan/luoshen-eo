@@ -1,0 +1,44 @@
+{
+ "bins": {
+  "Xephyr": null,
+  "Xorg": null,
+  "Xvfb": "/usr/bin/Xvfb",
+  "fbi": null,
+  "fbset": null,
+  "import": "/usr/bin/import",
+  "scrot": null,
+  "weston": null,
+  "wmctrl": "/usr/bin/wmctrl",
+  "x11vnc": "/usr/bin/x11vnc",
+  "xdotool": "/usr/bin/xdotool",
+  "xrandr": "/usr/bin/xrandr",
+  "xset": "/usr/bin/xset",
+  "xvfb-run": "/usr/bin/xvfb-run",
+  "xwd": null
+ },
+ "chromium_version": "Chromium 156.0.8069.0",
+ "fb0_write": "OPEN_OK",
+ "font_count": 2774,
+ "fonts": [
+  "/usr/share/fonts/X11/util/map-JISX0201.1976-0",
+  "/usr/share/fonts/X11/misc/10x20-ISO8859-1.pcf.gz",
+  "/usr/share/fonts/X11/misc/10x20-ISO8859-10.pcf.gz",
+  "/usr/share/fonts/X11/misc/10x20-ISO8859-11.pcf.gz",
+  "/usr/share/fonts/X11/misc/10x20-ISO8859-13.pcf.gz"
+ ],
+ "mods": {
+  "PIL": true,
+  "Xlib": false,
+  "mss": false,
+  "playwright": true,
+  "pyautogui": false,
+  "pynput": false,
+  "pyvirtualdisplay": false,
+  "selenium": false
+ },
+ "x11_sockets": [],
+ "xvfb_probe": {
+  "ms": 704.6,
+  "rc": "TIMEOUT(说明真在跑)"
+ }
+}
