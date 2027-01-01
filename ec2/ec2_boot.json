@@ -1,0 +1,71 @@
+{
+ "chromium": {
+  "alive": true,
+  "display": ":99",
+  "headless": false,
+  "pid": 4499
+ },
+ "cleanup": {
+  "Xvfb": 0,
+  "chromium": 0
+ },
+ "playwright": {
+  "echo": "我打进来：EC2-PLAYWRIGHT",
+  "ms": 3120.5,
+  "ok": true,
+  "title": "EC2 有面柜"
+ },
+ "playwright_x11.png": {
+  "bytes": 28534
+ },
+ "t": "2027-01-02T03:26:17+0800",
+ "wmctrl": {
+  "rc": 1,
+  "windows": ""
+ },
+ "x11_screen": {
+  "bytes": 40272,
+  "err": "",
+  "rc": 0,
+  "sha256": "45fdd6100b461de8"
+ },
+ "x11_socket": true,
+ "xdotool_steps": [
+  {
+   "err": "",
+   "out": "",
+   "rc": 1,
+   "step": "search"
+  },
+  {
+   "err": "",
+   "out": "",
+   "rc": 0,
+   "step": "mouse_click"
+  },
+  {
+   "err": "",
+   "out": "",
+   "rc": 0,
+   "step": "type"
+  },
+  {
+   "err": "",
+   "out": "",
+   "rc": 0,
+   "step": "key_return"
+  }
+ ],
+ "xrandr": {
+  "head": "Screen 0: minimum 1 x 1, current 1024 x 768, maximum 1024 x 768 | screen connected 1024x768+0+0 0mm x 0mm |    1024x768       0.00*  | ",
+  "rc": 0
+ },
+ "xset": {
+  "head": "Keyboard Control: |   auto repeat:  on    key click percent:  0    LED mask:  00000000 |   XKB indicators: |     00: Caps Lock:   off    01: Num Lock:    off    02: Scroll Lock: off |     03: Compose:     off    04: Kana:       ",
+  "rc": 0
+ },
+ "xvfb": {
+  "alive": true,
+  "pid": 4490
+ }
+}
