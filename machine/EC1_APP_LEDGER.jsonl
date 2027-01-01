@@ -1,0 +1,12 @@
+{"bin": 235, "chain_head": "1918c52bbecd", "delta": 2147483047, "morph": "dc6a167d", "pupil": 256, "queue_left": 1, "sigma": 1070, "t": 0, "兑现": []}
+{"bin": 881, "chain_head": "057dc312bc90", "delta": 646, "morph": "a3e7f732", "pupil": 256, "queue_left": 2, "sigma": 1116, "t": 1, "兑现": []}
+{"bin": 456, "chain_head": "7711efcbf5f4", "delta": 2147483222, "morph": "21de6b55", "pupil": 256, "queue_left": 3, "sigma": 1337, "t": 2, "兑现": []}
+{"bin": 187, "chain_head": "b34175f7b9e6", "delta": 2147483378, "morph": "237b774e", "pupil": 207, "queue_left": 3, "sigma": 643, "t": 3, "兑现": ["1918c52bbecd"]}
+{"bin": 710, "chain_head": "0089cd6e5343", "delta": 523, "morph": "0febfb4d", "pupil": 256, "queue_left": 3, "sigma": 897, "t": 4, "兑现": ["057dc312bc90"]}
+{"bin": 349, "chain_head": "f89905570116", "delta": 2147483286, "morph": "7b80a628", "pupil": 87, "queue_left": 3, "sigma": 1059, "t": 5, "兑现": ["7711efcbf5f4"]}
+{"bin": 88, "chain_head": "c4e1da0bde56", "delta": 2147483386, "morph": "e267e26e", "pupil": 256, "queue_left": 3, "sigma": 437, "t": 6, "兑现": ["b34175f7b9e6"]}
+{"bin": 436, "chain_head": "2c1862fd58ab", "delta": 348, "morph": "9286207e", "pupil": 0, "queue_left": 3, "sigma": 524, "t": 7, "兑现": ["0089cd6e5343"]}
+{"bin": 468, "chain_head": "1a7aef46eaf7", "delta": 32, "morph": "ed8ed6ba", "pupil": 0, "queue_left": 3, "sigma": 904, "t": 8, "兑现": ["f89905570116"]}
+{"bin": 720, "chain_head": "8df741fdae22", "delta": 252, "morph": "5d6701c5", "pupil": 0, "queue_left": 3, "sigma": 1188, "t": 9, "兑现": ["c4e1da0bde56"]}
+{"bin": 313, "chain_head": "79cbbafe2a45", "delta": 2147483240, "morph": "496cdfbd", "pupil": 0, "queue_left": 3, "sigma": 1033, "t": 10, "兑现": ["2c1862fd58ab"]}
+{"bin": 945, "chain_head": "3537aacd9b00", "delta": 632, "morph": "3c258fd6", "pupil": 0, "queue_left": 3, "sigma": 1258, "t": 11, "兑现": ["1a7aef46eaf7"]}
