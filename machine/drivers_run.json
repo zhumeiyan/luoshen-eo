@@ -1,0 +1,110 @@
+{
+ "感官驱动（真实 eo_senses.py 类）": {
+  "elapsed_ms": 28.83,
+  "ok": true,
+  "reading": {
+   "图纸行号": {
+    "_扫描知识库": 101,
+    "class 数字感官": 53,
+    "class 耳蜗": 35,
+    "class 视网膜": 17,
+    "def 听": 44,
+    "def 看": 26
+   },
+   "数字信号均值": 0.0,
+   "数字感官_离线": false,
+   "知识库大小": 3,
+   "耳蜗_听": "(45.0, True, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])",
+   "耳蜗_离线": true,
+   "视网膜_看": "(50.0, None, True)",
+   "视网膜_离线": true,
+   "零投喂": "摄像头/麦克风离线即失明失聪，不喂假数据；数字感官是文件系统原生感官"
+  }
+ },
+ "模 p 零跳过消元驱动（照 rref.c 图纸重写）": {
+  "elapsed_ms": 0.21,
+  "ok": true,
+  "reading": {
+   "n": 9,
+   "nonzero_after": 12,
+   "p": 2147483647,
+   "pivots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rank": 6,
+   "skipped_zeros": 6,
+   "zeros_before": 27,
+   "图纸": {
+    "L193": "Exact arithmetic over F_p",
+    "L238": "rref.c | zero-skipping modular row reduction (int64 and uint32 storage)",
+    "文件": "9Loops_README.md"
+   },
+   "留白": "本轮只取回 README 图纸，未取回 rref.c 源；这是照图纸重写，不冒充跑过 C 核"
+  }
+ },
+ "热感/GPU 驱动（真读，缺就认）": {
+  "elapsed_ms": 49.8,
+  "ok": true,
+  "reading": {
+   "nvidia_smi": null,
+   "thermal_zones": 0,
+   "values": [],
+   "零投喂": "不补假温度、不冒充 GPU 皮层"
+  }
+ },
+ "电源键驱动（键鼠触屏替身位）": {
+  "elapsed_ms": 69.2,
+  "ok": true,
+  "reading": {
+   "bytes": 0,
+   "caps": {
+    "abs": "0",
+    "ev": "3",
+    "key": "10000000000000 0",
+    "rel": "0"
+   },
+   "dev_name": "Power Button",
+   "ms": 69.14,
+   "open": "PermissionError: [Errno 13] Permission denied: '/dev/input/event0'",
+   "readable": false
+  }
+ },
+ "精卫驱动（真实 eo_core.py 函数）": {
+  "elapsed_ms": 0.02,
+  "ok": true,
+  "reading": {
+   "图纸行号": {
+    "class 五条件": 45,
+    "class 哈希链": 151,
+    "def 精卫一步": 21,
+    "def 记": 166,
+    "def 验证": 183
+   },
+   "真返回": {
+    "a": 1.0,
+    "b": 1.2,
+    "Δ": 0.19999999999999996,
+    "Σ": 2.2,
+    "τ": 0.43999999999999995,
+    "⊗": 0.43999999999999995,
+    "历史长度": 1
+   }
+  }
+ },
+ "网络字节驱动（真 GET，不冒充上网冲浪）": {
+  "elapsed_ms": 838.8,
+  "ok": true,
+  "reading": {
+   "bytes": 10375,
+   "latency_ms": 819.9,
+   "note": "真出口通；响应体当下带宽/字节读数，不是『冲浪』",
+   "sha256": "1ff3e6df7e181f9d",
+   "status": 200
+  }
+ }
+}
