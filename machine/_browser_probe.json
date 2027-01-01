@@ -1,0 +1,53 @@
+{
+ "bins": {
+  "chromium": "/usr/local/bin/chromium",
+  "chromium-browser": null,
+  "elinks": null,
+  "firefox": null,
+  "google-chrome": "/usr/bin/google-chrome",
+  "google-chrome-stable": "/usr/bin/google-chrome-stable",
+  "lynx": null,
+  "w3m": null,
+  "webkit2png": null,
+  "wkhtmltoimage": null,
+  "x-www-browser": "/usr/bin/x-www-browser"
+ },
+ "dev_dri": [
+  "/dev/dri/card0"
+ ],
+ "display": {
+  "DISPLAY": null,
+  "TERM": null,
+  "WAYLAND_DISPLAY": null,
+  "XDG_RUNTIME_DIR": null,
+  "XDG_SESSION_TYPE": null
+ },
+ "fb": [
+  "/dev/fb0"
+ ],
+ "mods": {
+  "PIL": true,
+  "bs4": true,
+  "cairosvg": true,
+  "html5lib": false,
+  "lxml": true,
+  "matplotlib": true,
+  "playwright": true,
+  "pyppeteer": false,
+  "selenium": false,
+  "weasyprint": false,
+  "webbrowser": true
+ },
+ "page": {
+  "error": "HTTPError: HTTP Error 403: Forbidden",
+  "ms": 67.9
+ },
+ "spawn": {
+  "rc": 0,
+  "stderr": "[3231:3246:0102/032217.228912:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[3231:3246:0102/032217.230612:ERRO",
+  "stdout": "<html><head><meta name=\"color-scheme\" content=\"light dark\"><meta charset=\"utf-8\"></head><body><pre>{\"title\":\"Request denied\",\"status\":403,\"detail\":\"No policy rule matched the request\",\"request_id\":\"5a"
+ },
+ "t": "2027-01-02T03:22:17+0800",
+ "webbrowser_get": "Error: could not locate runnable browser",
+ "x11_sockets": []
+}
