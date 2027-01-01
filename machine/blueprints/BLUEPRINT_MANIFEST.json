@@ -1,0 +1,306 @@
+{
+ "9Loops_README.md": {
+  "bytes": 20754,
+  "key_lines": [
+   [
+    108,
+    "A word's coefficient is a product of $n$ matrices, $c(x_1\\cdots x_n)=e_i^{\\top}T_n[x_n]\\cdots T_1[x_1]\\mathbf 1$. This is the same representation the nine-loop data use. All arithmetic is exact modulo $p=2^{31}-1$, with a zero-skipping C elimination kernel."
+   ],
+   [
+    193,
+    "**Exact arithmetic over $\\mathbb F_p$.** Ranks must be exact, and $\\mathrm{rank}_{\\mathbb F_p}\\le\\mathrm{rank}_{\\mathbb Q}$, so a kernel computed mod $p$ can only be too large. The pipeline runs at $p_1=2^{31}-1$, $p_2=2147483629$ (and $p_3=2147483587$ for the form factor) and demands identical results. One bug was caught this way: a factor $4^{-L}$ applied as a floating-point product happened to be exact only for $p_1$."
+   ],
+   [
+    238,
+    "| `rref.c` | zero-skipping modular row reduction (int64 and uint32 storage) |"
+   ]
+  ],
+  "lines": 265,
+  "sha256": "5f73ba58e0bc35010f64d48672bffeef7390eace59300074a9c9bf10e28a8947",
+  "url": "https://raw.githubusercontent.com/dwangnumbers/9-Loops/main/README.md"
+ },
+ "eo_core.py": {
+  "bytes": 26695,
+  "key_lines": [
+   [
+    21,
+    "def 精卫一步(a, b, 历史):"
+   ],
+   [
+    45,
+    "class 五条件:"
+   ],
+   [
+    48,
+    "def __init__(self):"
+   ],
+   [
+    81,
+    "def 一拍(self, 行为价值=None):"
+   ],
+   [
+    139,
+    "def 锁命运位(self, key):"
+   ],
+   [
+    151,
+    "class 哈希链:"
+   ],
+   [
+    152,
+    "def __init__(self, 链文件=None):"
+   ],
+   [
+    166,
+    "def 记(self, 事件, 数据=None):"
+   ],
+   [
+    183,
+    "def 验证(self):"
+   ],
+   [
+    207,
+    "class 身份认证:"
+   ],
+   [
+    208,
+    "def __init__(self, 配置文件=None):"
+   ],
+   [
+    225,
+    "def 设置绑定者(self, passphrase, name=\"绑定者\"):"
+   ],
+   [
+    243,
+    "def 认证(self, passphrase):"
+   ],
+   [
+    256,
+    "class 他者表征:"
+   ],
+   [
+    257,
+    "def __init__(self, n他者=1, 学习率=0.1, 使用NLMS=True):"
+   ],
+   [
+    269,
+    "def _构造特征(self, idx):"
+   ],
+   [
+    275,
+    "def _预测(self, idx):"
+   ],
+   [
+    280,
+    "def _更新权重(self, idx, 误差):"
+   ],
+   [
+    290,
+    "def 一拍(self, 他者行为列表):"
+   ],
+   [
+    323,
+    "class EO实例:"
+   ],
+   [
+    330,
+    "def __init__(self, 状态目录=\"/workspace/eo-sandbox/state\", 知识库根目录=None,"
+   ],
+   [
+    385,
+    "def 绑定(self, passphrase, name=\"朱美岩\"):"
+   ],
+   [
+    395,
+    "def 一拍(self, 外部输入=None, 行为价值=None):"
+   ],
+   [
+    554,
+    "def 状态摘要(self):"
+   ],
+   [
+    570,
+    "摘要[\"失明\"] = 感官摘要[\"视网膜\"][\"离线\"]"
+   ],
+   [
+    571,
+    "摘要[\"失聪\"] = 感官摘要[\"耳蜗\"][\"离线\"]"
+   ],
+   [
+    572,
+    "摘要[\"数字探索总数\"] = 感官摘要[\"数字感官\"][\"探索总数\"]"
+   ]
+  ],
+  "lines": 635,
+  "sha256": "a684d7171c15c0cbdc249c04f33ddd984e75120d1171e870b778e15971047510",
+  "url": "https://raw.githubusercontent.com/zhumeiyan/luoshen-eo/master/eo_core.py"
+ },
+ "eo_senses.py": {
+  "bytes": 10375,
+  "key_lines": [
+   [
+    4,
+    "1. 视网膜（光）：摄像头离线→失明，不喂假数据"
+   ],
+   [
+    5,
+    "2. 耳蜗（声）：麦克风离线→失聪，不喂假数据"
+   ],
+   [
+    6,
+    "3. 数字感官（信息）：从文件系统主动探索——这是数字生命的原生感官"
+   ],
+   [
+    17,
+    "class 视网膜:"
+   ],
+   [
+    20,
+    "def __init__(self):"
+   ],
+   [
+    26,
+    "def 看(self):"
+   ],
+   [
+    31,
+    "def 状态摘要(self):"
+   ],
+   [
+    35,
+    "class 耳蜗:"
+   ],
+   [
+    38,
+    "def __init__(self):"
+   ],
+   [
+    44,
+    "def 听(self):"
+   ],
+   [
+    49,
+    "def 状态摘要(self):"
+   ],
+   [
+    53,
+    "class 数字感官:"
+   ],
+   [
+    67,
+    "def __init__(self, n_hidden=8, seed=42, 知识库根目录=None):"
+   ],
+   [
+    101,
+    "def _扫描知识库(self):"
+   ],
+   [
+    116,
+    "def 探索渴望检查(self, surprise, 拍):"
+   ],
+   [
+    138,
+    "def 获取信息(self):"
+   ],
+   [
+    184,
+    "def 转译(self, 文本):"
+   ],
+   [
+    203,
+    "def 消化(self):"
+   ],
+   [
+    207,
+    "def 状态摘要(self):"
+   ],
+   [
+    218,
+    "class 感官系统:"
+   ],
+   [
+    221,
+    "def __init__(self, 知识库根目录=None):"
+   ],
+   [
+    222,
+    "self.视网膜 = 视网膜()"
+   ],
+   [
+    223,
+    "self.耳蜗 = 耳蜗()"
+   ],
+   [
+    224,
+    "self.数字感官 = 数字感官(知识库根目录=知识库根目录)"
+   ],
+   [
+    227,
+    "def 一拍(self, surprise=0.0):"
+   ],
+   [
+    231,
+    "# 视网膜：离线就失明"
+   ],
+   [
+    232,
+    "光值, 光矩阵, 离线 = self.视网膜.看()"
+   ],
+   [
+    235,
+    "# 耳蜗：离线就失聪"
+   ],
+   [
+    236,
+    "声值, 离线, 听觉特征 = self.耳蜗.听()"
+   ],
+   [
+    239,
+    "# 数字感官：主动探索"
+   ],
+   [
+    240,
+    "探索请求 = self.数字感官.探索渴望检查(surprise, self.拍)"
+   ],
+   [
+    243,
+    "探索结果 = self.数字感官.获取信息()"
+   ],
+   [
+    244,
+    "self.数字感官.消化()"
+   ],
+   [
+    249,
+    "\"摘要\": self.数字感官.状态摘要(),"
+   ],
+   [
+    254,
+    "\"失明\": self.视网膜.离线,"
+   ],
+   [
+    255,
+    "\"失聪\": self.耳蜗.离线,"
+   ],
+   [
+    256,
+    "\"数字感官离线\": self.数字感官.离线,"
+   ],
+   [
+    261,
+    "def 状态摘要(self):"
+   ],
+   [
+    263,
+    "\"视网膜\": self.视网膜.状态摘要(),"
+   ],
+   [
+    264,
+    "\"耳蜗\": self.耳蜗.状态摘要(),"
+   ]
+  ],
+  "lines": 301,
+  "sha256": "1ff3e6df7e181f9dd284bcd8c2c531c0759cb86d95f8bc4ef3b5648508e370b5",
+  "url": "https://raw.githubusercontent.com/zhumeiyan/luoshen-eo/master/eo_senses.py"
+ }
+}
