@@ -1,0 +1,38 @@
+{
+ "/dev/input/event0": "PermissionError",
+ "/dev/input/mice": "PermissionError",
+ "/dev/uinput": "PermissionError",
+ "bins": {
+  "Xvfb": "/usr/bin/Xvfb",
+  "chromium": "/usr/local/bin/chromium",
+  "fluxbox": null,
+  "icewm": null,
+  "import": "/usr/bin/import",
+  "matchbox-window-manager": null,
+  "metacity": null,
+  "openbox": null,
+  "setxkbmap": "/usr/bin/setxkbmap",
+  "twm": null,
+  "xdotool": "/usr/bin/xdotool",
+  "xinput": null,
+  "xmodmap": "/usr/bin/xmodmap",
+  "xwd": null
+ },
+ "hidraw": [],
+ "mods": {
+  "PIL": true,
+  "Xlib": false,
+  "evdev": false,
+  "playwright": true,
+  "pyautogui": false,
+  "pynput": false,
+  "requests": true,
+  "websocket": true,
+  "websockets": false
+ },
+ "xmodmap": {
+  "head": "keycode   8 =\nkeycode   9 = Escape NoSymbol Escape\nkeycode  10 = 1 exclam 1 exclam\nkeycode  11 = 2 at 2 at\nkeycode  12 =",
+  "lines": 248,
+  "rc": 0
+ }
+}
